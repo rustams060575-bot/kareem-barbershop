@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kareem Barbershop — барбершоп в Аликанте</title>
+  <meta name="description" content="Kareem Barbershop — барбершоп в Аликанте (Passatge Benferri, 2). Стрижки, борода, чистка лица с паром. Онлайн-запись.">
+  <meta name="theme-color" content="#131010">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kareem Barbershop — Alicante">
+  <meta property="og:description" content="Тихий ритуал для мужчины, который ценит качество. Онлайн-запись.">
+  <meta property="og:image" content="media/hero-poster.jpg">
+  <link rel="icon" type="image/png" href="media/logo.png">
+  <link rel="apple-touch-icon" href="media/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,500;1,600;1,700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="media/hero-poster.jpg">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Kareem Barbershop",
+    "telephone": "+34672052609",
+    "image": "media/hero-poster.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Passatge Benferri, 2",
+      "postalCode": "03013",
+      "addressLocality": "Alicante",
+      "addressCountry": "ES"
+    },
+    "openingHours": "Mo-Su 09:00-21:00"
+  }
+  </script>
+</head>
+<body>
+
+<div class="krb-root" data-theme="night" id="krbRoot">
+
+  <!-- PRELOADER -->
+  <div class="krb-loader" id="krbLoader" aria-hidden="true">
+    <div class="krb-loader__mark"><strong><em>KAREEM</em></strong></div>
+    <div class="krb-loader__bar"><span id="krbLoaderBar"></span></div>
+    <div class="krb-loader__pct" id="krbLoaderPct">0%</div>
+  </div>
+
+  <!-- GRAIN -->
+  <div class="krb-grain"></div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="krb-cursor-dot" id="krbCursorDot"></div>
+  <div class="krb-cursor-ring" id="krbCursorRing"></div>
+
+  <!-- SCROLL PROGRESS -->
+  <div class="krb-progress"><span id="krbProgressBar"></span></div>
+  <div class="krb-scale" id="krbScale" role="navigation" data-i18n-aria="scaleAriaProgress" aria-label="Прогресс страницы">
+    <div class="krb-scale__track" id="krbScaleTrack">
+      <div class="krb-scale__fill" id="krbScaleFill"></div>
+      <div class="krb-scale__ticks" id="krbScaleTicks"></div>
+      <div class="krb-scale__thumb" id="krbScaleThumb"></div>
+    </div>
+    <div class="krb-scale__pct" id="krbScalePct">00%</div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="krb-header" id="krbHeader">
+    <a href="#krb-hero" class="krb-logo krb-magnetic">
+      <img src="media/logo.png" alt="KAREEM" width="56" height="56" style="width:56px;height:56px;object-fit:contain;flex-shrink:0;">
+      KAREEM
+    </a>
+    <nav class="krb-nav-desktop">
+      <a href="#krb-about" data-i18n="navHome">Дом</a>
+      <a href="#krb-services" data-i18n="navServices">Услуги</a>
+      <button type="button" class="krb-music-toggle" id="krbMusicToggleNav" aria-pressed="false" data-i18n-aria="musicToggleAria" aria-label="Включить/выключить музыку"><span data-i18n="navMusic">Музыка</span><span class="krb-music-toggle__dot" aria-hidden="true"></span></button>
+      <a href="#krb-team" data-i18n="navTeam">Команда</a>
+      <a href="#krb-booking" data-i18n="navContacts">Контакты</a>
+    </nav>
+    <div class="krb-header__right">
+      <div class="krb-lang" id="krbLang">
+        <button type="button" class="krb-lang__btn" id="krbLangBtn" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="langSwitcherAria" aria-label="Выбрать язык">
+          <span id="krbLangCurrent">RU</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <ul class="krb-lang__menu" id="krbLangMenu" role="listbox">
+          <li role="presentation"><button type="button" class="krb-lang__opt is-active" data-lang="ru" role="option" aria-selected="true">RU<span>Русский</span></button></li>
+          <li role="presentation"><button type="button" class="krb-lang__opt" data-lang="en" role="option" aria-selected="false">EN<span>English</span></button></li>
+          <li role="presentation"><button type="button" class="krb-lang__opt" data-lang="es" role="option" aria-selected="false">ES<span>Español</span></button></li>
+          <li role="presentation"><button type="button" class="krb-lang__opt" data-lang="ar" role="option" aria-selected="false">AR<span>العربية</span></button></li>
+          <li role="presentation"><button type="button" class="krb-lang__opt" data-lang="ua" role="option" aria-selected="false">UA<span>Українська</span></button></li>
+        </ul>
+      </div>
+      <button class="krb-theme-toggle" id="krbThemeToggle" data-i18n-aria="themeToggleAria" aria-label="Переключить день/ночь">
+        <span class="krb-theme-toggle__knob" id="krbThemeKnob">
+          <svg class="krb-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          <svg class="krb-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
+        </span>
+      </button>
+      <button class="krb-burger krb-magnetic" id="krbBurgerBtn" data-i18n-aria="menuAria" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MENU OVERLAY -->
+  <nav class="krb-menu" id="krbMenu">
+    <button class="krb-menu__close" id="krbMenuClose"><span data-i18n="menuClose">Закрыть</span> ✕</button>
+    <div class="krb-menu__label">The</div>
+    <ul class="krb-menu__links">
+      <li><a href="#krb-hero" class="krb-menu-link" data-i18n="menuHome">Главная</a></li>
+      <li><a href="#krb-about" class="krb-menu-link" data-i18n="navHome">Дом</a></li>
+      <li><a href="#krb-services" class="krb-menu-link" data-i18n="navServices">Услуги</a></li>
+      <li><button type="button" class="krb-menu-link krb-music-toggle" id="krbMusicToggleMenu" aria-pressed="false" data-i18n-aria="musicToggleAria" aria-label="Включить музыку"><span data-i18n="navMusic">Музыка</span><span class="krb-music-toggle__dot" aria-hidden="true"></span></button></li>
+      <li><a href="#krb-team" class="krb-menu-link" data-i18n="navTeam">Команда</a></li>
+      <li><a href="#krb-booking" class="krb-menu-link" data-i18n="navBooking">Бронь</a></li>
+    </ul>
+    <div class="krb-menu__foot">
+      <a href="#" data-link="instagram" hidden>Instagram</a>
+      <a href="#" data-link="tiktok" hidden>TikTok</a>
+      <a href="#" data-link="phone">+34 672 052 609</a>
+    </div>
+  </nav>
+
+  <!-- ФОНОВАЯ МУЗЫКА (SoundCloud, скрытый iframe, управляется кнопкой «Музыка»).
+       Внешняя зависимость: если нужен полностью автономный сайт — удалите этот
+       iframe, кнопки .krb-music-toggle и блок «14. МУЗЫКА» в js/main.js. -->
+  <button type="button" class="krb-music-toggle krb-sound" id="krbMusicToggleFloat" aria-pressed="false" data-i18n-aria="musicToggleAria" aria-label="Включить/выключить музыку"><span class="krb-sound__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="krb-sound__label" data-i18n="navMusic">Музыка</span></button>
+  <audio id="krbAudio" src="media/music.mp3" loop preload="none"></audio>
+
+  <main class="krb-page" id="krbPage">
+
+    <!-- HERO -->
+    <section class="krb-hero" id="krb-hero">
+      <div class="krb-hero__media">
+        <!-- Фоновое видео: замедлено в 2× (media/hero.mp4), без звука, loop -->
+        <video class="krb-hero__video" id="krbHeroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+          <source src="media/hero.mp4" type="video/mp4">
+        </video>
+        <div class="krb-hero__scrim"></div>
+      </div>
+
+      <div class="krb-badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs><path id="krbCircle" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0"></path></defs>
+          <text><textPath href="#krbCircle">K · R · B · ALICANTE · K · R · B · ALICANTE ·</textPath></text>
+        </svg>
+        <div class="krb-badge__core">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c9a24b" stroke-width="1.3"><path d="M6 4c3 4 3 12 0 16M18 4c-3 4-3 12 0 16M2 12h20"></path></svg>
+        </div>
+      </div>
+
+      <div class="krb-hero__body">
+        <span class="krb-eyebrow krb-hero__eyebrow">K · R · B · Alicante</span>
+        <h1 class="krb-hero__title">
+          <span class="krb-mask"><span class="krb-split" data-i18n="heroTitle1">Пространство</span></span>
+          <span class="krb-mask"><span class="krb-split"><em>Kareem</em></span></span>
+        </h1>
+        <p class="krb-hero__sub" data-i18n="heroSub">Тихий ритуал для мужчины, который ценит качество. Мастерство, команда, стиль — в самом сердце Аликанте.</p>
+        <div class="krb-hero__row">
+          <a href="#krb-booking" data-book="main" class="krb-btn krb-magnetic"><span data-i18n="btnBookVisit">Забронировать визит</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="krb-section krb-manifesto" id="krb-manifesto">
+      <div class="krb-wrap">
+        <span class="krb-eyebrow krb-manifesto__label krb-fade">K · R · B · Alicante</span>
+        <h2 class="krb-fade" data-i18n="manifestoTitle">Тихий <strong>ритуал</strong> для<br><em>мужчины, который ценит качество</em></h2>
+        <p class="krb-reveal" data-i18n="manifestoText">Пространство для своих в самом сердце Аликанте, где уважают традиции, ценят безупречный стиль. Мастер, который понимает с полуслова, и атмосфера, где все внимание уделено только вам.</p>
+        <a href="#krb-booking" data-book="main" class="krb-btn krb-btn--ghost krb-magnetic krb-reveal"><span data-i18n="btnBookVisit">Забронировать визит</span></a>
+      </div>
+    </section>
+
+    <!-- PORTRAIT -->
+    <section class="krb-section krb-portrait">
+      <div class="krb-wrap">
+        <div class="krb-portrait__frame krb-reveal">
+          <img data-parallax src="media/razor.jpg" data-i18n-alt="altPortrait" alt="Латунная бритва Kareem" loading="lazy">
+          <span class="krb-portrait__cap" data-i18n="captionPortrait">Kareem — Master Barber</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="krb-section krb-about" id="krb-about">
+      <div class="krb-wrap krb-about__grid">
+        <div>
+          <span class="krb-about__num krb-fade" data-i18n="aboutNum">01 — Философия</span>
+          <h2 class="krb-fade" data-i18n="aboutTitle"><em>Место,</em><br>построенное на честном подходе,<br>уважении к гостю<br>и верности ремеслу</h2>
+        </div>
+        <div class="krb-about__text">
+          <p class="krb-reveal" data-i18n="aboutText1">За плечами Карима — годы успешного дела и солидная школа большой барберии. В Аликанте он создал пространство совсем другого уровня — камерное, где нет суеты, а каждый гость окружён искренним вниманием. Безупречное мастерство хозяина сочетается с редким пониманием с полуслова: сюда с одинаковым удовольствием идут и взрослые мужчины, и мальчишки, а уходят всегда в отличном настроении, безупречно ухоженные и уверенные в себе. Здесь каждый визит начинается с крепкого рукопожатия и честного разговора, а порог переступают как дорогие гости.</p>
+          <p class="krb-reveal" data-i18n="aboutText2">Тут не спешат. В традициях гостеприимства ценят каждого гостя, уделяя столько времени, сколько нужно для безупречного результата и спокойной беседы.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="krb-marquee" aria-hidden="true"><div class="krb-marquee__track" id="krbMarquee">
+      <span data-i18n="marqueeText">Тихий ритуал <i>—</i> Забронировать визит <i>—</i> Мастерство, команда, стиль <i>—</i></span>
+      <span data-i18n="marqueeText">Тихий ритуал <i>—</i> Забронировать визит <i>—</i> Мастерство, команда, стиль <i>—</i></span>
+      <span data-i18n="marqueeText">Тихий ритуал <i>—</i> Забронировать визит <i>—</i> Мастерство, команда, стиль <i>—</i></span>
+    </div></div>
+
+    <!-- SERVICES — цены и длительность 1:1 со страницей Setmore.
+         Ссылка каждой строки задаётся в js/config.js (setmore.services.<id>). -->
+    <section class="krb-section krb-services" id="krb-services">
+      <div class="krb-wrap">
+        <div class="krb-services__head">
+          <h2 class="krb-fade" data-i18n="servicesTitle">Услуги и <em>цены</em></h2>
+          <p class="krb-ink-dim krb-fade" style="max-width:340px;font-weight:300;" data-i18n="servicesLead">Актуальные цены и длительность — как в онлайн-записи. Выберите услугу и запишитесь за пару кликов.</p>
+        </div>
+
+        <div class="krb-services__list">
+
+          <a class="krb-service krb-reveal" href="#krb-booking" data-book="fade">
+            <span class="krb-service__num">№ 01</span>
+            <h3 class="krb-service__name" data-i18n="svc_fade">Стрижка <em>фейд</em></h3>
+            <div class="krb-service__meta"><span class="krb-service__price">12 €</span><br><span data-i18n="dur30">30 мин</span></div>
+            <span class="krb-service__book" data-i18n="btnBookArrow">Забронировать →</span>
+          </a>
+
+          <a class="krb-service krb-reveal" href="#krb-booking" data-book="beard">
+            <span class="krb-service__num">№ 02</span>
+            <h3 class="krb-service__name" data-i18n="svc_beard"><em>Борода</em></h3>
+            <div class="krb-service__meta"><span class="krb-service__price">8 €</span><br><span data-i18n="dur30">30 мин</span></div>
+            <span class="krb-service__book" data-i18n="btnBookArrow">Забронировать →</span>
+          </a>
+
+          <a class="krb-service krb-reveal" href="#krb-booking" data-book="combo">
+            <span class="krb-service__num">№ 03</span>
+            <h3 class="krb-service__name" data-i18n="svc_combo">Стрижка + <em>борода</em></h3>
+            <div class="krb-service__meta"><span class="krb-service__price">17 €</span><br><span data-i18n="dur45">45 мин</span></div>
+            <span class="krb-service__book" data-i18n="btnBookArrow">Забронировать →</span>
+          </a>
+
+          <a class="krb-service krb-reveal" href="#krb-booking" data-book="kids">
+            <span class="krb-service__num">№ 04</span>
+            <h3 class="krb-service__name" data-i18n="svc_kids">Детская <em>стрижка</em> (до 10 лет)</h3>
+            <div class="krb-service__meta"><span class="krb-service__price">12 €</span><br><span data-i18n="dur30">30 мин</span></div>
+            <span class="krb-service__book" data-i18n="btnBookArrow">Забронировать →</span>
+          </a>
+
+          <a class="krb-service krb-reveal" href="#krb-booking" data-book="senior">
+            <span class="krb-service__num">№ 05</span>
+            <h3 class="krb-service__name" data-i18n="svc_senior">Стрижка <em>пенсионерам</em></h3>
+            <div class="krb-service__meta"><span class="krb-service__price">12 €</span><br><span data-i18n="dur30">30 мин</span></div>
+            <span class="krb-service__book" data-i18n="btnBookArrow">Забронировать →</span>
+          </a>
+
+          <a class="krb-service krb-reveal" href="#krb-booking" data-book="facial">
+            <span class="krb-service__num">№ 06</span>
+            <h3 class="krb-service__name" data-i18n="svc_facial">Чистка лица <em>с паром</em></h3>
+            <div class="krb-service__meta"><span class="krb-service__price">15 €</span><br><span data-i18n="dur30">30 мин</span></div>
+            <span class="krb-service__book" data-i18n="btnBookArrow">Забронировать →</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ATMOSPHERE (горизонтальный скролл) -->
+    <section class="krb-hscroll krb-atmos" id="krb-atmos">
+      <div class="krb-hscroll__pin" id="krbAtmosPin">
+        <div class="krb-hscroll__track" id="krbAtmosTrack">
+
+          <div class="krb-hscroll__panel krb-hscroll__panel--wide">
+            <span class="krb-eyebrow krb-fade" data-i18n="navAtmos">Атмосфера</span>
+            <h2 class="krb-fade" style="margin-top:18px;" data-i18n="atmosTitle">Мы создаём атмосферу. Каждая деталь здесь — <em>созидание</em> света, кожи, латуни и мужского порядка.</h2>
+            <div class="krb-hscroll__hint krb-fade"><span data-i18n="scrollFurther">Скролльте дальше</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </div>
+          </div>
+
+          <div class="krb-hscroll__panel krb-pillar" data-pillar>
+            <span data-hpar class="krb-pillar__num">01</span>
+            <h3 data-i18n="pillar1Title">Чистая <em>работа</em></h3>
+            <p data-i18n="pillar1Text">Безупречная стерильность инструмента и порядок в каждом движении. Ничего лишнего — только железобетонная дисциплина и уважение к процессу.</p>
+          </div>
+          <div class="krb-hscroll__panel krb-pillar" data-pillar>
+            <span data-hpar class="krb-pillar__num">02</span>
+            <h3 data-i18n="pillar2Title">Мужской <em>арсенал</em></h3>
+            <p data-i18n="pillar2Text">Проверенные составы, масла и эссенции от закрытых мануфактур. Никакого масс-маркета — только то, что работает на результат и уважает кожу.</p>
+          </div>
+          <div class="krb-hscroll__panel krb-pillar" data-pillar>
+            <span data-hpar class="krb-pillar__num">03</span>
+            <h3 data-i18n="pillar3Title">Точный <em>расчёт</em></h3>
+            <p data-i18n="pillar3Text">Никакой лишней суеты. Чёткая работа на результат: уверенные движения, безупречный темп и качество, за которое не нужно оправдываться.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="krb-section krb-gallery">
+      <div class="krb-wrap">
+        <div class="krb-gallery__hint krb-fade" data-i18n="galleryHint">Проведите пальцем · Атмосфера KRB</div>
+        <div class="krb-gallery__grid" id="krbGalleryGrid">
+          <div class="krb-gallery__item krb-reveal">
+            <img src="media/haircut.jpg" data-i18n-alt="capGallery4" alt="Kareem за работой" loading="lazy">
+            <span class="krb-gallery__cap" data-i18n="capGallery4">Kareem за работой</span>
+          </div>
+          <div class="krb-gallery__item krb-reveal">
+            <img src="media/chair.jpg" data-i18n-alt="capGallery2" alt="Кожаное кресло" loading="lazy">
+            <span class="krb-gallery__cap" data-i18n="capGallery2">Кожаное кресло</span>
+          </div>
+          <div class="krb-gallery__item krb-reveal">
+            <img src="media/scissors.jpg" data-i18n-alt="capGallery1" alt="Ножницы мастера" loading="lazy">
+            <span class="krb-gallery__cap" data-i18n="capGallery1">Ножницы мастера</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM / CONTACT (горизонтальный скролл): Карим, Самир, Жека -->
+    <section class="krb-hscroll krb-team" id="krb-team">
+      <div class="krb-hscroll__pin" id="krbTeamPin">
+        <div class="krb-hscroll__track" id="krbTeamTrack">
+
+          <div class="krb-hscroll__panel krb-hscroll__panel--wide">
+            <span class="krb-eyebrow krb-fade" data-i18n="navTeam">Команда</span>
+            <h2 class="krb-fade" style="margin-top:18px;" data-i18n="teamTitle">Опытные руки<br>и <em>идеальный стиль</em>.</h2>
+            <p class="krb-lead krb-reveal" data-i18n="teamLead">Команда мастеров работает уверенно и слаженно. Запись помогает держать идеальный темп, но дверь всегда открыта для тех, кто ценит чистое исполнение и уважение к своему времени.</p>
+            <div class="krb-hscroll__hint krb-fade"><span data-i18n="scrollFurther">Скролльте дальше</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </div>
+          </div>
+
+          <div class="krb-hscroll__panel krb-team__card" data-team-card>
+            <span data-hpar class="krb-team__index">01</span>
+            <span class="krb-team__role" data-i18n="teamRole1">Основатель, мастер-барбер</span>
+            <h3 data-letters>Карим</h3>
+          </div>
+          <div class="krb-hscroll__panel krb-team__card" data-team-card>
+            <span data-hpar class="krb-team__index">02</span>
+            <span class="krb-team__role" data-i18n="teamRoleBarber">Барбер</span>
+            <h3 data-letters>Самир</h3>
+          </div>
+          <div class="krb-hscroll__panel krb-team__card" data-team-card>
+            <span data-hpar class="krb-team__index">03</span>
+            <span class="krb-team__role" data-i18n="teamRoleBarber">Барбер</span>
+            <h3 data-letters>Жека</h3>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- КОМАНДНОЕ ФОТО -->
+    <section class="krb-section krb-teamphoto" id="krb-teamphoto">
+      <div class="krb-wrap krb-teamphoto__grid">
+        <figure data-fly="left" class="krb-teamphoto__frame krb-reveal">
+          <img src="media/team.jpg" width="1011" height="1180" data-i18n-alt="teamPhotoAlt" alt="Команда Kareem Barbershop: Самир, Карим и Жека" loading="lazy">
+        </figure>
+        <div class="krb-teamphoto__text">
+          <span class="krb-eyebrow krb-fade" data-i18n="navTeam">Команда</span>
+          <h2 class="krb-fade" data-i18n="teamPhotoTitle">Три мастера.<br><em>Одна команда.</em></h2>
+          <ul class="krb-teamphoto__names">
+            <li><b data-letters>Карим</b> <span data-i18n="teamRole1">Основатель, мастер-барбер</span></li>
+            <li><b data-letters>Самир</b> <span data-i18n="teamRoleBarber">Барбер</span></li>
+            <li><b data-letters>Жека</b> <span data-i18n="teamRoleBarber">Барбер</span></li>
+          </ul>
+          <a href="#krb-booking" data-book="main" class="krb-btn krb-magnetic"><span data-i18n="btnBookVisit">Забронировать визит</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ФИНАЛ: запись + футер на одном фоне (порт, вода, туман) -->
+    <div class="krb-finale" id="krbFinale">
+      <div class="krb-finale__bg" aria-hidden="true"><img src="media/harbor.jpg" alt="" loading="lazy"></div>
+      <div class="krb-finale__fog" aria-hidden="true"><i></i><i></i></div>
+    <section class="krb-section krb-booking" id="krb-booking">
+      <div class="krb-wrap">
+        <div class="krb-booking__card krb-reveal">
+          <h2 data-i18n="btnBookVisit">Забронировать визит</h2>
+          <p data-i18n="bookingLead">Онлайн-запись через Setmore: выберите услугу, мастера и удобное время. Или просто позвоните нам.</p>
+
+          <div class="krb-booking__actions">
+            <a href="#" data-book="main" class="krb-btn krb-magnetic"><span data-i18n="btnBookOnline">Записаться онлайн</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a href="#" data-link="phone" class="krb-btn krb-btn--ghost krb-magnetic"><span data-i18n="btnCall">Позвонить</span></a>
+          </div>
+
+          <div class="krb-info">
+            <div class="krb-info__row">
+              <span class="krb-info__label" data-i18n="infoLabelAtelier">Ателье</span>
+              <span class="krb-info__value"><a href="#" data-link="map">Passatge Benferri, 2</a><small>03013 · Alicante, España</small></span>
+            </div>
+            <div class="krb-info__row">
+              <span class="krb-info__label" data-i18n="infoLabelHours">Часы</span>
+              <span class="krb-info__value"><span data-i18n="infoDays">Понедельник – Воскресенье</span><small>09:00 – 21:00</small></span>
+            </div>
+            <div class="krb-info__row">
+              <span class="krb-info__label" data-i18n="infoLabelContact">Связь</span>
+              <span class="krb-info__value"><a href="#" data-link="phone">+34 672 052 609</a><small data-i18n="infoCallNote">WhatsApp / звонок</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <footer class="krb-footer" id="krbFooter">
+        <div class="krb-wrap krb-footer__in">
+          <div class="krb-footer__top">
+            <div class="krb-footer__brand"><div class="krb-footer__mark" data-letters>Kareem</div><div class="krb-footer__city">Alicante</div></div>
+            <nav class="krb-footer__nav">
+              <a href="#krb-about" data-i18n="navHome">Дом</a>
+              <a href="#krb-services" data-i18n="navServices">Услуги</a>
+              <a href="#krb-atmos" data-i18n="navAtmos">Атмосфера</a>
+              <a href="#krb-team" data-i18n="navTeam">Команда</a>
+              <a href="#krb-booking" data-i18n="navBooking">Бронь</a>
+            </nav>
+          </div>
+          <div class="krb-footer__bottom">
+            <span>© 2026 Kareem Barbershop · Alicante</span>
+            <div class="krb-footer__social">
+              <a href="#" data-link="instagram" hidden>Instagram</a>
+              <a href="#" data-link="tiktok" hidden>TikTok</a>
+            </div>
+            <span>Passatge Benferri, 2 · Alicante, España</span>
+            <a class="krb-credit" href="#" aria-label="by AR design"><span>by</span><img src="media/ar-logo.png" alt="AR" width="22" height="22"><span>design</span></a>
+          </div>
+          
+        </div>
+      </footer>
+    </div>
+
+
+  </main>
+
+
+
+</div>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
