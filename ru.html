@@ -32,9 +32,9 @@
   <link rel="apple-touch-icon" href="media/logo.png">
 
   <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="stylesheet" href="css/fonts.css?v=12">
+  <link rel="stylesheet" href="css/fonts.css?v=14">
   <link rel="preload" as="image" href="media/hero-poster.webp">
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=14">
 
   <script type="application/ld+json">
   {
@@ -167,11 +167,9 @@
     </div>
   </nav>
 
-  <!-- ФОНОВАЯ МУЗЫКА (SoundCloud, скрытый iframe, управляется кнопкой «Музыка»).
-       Внешняя зависимость: если нужен полностью автономный сайт — удалите этот
-       iframe, кнопки .krb-music-toggle и блок «14. МУЗЫКА» в js/main.js. -->
-  <button type="button" class="krb-music-toggle krb-sound" id="krbMusicToggleFloat" aria-pressed="false" data-i18n-aria="musicToggleAria" aria-label="Включить/выключить музыку"><span class="krb-sound__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="krb-sound__label" data-i18n="navMusic">Музыка</span></button>
-  <audio id="krbAudio" src="media/music.m4a" type="audio/mp4" loop="" preload="none"></audio>
+  <!-- ФОНОВАЯ МУЗЫКА: только по клику посетителя. Web Audio (js/main.js, блок «14. МУЗЫКА»):
+       файл media/music.m4a склеен по такту для бесшовного цикла, громкость 13%, появление 2,5 с. -->
+  <button type="button" class="krb-music-toggle krb-sound" id="krbMusicToggleFloat" aria-pressed="false" data-i18n-aria="musicToggleAria" aria-label="Включить/выключить музыку"><span class="krb-sound__ico" aria-hidden="true"><svg class="krb-sound__note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"></path><circle cx="6.5" cy="18" r="2.5"></circle><circle cx="17.5" cy="16" r="2.5"></circle></svg><span class="krb-sound__eq"><i></i><i></i><i></i><i></i><i></i></span></span><span class="krb-sound__label" data-i18n="navMusic">Музыка</span></button>
 
   <main class="krb-page" id="krbPage">
 
@@ -196,15 +194,6 @@
         </div>
       </div>
 
-      <div class="krb-badge" aria-hidden="true">
-        <svg viewBox="0 0 200 200">
-          <defs><path id="krbCircle" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0"></path></defs>
-          <text><textPath href="#krbCircle">K · R · B · ALICANTE · K · R · B · ALICANTE ·</textPath></text>
-        </svg>
-        <div class="krb-badge__core">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c9a24b" stroke-width="1.3"><path d="M6 4c3 4 3 12 0 16M18 4c-3 4-3 12 0 16M2 12h20"></path></svg>
-        </div>
-      </div>
 
       <div class="krb-hero__body">
         <span class="krb-eyebrow krb-hero__eyebrow">K · R · B · Alicante</span>
@@ -588,13 +577,13 @@
 
 </div>
 
-<script src="js/vendor/gsap.min.js?v=12"></script>
+<script src="js/vendor/gsap.min.js?v=14"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/vendor/lenis.min.js?v=12"></script>
-<script src="js/config.js?v=12"></script>
-<script src="js/main.js?v=12"></script>
-<script src="js/team.js?v=12"></script>
-<script src="js/fx.js?v=12"></script>
+<script src="js/vendor/lenis.min.js?v=14"></script>
+<script src="js/config.js?v=14"></script>
+<script src="js/main.js?v=14"></script>
+<script src="js/team.js?v=14"></script>
+<script src="js/fx.js?v=14"></script>
 
 
 </body></html>

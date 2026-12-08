@@ -452,7 +452,7 @@
       krbToTop();
       document.documentElement.classList.remove('krb-lock');
       if(hasGsap){
-        gsap.to(loader, { autoAlpha:0, duration:.8, ease:'power2.out', onComplete:function(){ loader.style.display='none'; playHeroIntro(); } });
+        gsap.to(loader, { autoAlpha:0, duration:.7, ease:'power2.out', onComplete:function(){ loader.style.display='none'; playHeroIntro(); } });
       } else {
         loader.style.display='none';
         playHeroIntro();
@@ -461,7 +461,7 @@
 
     if(hasGsap && !reduceMotion){
       gsap.to(p, {
-        v: 100, duration: 1.6, ease: 'power2.inOut',
+        v: 100, duration: 2.7, ease: 'power2.inOut',
         onUpdate: function(){
           var val = Math.round(p.v);
           bar.style.width = val + '%';
@@ -486,7 +486,6 @@
       .from('.krb-hero .krb-split', { yPercent:110, duration:1, stagger:.12 }, '-=.4')
       .from('.krb-hero__sub', { y:16, opacity:0, duration:.8 }, '-=.5')
       .from('.krb-hero__row', { y:16, opacity:0, duration:.8 }, '-=.6')
-      .from('.krb-badge', { opacity:0, scale:.8, duration:1 }, '-=.9')
       .from('.krb-header', { y:-30, opacity:0, duration:.8 }, '-=1.2');
   }
 
@@ -1318,33 +1317,132 @@
   })();
 
   /* =====================================================================
-     14. МУЗЫКА (SoundCloud, скрытый iframe) — кнопка "Музыка" в хедере и
-     в мобильном меню (см. .krb-music-toggle). Первый клик запускает
-     воспроизведение с зацикливанием (ручной луп через событие FINISH,
-     т.к. у SoundCloud Widget API нет отдельного флага "loop"), повторный
-     клик полностью останавливает звук. Никакого видимого плеера — только
-     точка-индикатор рядом с текстом кнопки.
+     14. МУЗЫКА — включается только по клику посетителя.
+     Web Audio: файл media/music.m4a заранее склеен по такту (80 BPM, конец
+     перетекает в начало), AudioBufferSourceNode.loop даёт цикл без щели.
+     Громкость 13 %, появление за 2,5 с, выключение — мягкое затухание.
+     Переключение языка страницу не перезагружает, поэтому звук не прерывается.
+     Индикатор — 5 полосок, которые двигаются по реальному звуку (AnalyserNode).
      ===================================================================== */
   (function musicToggle(){
-    var audio = document.getElementById('krbAudio');
     var buttons = Array.prototype.slice.call(document.querySelectorAll('.krb-music-toggle'));
-    if(!audio || !buttons.length) return;
-    audio.loop = true; audio.volume = 0.7;
-    function setState(on){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!buttons.length) return;
+    if(!AC){ buttons.forEach(function(b){ b.hidden = true; }); return; }
+
+    var SRC = 'media/music.m4a?v=3', VOL = 0.13, FADE_IN = 2.5, FADE_OUT = 0.8;
+    var ctx, gain, analyser, freq, buffer, source, loading = null;
+    var on = false, pausedByHide = false, raf = 0, offTimer = 0;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var bars = buttons.map(function(b){ return Array.prototype.slice.call(b.querySelectorAll('.krb-sound__eq i')); });
+
+    function setState(state){
       buttons.forEach(function(btn){
-        btn.classList.toggle('is-playing', on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.classList.toggle('is-playing', state === 'on');
+        btn.classList.toggle('is-loading', state === 'loading');
+        btn.setAttribute('aria-pressed', state === 'off' ? 'false' : 'true');
       });
     }
+    function init(){
+      if(ctx) return;
+      try{ if(navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){} // iOS: играть и при беззвучном режиме
+      ctx = new AC();
+      gain = ctx.createGain(); gain.gain.value = 0;
+      analyser = ctx.createAnalyser(); analyser.fftSize = 64; analyser.smoothingTimeConstant = 0.82;
+      freq = new Uint8Array(analyser.frequencyBinCount);
+      analyser.connect(gain); gain.connect(ctx.destination);
+    }
+    function load(){
+      if(buffer) return Promise.resolve(buffer);
+      if(loading) return loading;
+      loading = fetch(SRC).then(function(r){ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(function(data){
+          return new Promise(function(res, rej){ ctx.decodeAudioData(data, res, rej); }); // форма с колбэками — для старого Safari
+        })
+        .then(function(b){ buffer = b; return b; })
+        .catch(function(e){ loading = null; throw e; });
+      return loading;
+    }
+    function startSource(){
+      if(source) return;
+      source = ctx.createBufferSource();
+      source.buffer = buffer; source.loop = true;
+      // если декодер оставил тишину в начале (задержка AAC) — цикл начинается с первого звука
+      var ch = buffer.getChannelData(0), i = 0, lim = Math.min(ch.length, 8192);
+      while(i < lim && Math.abs(ch[i]) < 1e-4) i++;
+      if(i < lim){ source.loopStart = i / buffer.sampleRate; }
+      source.loopEnd = buffer.duration;
+      source.connect(analyser);
+      source.start(0, source.loopStart);
+    }
+    function ramp(to, dur){
+      var t = ctx.currentTime, g = gain.gain;
+      if(g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); }
+      var from = g.value, n = 32, curve = new Float32Array(n);
+      for(var k = 0; k < n; k++){ var x = k / (n - 1); curve[k] = from + (to - from) * (to > from ? x * x : 1 - (1 - x) * (1 - x)); }
+      try{ g.setValueCurveAtTime(curve, t + 0.01, dur); }
+      catch(e){ g.cancelScheduledValues(0); g.setValueAtTime(from, t); g.linearRampToValueAtTime(to, t + dur); }
+    }
+    function play(){
+      on = true; clearTimeout(offTimer);
+      init();
+      var resumed = ctx.state === 'suspended' ? ctx.resume() : Promise.resolve();
+      if(!buffer) setState('loading');
+      Promise.all([resumed, load()]).then(function(){
+        if(!on) return;
+        startSource(); ramp(VOL, FADE_IN); setState('on'); meter();
+      }).catch(function(){ on = false; setState('off'); });
+    }
+    function stop(soft){
+      on = soft ? on : false;
+      if(!ctx || !source){ setState(on ? 'loading' : 'off'); return; }
+      ramp(0, FADE_OUT);
+      if(!soft) setState('off');
+      clearTimeout(offTimer);
+      offTimer = setTimeout(function(){ if(ctx.state === 'running' && (!on || pausedByHide)) ctx.suspend(); }, FADE_OUT * 1000 + 80);
+    }
+
+    /* полоски-волны: по спектру, пока звучит; без звука — плоская линия */
+    function meter(){
+      cancelAnimationFrame(raf);
+      if(reduce) return;
+      var bands = [[1,2],[2,4],[4,7],[7,11],[11,16]], weight = [0.78, 0.9, 1.1, 1.35, 1.7];
+      (function frame(){
+        if(!on || pausedByHide){ bars.forEach(function(set){ set.forEach(function(i){ i.style.transform = ''; }); }); return; }
+        analyser.getByteFrequencyData(freq);
+        bands.forEach(function(r, n){
+          var s = 0; for(var k = r[0]; k < r[1]; k++) s += freq[k];
+          var v = s / ((r[1] - r[0]) * 255);
+          var h = 0.18 + Math.min(1, Math.pow(v * weight[n], 2)) * 0.82;
+          bars.forEach(function(set){ if(set[n]) set[n].style.transform = 'scaleY(' + h.toFixed(3) + ')'; });
+        });
+        raf = requestAnimationFrame(frame);
+      })();
+    }
+
     buttons.forEach(function(btn){
-      btn.addEventListener('click', function(){
-        if(audio.paused){
-          audio.preload = 'auto';
-          var p = audio.play();
-          if(p && p.catch) p.catch(function(){ setState(false); });
-          setState(true);
-        } else { audio.pause(); setState(false); }
-      });
+      btn.addEventListener('click', function(){ if(on) stop(false); else play(); });
+    });
+    /* подсказка: после интро кнопка на 4,5 с раскрывается с подписью «Музыка» — чтобы было понятно, что это */
+    (function hint(){
+      var tries = 0;
+      (function wait(){
+        if(document.documentElement.classList.contains('krb-lock') && tries++ < 40) return setTimeout(wait, 250);
+        setTimeout(function(){
+          if(on) return;
+          buttons.forEach(function(b){ b.classList.add('is-hint'); });
+          setTimeout(function(){ buttons.forEach(function(b){ b.classList.remove('is-hint'); }); }, 4500);
+        }, 1400);
+      })();
+    })();
+    /* вкладка скрыта — тихо уводим звук и не тратим батарею; вернулись — снова появляется */
+    document.addEventListener('visibilitychange', function(){
+      if(!on || !ctx) return;
+      if(document.hidden){ pausedByHide = true; stop(true); }
+      else {
+        pausedByHide = false; clearTimeout(offTimer);
+        (ctx.state === 'suspended' ? ctx.resume() : Promise.resolve()).then(function(){ ramp(VOL, FADE_IN); meter(); });
+      }
     });
   })();
 
