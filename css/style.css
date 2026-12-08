@@ -1811,3 +1811,12 @@ body:has(.krb-root[data-theme="day"]:not([data-tone="cream"])){ background:#9B4B
 
 .krb-footer__ck{ padding:0; background:none; border:0; border-bottom:1px solid transparent; color:var(--krb-ink-dim); font:inherit; letter-spacing:inherit; text-transform:inherit; cursor:pointer; transition:border-color .3s; }
 .krb-footer__ck:hover{ border-bottom-color:currentColor; }
+
+/* v16 — плавность скролла на телефонах: фиксированные элементы (шапка, кнопка музыки)
+   перерисовывают размытие под собой на каждом кадре прокрутки. На тач-устройствах
+   радиус меньше и без saturate — визуально почти то же стекло, но GPU тратит в разы меньше. */
+@media (hover: none), (pointer: coarse){
+  .krb-header{ -webkit-backdrop-filter: blur(8px) !important; backdrop-filter: blur(8px) !important; }
+  .krb-root .krb-sound{ -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(13,11,10,.82); }
+  .krb-root[data-theme="day"] .krb-sound{ background:#1A0F0B; }
+}

@@ -556,15 +556,20 @@
     var scaleFill = document.getElementById('krbScaleFill');
     var scalePct = document.getElementById('krbScalePct');
     var scaleThumb = document.getElementById('krbScaleThumb');
+    var maxCache = 0, queued = false;
+    function measure(){ maxCache = docScrollMax(); }
     function update(){
-      var pct = Math.min(100, Math.max(0, (docScrollTop()/docScrollMax())*100));
+      queued = false;
+      if(!maxCache) measure();
+      var pct = Math.min(100, Math.max(0, (docScrollTop()/maxCache)*100));
       if(bar) bar.style.width = pct + '%';
       if(scaleFill) scaleFill.style.height = pct + '%';
       if(scaleThumb) scaleThumb.style.top = pct + '%';
       if(scalePct) scalePct.textContent = String(Math.round(pct)).padStart(2,'0') + '%';
     }
-    document.addEventListener('scroll', update, { passive:true });
-    window.addEventListener('resize', update);
+    document.addEventListener('scroll', function(){ if(!queued){ queued = true; requestAnimationFrame(update); } }, { passive:true });
+    window.addEventListener('resize', function(){ measure(); update(); });
+    if(hasGsap && window.ScrollTrigger) ScrollTrigger.addEventListener('refresh', function(){ measure(); update(); });
     update();
   })();
 
@@ -654,7 +659,12 @@
       resizeTimer = setTimeout(layoutTicks, 150);
     });
     window.addEventListener('load', layoutTicks);
-    document.addEventListener('scroll', updateActive, { passive:true });
+    var activeQueued = false;
+    document.addEventListener('scroll', function(){
+      if(activeQueued || !track.offsetParent) return; // шкала скрыта (телефон) — ничего не считаем
+      activeQueued = true;
+      requestAnimationFrame(function(){ activeQueued = false; updateActive(); });
+    }, { passive:true });
     if(hasGsap){ ScrollTrigger.addEventListener('refresh', layoutTicks); }
     setTimeout(layoutTicks, 500);
     layoutTicks();
@@ -689,14 +699,19 @@
   (function headerHeightSync(){
     var header = document.getElementById('krbHeader');
     if(!header) return;
+    /* пересчёт ScrollTrigger — только если высота шапки реально изменилась.
+       Раньше refresh шёл на каждый resize, а на телефоне resize летит при каждом
+       показе/скрытии адресной строки во время скролла → закреплённые экраны дёргались. */
+    var lastH = -1;
     function sync(){
       var h = header.offsetHeight;
-      if(h > 0) root.style.setProperty('--krb-header-h', h + 'px');
+      if(h <= 0 || h === lastH) return;
+      lastH = h;
+      root.style.setProperty('--krb-header-h', h + 'px');
       if(hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
     }
     sync();
     window.addEventListener('load', sync);
-    window.addEventListener('resize', sync);
     if('ResizeObserver' in window){
       new ResizeObserver(sync).observe(header);
     } else {
@@ -723,15 +738,17 @@
     var spacer = document.getElementById('krbFooterSpacer');
     if(!footer || !spacer) return;
 
+    var lastH = -1;
     function sync(){
       var h = footer.offsetHeight;
+      if(h === lastH) return; // то же: без лишних refresh при скрытии адресной строки
+      lastH = h;
       spacer.style.height = h + 'px';
       if(hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
     }
 
     sync();
     window.addEventListener('load', sync);
-    window.addEventListener('resize', sync);
     if('ResizeObserver' in window){
       new ResizeObserver(sync).observe(footer);
     } else {
