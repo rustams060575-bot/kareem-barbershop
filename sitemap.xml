@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kareem-barbershop.vercel.app/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kareem-barbershop.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kareem-barbershop.vercel.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kareem-barbershop.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kareem-barbershop.vercel.app/ua"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kareem-barbershop.vercel.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kareem-barbershop.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://kareem-barbershop.vercel.app/ru</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kareem-barbershop.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kareem-barbershop.vercel.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kareem-barbershop.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kareem-barbershop.vercel.app/ua"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kareem-barbershop.vercel.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kareem-barbershop.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://kareem-barbershop.vercel.app/en</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kareem-barbershop.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kareem-barbershop.vercel.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kareem-barbershop.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kareem-barbershop.vercel.app/ua"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kareem-barbershop.vercel.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kareem-barbershop.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://kareem-barbershop.vercel.app/ua</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kareem-barbershop.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kareem-barbershop.vercel.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kareem-barbershop.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kareem-barbershop.vercel.app/ua"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kareem-barbershop.vercel.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kareem-barbershop.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://kareem-barbershop.vercel.app/ar</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kareem-barbershop.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kareem-barbershop.vercel.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kareem-barbershop.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kareem-barbershop.vercel.app/ua"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kareem-barbershop.vercel.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kareem-barbershop.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://kareem-barbershop.vercel.app/aviso-legal</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://kareem-barbershop.vercel.app/privacidad</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://kareem-barbershop.vercel.app/cookies</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.2</priority>
+  </url>
+</urlset>

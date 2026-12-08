@@ -23,6 +23,14 @@ window.KRB_LINKS = {
     },
     byLang: { ru: 'ru', es: 'es', en: 'en', ua: 'ru', ar: 'en' },
 
+    /* Личная страница записи каждого мастера в Setmore (ID из «Бронировать у …»).
+       Кнопка «Записаться» в окне мастера ведёт сразу к нему: <main>/team/<ID>. */
+    staff: {
+      kareem: 'c02d840c-03a2-4d9b-a629-611fcdb3fb79',
+      samir:  'DBhVYjq0K976So2LJ1id0o2caFGZRtZE',
+      zheka:  'p3SA19OG881DXK6G6Q3cpqXTUijJHI9O'
+    },
+
     /* Ссылки на конкретные услуги (необязательно). Если оставить '' — кнопка
        услуги откроет общую страницу записи (main) на языке сайта.
        TODO: если в Setmore у услуг есть прямые ссылки («Поделиться» → ссылка на
@@ -43,9 +51,9 @@ window.KRB_LINKS = {
   /* Адрес со страницы Setmore: 2 Passatge Benferri, Alacant 03013. */
   map: 'https://www.google.com/maps/search/?api=1&query=Passatge+Benferri+2+03013+Alicante',
 
-  /* Соцсети. TODO: вставьте реальные URL — пока пусто, ссылки в подвале/меню скрыты. */
+  /* Соцсети. Instagram и TikTok барбершопа. */
   social: {
-    instagram: '', // например 'https://www.instagram.com/<аккаунт>/'
-    tiktok: ''     // например 'https://www.tiktok.com/@<аккаунт>'
+    instagram: 'https://www.instagram.com/barber_shopkareem/',
+    tiktok: 'https://www.tiktok.com/@kareembarbershop'
   }
 };

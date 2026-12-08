@@ -856,3 +856,908 @@
   .krb-footer__bottom:has(.krb-footer__social a:not([hidden])) .krb-footer__social{ display:flex; }
   @media (max-width:760px){ .krb-footer__bottom{ grid-template-columns:1fr; justify-items:center; text-align:center; }
     .krb-footer__bottom > span, .krb-footer__bottom .krb-credit{ justify-self:center !important; } }
+
+  /* =====================================================================
+     DAY THEME v2 — приглушённый терракот, тёмный текст #1A0F0B, рамки.
+     Только [data-theme="day"]; ночная тема не затрагивается.
+     ===================================================================== */
+  .krb-root[data-theme="day"]{
+    --krb-bg:        #A94F38;
+    --krb-bg-2:      #A34E36;
+    --krb-bg-3:      #B25A41;
+    --krb-panel:     #B25A41;
+    --krb-ink:       #1A0F0B;
+    --krb-ink-dim:   #1A0F0B;
+    --krb-gold:      #1A0F0B;
+    --krb-gold-2:    #1A0F0B;
+    --krb-accent:    #1A0F0B;
+    --krb-accent-2:  #000000;
+    --krb-sage:      #1A0F0B;
+    --krb-line:      rgba(26,15,11,.55);
+    --krb-img-filter: sepia(.12) contrast(1.04) brightness(.95) saturate(.95);
+    --krb-shadow: 0 24px 60px rgba(26,15,11,.35);
+    --krb-cursor-mix: normal;
+  }
+  body:has(.krb-root[data-theme="day"]){ background:#A94F38; }
+
+  /* текст блоков, подписи, мета, цены, роли */
+  .krb-root[data-theme="day"] .krb-hero__sub{ color:#fff; }
+  .krb-root[data-theme="day"] .krb-hero__sub{ font-family:inherit; }
+  .krb-root[data-theme="day"] .krb-manifesto p.krb-reveal,
+  .krb-root[data-theme="day"] .krb-about p.krb-reveal,
+  .krb-root[data-theme="day"] .krb-services__head p.krb-ink-dim,
+  .krb-root[data-theme="day"] .krb-pillar p,
+  .krb-root[data-theme="day"] p.krb-lead.krb-reveal,
+  .krb-root[data-theme="day"] .krb-booking__card p[data-i18n="bookingLead"]{ color:#1A0F0B !important; }
+  .krb-root[data-theme="day"] .krb-hero__sub{ color:#fff !important; }
+  .krb-root[data-theme="day"] .krb-eyebrow,
+  .krb-root[data-theme="day"] .krb-about__num,
+  .krb-root[data-theme="day"] .krb-service__num,
+  .krb-root[data-theme="day"] .krb-service__name,
+  .krb-root[data-theme="day"] .krb-service__meta,
+  .krb-root[data-theme="day"] .krb-service__price,
+  .krb-root[data-theme="day"] .krb-service__book,
+  .krb-root[data-theme="day"] .krb-team__role,
+  .krb-root[data-theme="day"] .krb-team__card h3,
+  .krb-root[data-theme="day"] .krb-teamphoto__names li,
+  .krb-root[data-theme="day"] .krb-teamphoto__names li > span,
+  .krb-root[data-theme="day"] .krb-info__label,
+  .krb-root[data-theme="day"] .krb-info__value,
+  .krb-root[data-theme="day"] .krb-info__value small,
+  .krb-root[data-theme="day"] .krb-marquee__track span,
+  .krb-root[data-theme="day"] .krb-marquee__track span i,
+  .krb-root[data-theme="day"] .krb-hscroll__hint,
+  .krb-root[data-theme="day"] .krb-gallery__hint,
+  .krb-root[data-theme="day"] .krb-manifesto h2,
+  .krb-root[data-theme="day"] .krb-manifesto h2 strong,
+  .krb-root[data-theme="day"] .krb-booking h2,
+  .krb-root[data-theme="day"] .krb-atmos h2,
+  .krb-root[data-theme="day"] .krb-atmos h2 em,
+  .krb-root[data-theme="day"] .krb-pillar h3,
+  .krb-root[data-theme="day"] .krb-footer__mark,
+  .krb-root[data-theme="day"] .krb-footer__city,
+  .krb-root[data-theme="day"] .krb-footer__nav a,
+  .krb-root[data-theme="day"] .krb-footer__bottom,
+  .krb-root[data-theme="day"] .krb-credit,
+  .krb-root[data-theme="day"] .krb-scale__pct,
+  .krb-root[data-theme="day"] .krb-scale__tick::after{ color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-credit{ opacity:1; }
+  .krb-root[data-theme="day"] .krb-footer__top{ border-bottom-color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-footer__nav a:hover,
+  .krb-root[data-theme="day"] .krb-footer__social a:hover{ color:#000; text-decoration:underline; }
+  .krb-root[data-theme="day"] .krb-nav-desktop a,
+  .krb-root[data-theme="day"] .krb-nav-desktop button,
+  .krb-root[data-theme="day"] .krb-logo,
+  .krb-root[data-theme="day"] .krb-lang__btn,
+  .krb-root[data-theme="day"] .krb-burger span{ color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-burger span{ background:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-nav-desktop a::after,
+  .krb-root[data-theme="day"] .krb-nav-desktop button::after{ background:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-music-toggle.is-playing{ color:#1A0F0B !important; }
+  .krb-root[data-theme="day"] .krb-header{ border-bottom:1px solid #1A0F0B; background: color-mix(in srgb, #A94F38 82%, transparent); }
+  .krb-root[data-theme="day"] .krb-header.krb-header--solid{ background: color-mix(in srgb, #A94F38 94%, transparent); border-bottom-color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-lang__btn{ border-color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-lang__menu{ background:#B25A41; border-color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-lang__opt{ color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-lang__opt:hover{ background:#A94F38; }
+  .krb-root[data-theme="day"] .krb-lang__opt.is-active::after{ background:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-theme-toggle{ border-color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-theme-toggle__knob{ background:#1A0F0B; color:#F3ECE0; }
+  /* оверлей мобильного меню */
+  .krb-root[data-theme="day"] .krb-menu{ background:#A94F38; }
+  .krb-root[data-theme="day"] .krb-menu__links a,
+  .krb-root[data-theme="day"] .krb-menu__links button,
+  .krb-root[data-theme="day"] .krb-menu__label,
+  .krb-root[data-theme="day"] .krb-menu__close,
+  .krb-root[data-theme="day"] .krb-menu__foot{ color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-menu__links a:hover,
+  .krb-root[data-theme="day"] .krb-menu__links button:hover{ color:#000; }
+
+  /* акцентные слова в заголовках, контурные номера */
+  .krb-root[data-theme="day"] :where(.krb-section, .krb-hscroll) :is(h1,h2,h3) em{ color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-pillar__num,
+  .krb-root[data-theme="day"] .krb-team__index{ -webkit-text-stroke-color:#1A0F0B; opacity:.45; }
+  .krb-root[data-theme="day"] .krb-ltr{ color: color-mix(in srgb, #000 calc(var(--p) * 100%), currentColor); text-shadow:none; }
+
+  /* рамки: фото и карточки */
+  .krb-root[data-theme="day"] .krb-portrait__frame,
+  .krb-root[data-theme="day"] .krb-teamphoto__frame,
+  .krb-root[data-theme="day"] .krb-gallery__item,
+  .krb-root[data-theme="day"] .krb-booking__card{ border:1.5px solid #1A0F0B; }
+  .krb-root[data-theme="day"] .krb-portrait__frame,
+  .krb-root[data-theme="day"] .krb-teamphoto__frame{ box-shadow: 6px 6px 0 #1A0F0B; }
+  .krb-root[data-theme="day"] .krb-team__card,
+  .krb-root[data-theme="day"] .krb-hscroll__panel{ border-right:1px solid #1A0F0B; }
+  .krb-root[data-theme="day"] .krb-service:hover{ background:#B25A41; }
+  .krb-root[data-theme="day"] .krb-marquee{ border-color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-booking__card::before{ background:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-booking__card .krb-info__value a{ border-bottom-color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-booking__card .krb-info__value a:hover{ color:#000; border-color:#000; }
+
+  /* кнопки: плотные тёмные, светлый текст */
+  .krb-root[data-theme="day"] .krb-btn{ background:#1A0F0B; border-color:#1A0F0B; color:#F3ECE0; }
+  .krb-root[data-theme="day"] .krb-btn:hover{ background:#000; border-color:#000; }
+  .krb-root[data-theme="day"] .krb-btn.krb-btn--ghost{ background:transparent; color:#1A0F0B; border:1.5px solid #1A0F0B; }
+  .krb-root[data-theme="day"] .krb-btn.krb-btn--ghost:hover{ background:#1A0F0B; color:#F3ECE0; border-color:#1A0F0B; }
+  /* ghost-кнопка в hero лежит на тёмном видео — оставляем светлой */
+  .krb-root[data-theme="day"] #krb-hero .krb-btn{ background:#1A0F0B; color:#F3ECE0; border:1.5px solid #F3ECE0; }
+
+  /* финал: плашка записи и фон без яркого оранжевого/тёмной каши */
+  .krb-root[data-theme="day"] .krb-finale{ background:#A94F38; }
+  .krb-root[data-theme="day"] .krb-finale__bg::after{ background:linear-gradient(180deg, rgba(169,79,56,.97) 0%, rgba(169,79,56,.82) 50%, rgba(169,79,56,.95) 100%) !important; }
+  .krb-root[data-theme="day"] .krb-finale__fog{ display:none; }
+  .krb-root[data-theme="day"] .krb-booking__card{ background:#B25A41 !important; backdrop-filter:none; -webkit-backdrop-filter:none; }
+
+  /* кнопка музыки */
+  .krb-root[data-theme="day"] .krb-sound{ background:#1A0F0B; color:#F3ECE0; border-color:#F3ECE0; }
+  .krb-root[data-theme="day"] .krb-sound.is-playing{ color:#F3ECE0 !important; border-color:#F3ECE0; }
+
+  /* ---------------- МОБИЛЬНЫЙ ВИД (оба режима безопасны) ---------------- */
+  @media (max-width: 640px){
+    /* низ страницы не перекрывается плашкой музыки */
+    .krb-page{ padding-bottom: 76px; }
+    .krb-footer{ padding-bottom: 84px; }
+
+    /* карточка команды: номер уходит в фон, имя и роль — в потоке, без обрезки */
+    .krb-team__card{ width:86vw; min-height:auto; padding:40px 22px 48px; overflow:hidden; }
+    .krb-team__card .krb-team__index{
+      position:static; display:block; font-size:84px; line-height:.9;
+      margin-bottom:14px; opacity:.4;
+    }
+    .krb-team__card .krb-team__role{ display:block; font-size:11px; letter-spacing:.16em; line-height:1.5; max-width:100%; overflow-wrap:anywhere; }
+    .krb-team__card h3{ font-size:clamp(34px,11vw,46px); line-height:1.1; margin-top:12px; max-width:100%; overflow-wrap:anywhere; }
+    .krb-hscroll__panel{ padding-left:22px; padding-right:22px; }
+
+    /* список имён под командным фото: имя сверху, должность под ним */
+    .krb-teamphoto__names li{ flex-direction:column; align-items:flex-start; gap:6px; padding:16px 0; }
+    .krb-teamphoto__names li > span{ align-self:flex-start; letter-spacing:.16em; line-height:1.4; }
+  }
+
+  /* hero лежит на тёмном видео — его акценты остаются светлыми */
+  .krb-root[data-theme="day"] #krb-hero .krb-hero__eyebrow,
+  .krb-root[data-theme="day"] #krb-hero .krb-hero__title em{ color:#F3ECE0; }
+  .krb-root[data-theme="day"] .krb-badge text{ fill:#F3ECE0; }
+  .krb-root[data-theme="day"] .krb-scrollcue{ color:#F3ECE0; }
+  .krb-root[data-theme="day"] .krb-scrollcue__line span{ background:#F3ECE0; }
+
+  /* =====================================================================
+     v3 (локальная версия, 2026-12-07)
+     — HERO: оригинальное видео зала, кинематографичные слои
+     — ГАЛЕРЕЯ: реальные фото, крупнее
+     — КОМАНДА: карточки-портреты + окно мастера с портфолио
+     ===================================================================== */
+
+  /* ---------- HERO: кино-слои поверх видео ---------- */
+  .krb-hero__kb{
+    position:absolute; inset:0; overflow:hidden;
+    animation: krbKenBurns 28s ease-in-out infinite alternate;
+    transform-origin: 50% 40%;
+  }
+  @keyframes krbKenBurns{
+    0%  { transform: scale(1)    translate3d(0,0,0); }
+    100%{ transform: scale(1.09) translate3d(-1.2%, -1.6%, 0); }
+  }
+  /* видео уже отгрейжено (тёплый тон + виньетка) — фильтр сайта мягче */
+  .krb-hero__video{ object-position: center 38%; filter: contrast(1.04) saturate(1.04) brightness(.96); }
+  /* световые «утечки» — тёплые блики плёнки, медленно дышат */
+  .krb-hero__leak{ position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; overflow:hidden; }
+  .krb-hero__leak i{
+    position:absolute; border-radius:50%; filter: blur(70px); opacity:.0;
+    background: radial-gradient(circle, rgba(226,170,90,.55), rgba(217,83,30,.18) 45%, transparent 70%);
+    animation: krbLeak 14s ease-in-out infinite;
+  }
+  .krb-hero__leak i:nth-child(1){ width:60vw; height:60vw; left:-18vw; top:-22vw; }
+  .krb-hero__leak i:nth-child(2){ width:46vw; height:46vw; right:-14vw; top:18vh; animation-delay:-7s; animation-duration:18s; }
+  @keyframes krbLeak{
+    0%,100%{ opacity:.05; transform: translate3d(0,0,0) scale(1); }
+    50%    { opacity:.42; transform: translate3d(4vw,2vh,0) scale(1.12); }
+  }
+  /* кинорамка: тонкие чёрные «шторки» сверху/снизу + мягкое затемнение краёв */
+  .krb-hero__bars{ position:absolute; inset:0; pointer-events:none;
+    box-shadow: inset 0 0 18vmin rgba(0,0,0,.55);
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.55) 0, transparent 9%),
+      linear-gradient(0deg,   rgba(0,0,0,.55) 0, transparent 9%);
+  }
+  @media (prefers-reduced-motion: reduce){ .krb-hero__kb, .krb-hero__leak i{ animation:none; } }
+
+  /* ---------- PORTRAIT: реальный кадр, фокус на лицах ---------- */
+  .krb-portrait__frame img{ object-position: center 30%; }
+
+  /* ---------- ГАЛЕРЕЯ: 4 реальных кадра, крупнее ---------- */
+  .krb-gallery__grid{ grid-template-columns: repeat(6,1fr); grid-auto-rows: clamp(200px, 22vw, 300px); gap: 16px; }
+  .krb-gallery__item:nth-child(1){ grid-column: 1 / 7; grid-row: span 2; }
+  .krb-gallery__item:nth-child(2){ grid-column: 1 / 3; grid-row: span 2; }
+  .krb-gallery__item:nth-child(3){ grid-column: 3 / 5; grid-row: span 2; }
+  .krb-gallery__item:nth-child(4){ grid-column: 5 / 7; grid-row: span 2; }
+  .krb-gallery__item img{ transition: filter 1s ease; }
+  .krb-gallery__item:hover img{ filter: none; }
+  @media (max-width: 860px){
+    .krb-gallery__item{ flex: 0 0 80vw; height: 100vw; }
+    .krb-gallery__item:nth-child(1){ flex-basis: 90vw; height: 100vw; }
+  }
+
+  /* ---------- КОМАНДА ---------- */
+  .krb-crew{ background: var(--krb-bg); }
+  .krb-crew__head{ display:flex; align-items:flex-end; justify-content:space-between; gap: 32px; flex-wrap:wrap; margin-bottom: clamp(40px,5vw,72px); }
+  .krb-crew__head h2{ font-family: var(--krb-serif); font-weight:700; font-size: clamp(32px,4.2vw,56px); line-height:1.1; margin-top:18px; }
+  .krb-crew__head h2 em{ font-style:italic; color: var(--krb-sage); font-weight:600; }
+  .krb-crew__lead{ max-width: 380px; color: var(--krb-ink-dim); font-weight:300; line-height:1.8; font-size: 16px !important; margin:0; }
+
+  .krb-crew__grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.6vw, 36px); }
+  .krb-root .krb-crew__card{ position:relative; display:block; width:100%; padding:0; text-align:left; font-size:16px; color:#f6eee1; }
+  .krb-crew__card:nth-child(2){ transition-delay:.1s !important; }
+  .krb-crew__card:nth-child(3){ transition-delay:.2s !important; }
+  .krb-crew__frame{
+    position:relative; display:block; aspect-ratio: 4/5; overflow:hidden;
+    border-radius: 999px 999px 18px 18px;
+    background: var(--krb-panel);
+    box-shadow: 0 0 0 1px var(--krb-line);
+    transition: box-shadow .7s cubic-bezier(.16,1,.3,1), border-radius .9s cubic-bezier(.16,1,.3,1);
+  }
+  .krb-crew__frame img{
+    width:100%; height:100%; object-fit:cover; object-position:center 30%;
+    filter: grayscale(1) contrast(1.1) brightness(.82);
+    transform: scale(1.04);
+    transition: filter 1s cubic-bezier(.16,1,.3,1), transform 1.3s cubic-bezier(.16,1,.3,1);
+  }
+  .krb-crew__frame::after{ content:''; position:absolute; inset:0; background: linear-gradient(transparent 50%, rgba(12,10,9,.88)); pointer-events:none; }
+  .krb-crew__card:hover .krb-crew__frame img,
+  .krb-crew__card:focus-visible .krb-crew__frame img{ filter: none; transform: scale(1.1); }
+  .krb-crew__card:hover .krb-crew__frame,
+  .krb-crew__card:focus-visible .krb-crew__frame{
+    border-radius: 999px 999px 4px 4px;
+    box-shadow: 0 0 0 1px var(--krb-gold), 0 34px 80px -30px rgba(217,83,30,.55);
+  }
+  .krb-crew__idx{
+    position:absolute; top: 5%; left: 50%; transform: translateX(-50%); z-index:1; pointer-events:none;
+    font-family: var(--krb-serif); font-size: clamp(30px, 2.6vw, 42px); line-height:1;
+    color: transparent; -webkit-text-stroke: 1px var(--krb-gold); opacity:.5;
+    transition: transform 1s cubic-bezier(.16,1,.3,1), opacity .6s;
+  }
+  .krb-crew__card:hover .krb-crew__idx{ transform: translate(-50%, -6px); opacity:.9; }
+  .krb-crew__info{ position:absolute; left:0; right:0; bottom:0; z-index:1; padding: clamp(18px,2vw,28px); display:flex; align-items:flex-end; justify-content:space-between; gap:12px; }
+  .krb-crew__name{ display:block; font-family: var(--krb-serif); font-weight:600; font-size: clamp(30px, 3vw, 44px); line-height:1; color:#fbf3e6; }
+  .krb-crew__role{ display:block; margin-top:10px; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color: var(--krb-gold-2); }
+  .krb-crew__go{ flex:none; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; color:#fbf3e6;
+    box-shadow: inset 0 0 0 1px rgba(243,234,217,.35); transition: background .4s, color .4s, transform .6s cubic-bezier(.16,1,.3,1); }
+  .krb-crew__go svg{ width:16px; height:16px; }
+  .krb-crew__card:hover .krb-crew__go{ background: var(--krb-gold); color:#131010; transform: rotate(-45deg); }
+  .krb-crew__hint{ margin-top: 26px; font-size: 11px !important; letter-spacing:.22em; text-transform:uppercase; color: var(--krb-ink-dim); text-align:center; }
+  .krb-root[data-theme="day"] .krb-crew__hint,
+  .krb-root[data-theme="day"] .krb-crew__lead{ color:#1A0F0B; }
+  .krb-root[data-theme="day"] .krb-crew__frame{ box-shadow: 6px 6px 0 #1A0F0B; }
+  @media (max-width: 860px){
+    .krb-crew__grid{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:14px;
+      margin: 0 calc(-1 * clamp(20px,5vw,64px)); padding: 0 clamp(20px,5vw,64px) 8px; scrollbar-width:none; }
+    .krb-crew__grid::-webkit-scrollbar{ display:none; }
+    .krb-root .krb-crew__card{ flex: 0 0 78%; scroll-snap-align:center; }
+    .krb-crew__frame img{ filter:none; }
+  }
+
+  /* ---------- ОКНО МАСТЕРА ---------- */
+  .krb-mm{
+    width: min(1060px, calc(100vw - 32px)); max-height: calc(100svh - 32px);
+    padding:0; border:0; border-radius: 24px; overflow:auto;
+    background: var(--krb-bg-2); color: var(--krb-ink);
+    box-shadow: 0 0 0 1px var(--krb-line), 0 40px 120px rgba(0,0,0,.6);
+    opacity:0; transform: translateY(24px) scale(.98);
+    transition: opacity .45s ease, transform .6s cubic-bezier(.16,1,.3,1), overlay .45s allow-discrete, display .45s allow-discrete;
+  }
+  .krb-mm[open]{ opacity:1; transform:none; }
+  @starting-style{ .krb-mm[open]{ opacity:0; transform: translateY(24px) scale(.98); } }
+  .krb-mm::backdrop{ background: rgba(8,6,5,.72); backdrop-filter: blur(10px); }
+  .krb-root .krb-mm, .krb-root .krb-mm *{ cursor:auto; }
+  .krb-root .krb-mm button, .krb-root .krb-mm a{ cursor:pointer; }
+  .krb-mm__body{ display:grid; grid-template-columns: .85fr 1.15fr; }
+  .krb-mm__photo{ margin:0; position:relative; min-height:100%; background: var(--krb-panel); }
+  .krb-mm__photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; transition: opacity .35s ease; }
+  .krb-mm__text{ padding: clamp(28px,4vw,52px); display:flex; flex-direction:column; gap:16px; }
+  .krb-mm__text h3{ font-family: var(--krb-serif); font-weight:600; font-size: clamp(44px,5vw,72px); line-height:1; margin:0; }
+  .krb-mm__text p{ margin:0; color: var(--krb-ink-dim); font-weight:300; line-height:1.75; font-size: 16px; }
+  .krb-mm__tags{ display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+  .krb-mm__tags li{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; padding:8px 14px; border-radius:99px; box-shadow: inset 0 0 0 1px var(--krb-line); color: var(--krb-gold-2); }
+  .krb-mm__label{ margin-top:6px; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color: var(--krb-gold); }
+  .krb-mm__works{ display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; }
+  .krb-root .krb-mm__works button{ padding:0; aspect-ratio:3/4; overflow:hidden; border-radius:10px; box-shadow: 0 0 0 1px var(--krb-line); transition: box-shadow .3s, transform .4s cubic-bezier(.16,1,.3,1); }
+  .krb-mm__works img{ width:100%; height:100%; object-fit:cover; transition: transform .8s cubic-bezier(.16,1,.3,1); }
+  .krb-root .krb-mm__works button:hover img{ transform: scale(1.08); }
+  .krb-root .krb-mm__works button.is-on{ box-shadow: 0 0 0 2px var(--krb-gold); }
+  .krb-mm__book{ align-self:flex-start; margin-top:8px; }
+  .krb-root .krb-mm__close{ position:sticky; float:right; top:14px; margin:14px 14px -58px 0; z-index:3; width:44px; height:44px; border-radius:50%;
+    background: rgba(14,12,11,.6); backdrop-filter: blur(8px); color:#fff; font-size:16px; }
+  @media (max-width: 760px){
+    .krb-mm__body{ grid-template-columns: 1fr; }
+    .krb-mm__photo{ aspect-ratio: 4/5; min-height:0; }
+    .krb-mm__works{ grid-template-columns: repeat(4, 1fr); gap:6px; }
+  }
+  html.krb-modal-open{ overflow:hidden; }
+
+  /* =====================================================================
+     v3.1 — FX-слой (js/fx.js) и правки по ревью
+     ===================================================================== */
+  /* Lenis — базовые правила библиотеки */
+  html.lenis, html.lenis body{ height:auto; }
+  .lenis.lenis-smooth{ scroll-behavior:auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent]{ overscroll-behavior:contain; }
+  .lenis.lenis-stopped{ overflow:hidden; }
+
+  /* курсор с подписью */
+  .krb-cursor-ring{ display:grid; place-items:center; }
+  .krb-cursor-label{ font:600 10px/1 var(--krb-sans); letter-spacing:.2em; text-transform:uppercase; color:#131010; opacity:0; transform:scale(.6); transition: opacity .3s, transform .4s cubic-bezier(.16,1,.3,1); white-space:nowrap; }
+  .krb-cursor-ring.has-label{ width:96px; height:96px; background: var(--krb-gold-2); border-color: transparent; mix-blend-mode: normal; opacity:1; }
+  .krb-cursor-ring.has-label .krb-cursor-label{ opacity:1; transform:none; }
+
+  /* превью работы над услугами */
+  .krb-peek{ position:fixed; left:0; top:0; z-index:60; pointer-events:none; width:230px; aspect-ratio:3/4; margin:-150px 0 0 -115px;
+    border-radius:14px; overflow:hidden; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(226,201,138,.35);
+    opacity:0; scale:.7; transition: opacity .35s ease, scale .5s cubic-bezier(.16,1,.3,1); will-change: transform; }
+  .krb-peek.is-on{ opacity:1; scale:1; }
+  .krb-peek img{ width:100%; height:100%; object-fit:cover; }
+
+  /* бегущая строка наклоняется от скорости скролла */
+  .krb-marquee__track span{ display:inline-block; transform: skewX(var(--krb-skew, 0deg)); transition: transform .25s ease-out; }
+
+  /* слова манифеста */
+  .krb-word{ transition: opacity .15s linear; }
+  .krb-manifesto p[data-wordfill]{ color: var(--krb-ink); }
+
+  /* живой статус в hero */
+  .krb-open{ display:inline-flex; align-items:center; gap:10px; font:500 11px/1 var(--krb-sans); letter-spacing:.2em; text-transform:uppercase;
+    padding:12px 16px; border-radius:99px; background: rgba(12,10,9,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1px rgba(243,234,217,.18); }
+  #krb-hero .krb-open, #krb-hero .krb-open span{ color:#f3ead9; }
+  .krb-open i{ width:8px; height:8px; border-radius:50%; background:#8a7f72; flex:none; }
+  .krb-open.is-open i{ background:#7bd88f; box-shadow: 0 0 0 0 rgba(123,216,143,.6); animation: krbPulse 2s ease-out infinite; }
+  @keyframes krbPulse{ 0%{ box-shadow:0 0 0 0 rgba(123,216,143,.55);} 100%{ box-shadow:0 0 0 12px rgba(123,216,143,0);} }
+
+  /* 3D-наклон карточек + блик */
+  .krb-crew__frame{ transition: transform .6s cubic-bezier(.16,1,.3,1), box-shadow .7s cubic-bezier(.16,1,.3,1), border-radius .9s cubic-bezier(.16,1,.3,1); transform-style: preserve-3d; }
+  .krb-crew__card:hover .krb-crew__frame{ transition: transform .15s linear, box-shadow .7s cubic-bezier(.16,1,.3,1), border-radius .9s cubic-bezier(.16,1,.3,1); }
+  .krb-crew__frame::before{ content:''; position:absolute; inset:0; z-index:2; pointer-events:none; opacity:0; transition: opacity .5s;
+    background: radial-gradient(420px circle at var(--gx,50%) var(--gy,30%), rgba(255,236,190,.22), transparent 55%); mix-blend-mode: screen; }
+  .krb-crew__card:hover .krb-crew__frame::before{ opacity:1; }
+
+  /* финал: неоновая вывеска на стойке вместо порта — тёплый тон без синевы */
+  .krb-finale__bg img{ object-position: center 45%; filter: saturate(1.05) brightness(.9) contrast(1.05); }
+  .krb-finale__bg::after{ background: linear-gradient(180deg, rgba(13,11,10,.96) 0%, rgba(13,11,10,.55) 16%, rgba(13,11,10,.45) 46%, rgba(13,11,10,.7) 72%, rgba(8,6,5,.92) 100%) !important; }
+  .krb-finale__fog i{ opacity:.08; }
+
+  /* галерея: первый кадр — команда (16:9), ниже три кадра зала */
+  .krb-gallery__item:nth-child(1) img{ object-position: center 35%; }
+  .krb-gallery__item:nth-child(2) img{ object-position: center 25%; }
+  /* неон светится сквозь карточку записи: матовое стекло */
+  .krb-finale__bg img{ filter: saturate(1.1) brightness(1.05) contrast(1.08); }
+  .krb-finale__bg::after{ background: linear-gradient(180deg, rgba(13,11,10,.95) 0%, rgba(13,11,10,.35) 18%, rgba(13,11,10,.22) 45%, rgba(13,11,10,.55) 74%, rgba(8,6,5,.92) 100%) !important; }
+  .krb-root:not([data-theme="day"]) .krb-booking__card{ background: rgba(18,13,11,.42) !important; backdrop-filter: blur(14px) saturate(1.25); -webkit-backdrop-filter: blur(14px) saturate(1.25); }
+  .krb-finale__bg img{ transform-origin: 50% 45%; }
+  /* неоновая вывеска: целиком, по центру, края растворяются в темноте */
+  .krb-root .krb-finale__bg img{
+    position:absolute; inset:0; margin:auto;
+    width: min(1180px, 100%) !important; height:100%; object-fit:cover; object-position:center 50%;
+    opacity:.9; filter: brightness(1.02) contrast(1.1) saturate(1.1) !important;
+    -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 58%, transparent 100%) !important;
+            mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 58%, transparent 100%) !important;
+  }
+  .krb-root:not([data-theme="day"]) .krb-finale__bg::after{ background: linear-gradient(180deg, rgba(13,11,10,.96) 0%, rgba(13,11,10,.2) 22%, rgba(13,11,10,.12) 50%, rgba(13,11,10,.45) 78%, rgba(8,6,5,.9) 100%) !important; }
+  @media (max-width:860px){ .krb-root .krb-finale__bg img{ width:100% !important; } }
+
+/* ==========================================================================
+   v3.2 — сцена первого экрана + финал со стойкой
+   ========================================================================== */
+  /* --- HERO STORY: буквы «Тихий ритуал…» поверх видео, затем кадр Карима --- */
+  .krb-hero__still, .krb-hero__story{ display:none; }
+  .krb-root.krb-story-on .krb-hero__still{ display:block; position:absolute; inset:0; opacity:0; overflow:hidden; }
+  .krb-hero__still img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; will-change:transform, filter; }
+  .krb-hero__still::after{ content:''; position:absolute; inset:0; pointer-events:none;
+    background: linear-gradient(180deg, rgba(10,8,7,.55) 0%, rgba(10,8,7,0) 26%, rgba(10,8,7,0) 62%, rgba(10,8,7,.78) 100%),
+                radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.45) 100%); }
+  .krb-hero__stillcap{ position:absolute; z-index:1; left: clamp(20px,5vw,64px); bottom: clamp(36px,6vw,72px);
+    font: 500 11px/1 var(--krb-sans); letter-spacing:.32em; text-transform:uppercase; }
+  #krb-hero .krb-hero__stillcap{ color: var(--krb-gold-2); }
+  .krb-root.krb-rtl .krb-hero__stillcap{ left:auto; right: clamp(20px,5vw,64px); }
+
+  .krb-root.krb-story-on .krb-hero__story{
+    display:grid; place-items:center; position:absolute; inset:0; z-index:3; pointer-events:none;
+    padding: var(--krb-header-h, 91px) clamp(24px,6vw,96px) 40px; text-align:center;
+  }
+  .krb-hero__storyTitle{
+    font-family: var(--krb-serif); font-weight:600; font-size: clamp(36px, 5.4vw, 84px);
+    line-height:1.12; max-width: 1150px; margin:0 auto; color:#fff;
+    text-shadow: 0 4px 40px rgba(0,0,0,.6);
+  }
+  .krb-hero__storyTitle strong{ font-weight:700; }
+  .krb-hero__storyTitle em{ font-style:italic; font-weight:400; }
+  #krb-hero .krb-hero__storyTitle em .krb-ch{ color: var(--krb-gold-2); }
+  .krb-hero__storyTitle .krb-w{ display:inline-block; white-space:nowrap; }
+  .krb-hero__storyTitle .krb-ch{ display:inline-block; opacity:0; will-change: transform, opacity, filter; }
+
+  /* заголовок манифеста и отдельный блок с фото уже показаны в сцене — не дублируем */
+  .krb-root.krb-story-on .krb-manifesto__label,
+  .krb-root.krb-story-on .krb-manifesto h2,
+  .krb-root.krb-story-on .krb-portrait{ display:none; }
+  .krb-root.krb-story-on .krb-manifesto p{ margin-top:0; font-size: clamp(19px, 1.9vw, 26px); max-width: 760px; }
+
+  /* --- ФИНАЛ: стойка ресепшн на весь блок + запись «стеклом Apple» поверх --- */
+  .krb-finale__fog{ display:none; }
+  .krb-root .krb-finale__bg{ display:block; overflow:hidden; will-change: clip-path; }
+  .krb-root .krb-finale__bg img,
+  .krb-root[data-theme="day"] .krb-finale__bg img{
+    position:absolute; inset:0; margin:0; width:100% !important; max-width:none !important; height:100%;
+    object-fit:cover; object-position:center 42%; opacity:1 !important;
+    filter: contrast(1.04) saturate(1.06) brightness(.92) !important;
+    -webkit-mask-image:none !important; mask-image:none !important; transform-origin: 50% 60%;
+  }
+  /* только мягкие переходы сверху (из предыдущего блока) и снизу (под футер) */
+  .krb-root .krb-finale__bg::after,
+  .krb-root[data-theme="day"] .krb-finale__bg::after,
+  .krb-root:not([data-theme="day"]) .krb-finale__bg::after{
+    background:
+      linear-gradient(180deg, rgba(13,11,10,.55) 0%, rgba(13,11,10,0) 14%, rgba(13,11,10,0) 62%, rgba(10,8,7,.72) 84%, rgba(8,6,5,.95) 100%),
+      radial-gradient(ellipse 80% 60% at 50% 45%, transparent 50%, rgba(0,0,0,.35) 100%) !important;
+  }
+  /* карточка — жидкое стекло: прозрачная, видно стойку, мягкое размытие и блик по краю */
+  .krb-root .krb-booking__card,
+  .krb-root:not([data-theme="day"]) .krb-booking__card,
+  .krb-root[data-theme="day"] .krb-booking__card{
+    max-width: 660px; border-radius: 30px;
+    background: linear-gradient(145deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 45%, rgba(255,255,255,.09) 100%) !important;
+    backdrop-filter: blur(9px) saturate(1.7) brightness(.82) !important;
+    -webkit-backdrop-filter: blur(9px) saturate(1.7) brightness(.82) !important;
+    border: 1px solid rgba(255,255,255,.22) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(255,255,255,.08),
+                inset 0 0 40px rgba(255,255,255,.05), 0 40px 100px -30px rgba(0,0,0,.65);
+  }
+  .krb-root .krb-booking__card::before{ display:none; }
+  .krb-root .krb-booking__card::after{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background: radial-gradient(120% 60% at 15% 0%, rgba(255,255,255,.18), transparent 55%); }
+  .krb-root .krb-booking__card > *{ position:relative; z-index:1; }
+  .krb-root .krb-booking__card h2, .krb-root .krb-booking__card .krb-info__value,
+  .krb-root .krb-booking__card .krb-info__value a, .krb-root .krb-booking__card .krb-info__value span{ color:#fbf5ea !important; text-shadow: 0 1px 14px rgba(0,0,0,.45); }
+  .krb-root .krb-booking__card > p, .krb-root .krb-booking__card small{ color: rgba(251,245,234,.82) !important; }
+  .krb-root .krb-booking__card .krb-info__row{ border-color: rgba(255,255,255,.16); }
+  .krb-root .krb-booking__card .krb-btn--ghost{ border-color: rgba(255,255,255,.4); color:#fff; background: rgba(255,255,255,.06); }
+  .krb-root .krb-booking__card .krb-btn{ border-radius: 999px; }
+  @media (max-width: 640px){ .krb-root .krb-booking__card{ border-radius: 24px; } }
+
+  /* стойка: sticky-сцена на высоту экрана; фото целиком по центру, по бокам — его же размытое свечение */
+  .krb-root .krb-finale__bg{ overflow: clip; }
+  .krb-finale__stage{ position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
+  .krb-root .krb-finale__bg img.krb-finale__ambient{
+    position:absolute; inset:-8%; width:116% !important; height:116%; object-fit:cover; object-position:center 60%;
+    filter: blur(46px) brightness(.5) saturate(1.3) !important; opacity:1 !important; transform:none;
+  }
+  .krb-root .krb-finale__bg img.krb-finale__desk{
+    position:absolute; inset:0; margin:0 auto; height:100%; width: calc(100svh * 1440 / 1755) !important; max-width:none !important;
+    transform-origin: 50% 70%;
+    object-fit:cover; filter: contrast(1.05) saturate(1.06) brightness(.95) !important; opacity:1 !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%) !important;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%) !important;
+  }
+  @media (max-aspect-ratio: 1/1){
+    .krb-root .krb-finale__bg img.krb-finale__desk{ width:100% !important; height:100%;
+      object-position:center 60%; -webkit-mask-image:none !important; mask-image:none !important; }
+  }
+  .krb-root .krb-finale__bg::after{ z-index:1; }
+  .krb-root .krb-finale{ overflow: clip; }
+
+/* ==========================================================================
+   v4 — ОТЗЫВЫ (колода стеклянных карточек с отражением) + КАРТА в два цвета
+   ========================================================================== */
+  .krb-voices{ background: var(--krb-bg-3); overflow:hidden; }
+  .krb-voices__grid{ display:grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(40px,6vw,110px); align-items:center; }
+  .krb-voices__num{ display:flex; align-items:flex-end; gap:22px; margin-top:22px; }
+  .krb-voices__num b{ font-family: var(--krb-serif); font-weight:600; font-size: clamp(84px, 10vw, 150px); line-height:.82; color: var(--krb-ink);
+    font-variant-numeric: tabular-nums; letter-spacing:-.02em; }
+  .krb-voices__stars{ display:flex; gap:6px; padding-bottom:12px; }
+  .krb-voices__stars i, .krb-rev__stars i{ display:block; width:22px; height:22px; }
+  .krb-voices__stars svg, .krb-rev__stars svg{ width:100%; height:100%; fill: var(--krb-gold-2); }
+  .krb-voices__stars i{ opacity:.18; transform: scale(.6) rotate(-20deg); transition: opacity .5s, transform .7s cubic-bezier(.2,1.6,.4,1); }
+  .krb-voices__stars.is-lit i{ opacity:1; transform:none; }
+  .krb-voices__stars.is-lit i:nth-child(2){ transition-delay:.12s; } .krb-voices__stars.is-lit i:nth-child(3){ transition-delay:.24s; }
+  .krb-voices__stars.is-lit i:nth-child(4){ transition-delay:.36s; } .krb-voices__stars.is-lit i:nth-child(5){ transition-delay:.48s; }
+  .krb-voices__meta{ margin-top:16px; color: var(--krb-ink-dim); font-size:14px; letter-spacing:.04em; }
+  .krb-voices__score h2{ font-family: var(--krb-serif); font-weight:700; font-size: clamp(30px,3.6vw,50px); line-height:1.1; margin-top: clamp(28px,4vw,48px); }
+  .krb-voices__score h2 em{ font-style:italic; font-weight:500; color: var(--krb-gold-2); }
+  .krb-voices__btns{ margin-top:34px; display:flex; gap:14px; flex-wrap:wrap; }
+
+  .krb-voices__deck{ position:relative; outline:none; }
+  .krb-voices__stack{ position:relative; height: clamp(300px, 30vw, 360px); touch-action: pan-y; cursor:grab;
+    -webkit-box-reflect: below 18px linear-gradient(transparent 64%, rgba(255,255,255,.16)); }
+  .krb-voices__stack:active{ cursor:grabbing; }
+  .krb-rev{ position:absolute; inset: 22px 30px 0 0; margin:0; padding: clamp(26px,3vw,40px); border-radius:28px;
+    display:flex; flex-direction:column; justify-content:space-between; gap:20px; user-select:none;
+    background: linear-gradient(150deg, rgba(255,255,255,.11), rgba(255,255,255,.03) 50%, rgba(201,162,75,.08));
+    border:1px solid rgba(255,255,255,.14); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 30px 70px -30px rgba(0,0,0,.8);
+    transition: transform .8s cubic-bezier(.2,.8,.2,1), opacity .6s; transform-origin: 50% 100%; will-change: transform; }
+  .krb-rev::before{ content:'\201C'; position:absolute; right:26px; top:-6px; font: 700 140px/1 var(--krb-serif); color: rgba(201,162,75,.16); pointer-events:none; }
+  .krb-rev__stars{ display:flex; gap:4px; } .krb-rev__stars i{ width:16px; height:16px; }
+  .krb-rev blockquote{ margin:0; font-family: var(--krb-serif); font-size: clamp(19px,1.8vw,25px); line-height:1.4; color: var(--krb-ink);
+    display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+  .krb-rev figcaption{ display:flex; align-items:center; gap:14px; }
+  .krb-rev figcaption b{ display:block; font-weight:500; font-size:15px; color: var(--krb-ink); }
+  .krb-rev figcaption small{ display:block; margin-top:3px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color: var(--krb-gold-2); }
+  .krb-rev__ava{ width:44px; height:44px; border-radius:50%; display:grid; place-items:center; flex:none;
+    font: 600 17px/1 var(--krb-serif); color:#1a120c; background: linear-gradient(135deg, #f1d58a, #b8893a); }
+  .krb-voices__nav{ position:relative; z-index:2; display:flex; align-items:center; gap:18px; margin-top: 90px; }
+  .krb-voices__arrow{ width:52px; height:52px; border-radius:50%; display:grid; place-items:center; color: var(--krb-ink);
+    border:1px solid var(--krb-line); background: rgba(255,255,255,.03); transition: background .3s, border-color .3s, transform .3s; }
+  .krb-voices__arrow:hover{ border-color: var(--krb-gold); background: rgba(201,162,75,.12); transform: scale(1.06); }
+  .krb-voices__arrow svg{ width:20px; height:20px; }
+  .krb-voices__dots{ display:flex; gap:8px; }
+  .krb-voices__dots button{ width:8px; height:8px; border-radius:99px; background: var(--krb-line); transition: width .4s, background .4s; }
+  .krb-voices__dots button.is-on{ width:30px; background: var(--krb-gold-2); }
+  .krb-root.krb-rtl .krb-rev{ inset: 22px 0 0 30px; }
+  .krb-root.krb-rtl .krb-voices__arrow svg{ transform: scaleX(-1); }
+
+  /* --- карта: графит + золото --- */
+  .krb-map{ position:relative; margin-top: clamp(70px,9vw,130px); height: clamp(380px, 46vw, 560px); border-radius: 32px; overflow:hidden;
+    isolation:isolate; border:1px solid rgba(201,162,75,.28); background:#141110;
+    box-shadow: 0 50px 120px -50px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.08); }
+  .krb-map iframe{ position:absolute; inset:-60px 0 0; width:100%; height: calc(100% + 60px); border:0; pointer-events:none;
+    filter: grayscale(1) invert(.92) contrast(1.15) brightness(.95); }
+  .krb-map__tint{ position:absolute; inset:0; pointer-events:none; mix-blend-mode: multiply;
+    background: radial-gradient(ellipse at 50% 50%, #d9b46a 0%, #b88d45 45%, #7a5a2c 100%); }
+  .krb-map::after{ content:''; position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(14,11,10,.75) 100%); }
+  .krb-map.is-live iframe{ pointer-events:auto; }
+  .krb-map.is-live .krb-map__unlock{ opacity:0; pointer-events:none; }
+  .krb-map__unlock{ position:absolute; inset:0; z-index:2; display:flex; align-items:flex-start; justify-content:center; padding-top:22px; background:none; }
+  .krb-map__unlock span{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#f3ead9; padding:9px 16px; border-radius:99px;
+    background: rgba(14,11,10,.45); border:1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    opacity:0; transform: translateY(-6px); transition: opacity .35s, transform .35s; }
+  .krb-map:hover .krb-map__unlock span{ opacity:1; transform:none; }
+  .krb-map__pin{ position:absolute; z-index:1; left:50%; top:calc(50% - 30px); width:0; height:0; pointer-events:none; }
+  .krb-map__pin b{ position:absolute; left:-11px; top:-11px; width:22px; height:22px; border-radius:50%; background: #f1d58a;
+    box-shadow: 0 0 0 5px rgba(14,11,10,.85), 0 0 30px 8px rgba(241,213,138,.6); }
+  .krb-map__pin i{ position:absolute; left:-40px; top:-40px; width:80px; height:80px; border-radius:50%; border:1.5px solid rgba(241,213,138,.8);
+    animation: krbPing 2.6s cubic-bezier(.2,.6,.3,1) infinite; }
+  .krb-map__pin i:nth-child(2){ animation-delay:1.3s; }
+  @keyframes krbPing{ from{ transform:scale(.2); opacity:1; } to{ transform:scale(2.2); opacity:0; } }
+  .krb-map__card{ position:absolute; z-index:3; left: clamp(16px,3vw,36px); bottom: clamp(16px,3vw,36px); width: min(360px, calc(100% - 32px));
+    padding: 26px 28px; border-radius: 24px; display:flex; flex-direction:column; gap:6px;
+    background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 30px 60px -20px rgba(0,0,0,.7); }
+  .krb-map__card b{ font-family: var(--krb-serif); font-size:26px; font-weight:600; color:#fbf5ea; margin-top:6px; }
+  .krb-map__card small{ color: rgba(251,245,234,.7); font-size:14px; }
+  .krb-map__card .krb-btn{ margin-top:16px; align-self:flex-start; border-radius:999px; }
+  .krb-root.krb-rtl .krb-map__card{ left:auto; right: clamp(16px,3vw,36px); }
+  @media (prefers-reduced-motion: reduce){ .krb-map__pin i{ animation:none; opacity:0; } }
+
+  @media (max-width: 900px){
+    .krb-voices__grid{ grid-template-columns: 1fr; }
+    .krb-voices__stack{ height: 330px; }
+    .krb-rev{ inset: 22px 16px 0 0; }
+    .krb-voices__nav{ margin-top: 70px; justify-content:center; }
+  }
+  @media (max-width: 640px){
+    .krb-voices__num{ gap:14px; } .krb-voices__stars i{ width:18px; height:18px; }
+    .krb-map{ height: 520px; border-radius: 24px; }
+    .krb-map iframe{ inset: -60px 0 0; }
+    .krb-map__card{ left:12px; right:12px; bottom:12px; width:auto; padding:22px; }
+    .krb-map__unlock span{ opacity:1; transform:none; }
+  }
+
+  @media (max-width: 768px){
+    .krb-hero__still img{ object-position: center 28%; }
+    .krb-hero__storyTitle{ font-size: clamp(34px, 9.6vw, 46px); line-height:1.16; }
+    .krb-root.krb-story-on .krb-hero__story{ padding: 80px 22px 40px; }
+    .krb-hero__stillcap{ bottom: 92px; }
+  }
+  /* колода: передняя карточка плотнее, у задних виден только силуэт */
+  .krb-rev{ background: linear-gradient(150deg, rgba(42,34,28,.92), rgba(22,18,15,.94) 55%, rgba(48,38,22,.92)); }
+  .krb-rev > *{ transition: opacity .5s; }
+  .krb-rev:not(.is-front) > *{ opacity:0; }
+  .krb-rev:not(.is-front)::before{ opacity:0; }
+  /* карта: служебные плашки Google за кадром, центр карты = центр блока */
+  .krb-map iframe{ inset:-90px 0 auto 0; height: calc(100% + 180px); }
+  .krb-map__pin{ top: calc(50% - 4px); }
+  @media (max-width: 640px){ .krb-map iframe{ inset:-90px 0 auto 0; } }
+  @media (max-width: 768px){
+    .krb-root .krb-finale__bg::after,
+    .krb-root[data-theme="day"] .krb-finale__bg::after,
+    .krb-root:not([data-theme="day"]) .krb-finale__bg::after{
+      background: linear-gradient(180deg, rgba(13,11,10,.55) 0%, rgba(13,11,10,0) 10%, rgba(13,11,10,0) 52%, rgba(10,8,7,.8) 68%, rgba(8,6,5,.96) 82%) !important; }
+  }
+  .krb-map iframe, .krb-map.is-live iframe{ inset:-170px auto auto -320px; width: calc(100% + 640px); height: calc(100% + 340px); }
+  @media (max-width: 640px){ .krb-map iframe, .krb-map.is-live iframe{ inset:-170px auto auto -320px; } }
+
+/* v4.1 — «Атмосфера»: под каждой карточкой фото полок (воск, гели, флаконы) */
+  .krb-has-bg{ position:relative; overflow:hidden; isolation:isolate; }
+  .krb-pbg{ position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+  .krb-pbg img{ position:absolute; top:0; left:-8%; width:116%; height:100%; object-fit:cover; object-position:center;
+    filter: brightness(.62) saturate(1.05); transform: scale(1.04); transition: filter .8s ease; }
+  .krb-pbg::after{ content:''; position:absolute; inset:0;
+    background: linear-gradient(90deg, rgba(10,8,7,.88) 0%, rgba(10,8,7,.55) 55%, rgba(10,8,7,.3) 100%),
+                linear-gradient(180deg, rgba(10,8,7,.5) 0%, transparent 30%, transparent 70%, rgba(10,8,7,.6) 100%); }
+  .krb-root.krb-rtl .krb-pbg::after{ background: linear-gradient(270deg, rgba(10,8,7,.88) 0%, rgba(10,8,7,.55) 55%, rgba(10,8,7,.3) 100%),
+                linear-gradient(180deg, rgba(10,8,7,.5) 0%, transparent 30%, transparent 70%, rgba(10,8,7,.6) 100%); }
+  /* активная карточка: фото чуть ярче; неактивные приглушены через opacity панели */
+  .krb-pillar.is-active .krb-pbg img{ filter: brightness(.78) saturate(1.12); }
+  .krb-has-bg h2, .krb-has-bg h3, .krb-has-bg p, .krb-has-bg .krb-hscroll__hint{ color:#f3ead9; text-shadow: 0 2px 20px rgba(0,0,0,.5); }
+  .krb-has-bg p{ color: rgba(243,234,217,.85) !important; }
+  .krb-pillar.krb-has-bg{ opacity:.5; }
+  .krb-pillar.krb-has-bg.is-active{ opacity:1; }
+  .krb-hscroll__panel.krb-has-bg{ border-right-color: rgba(201,162,75,.18); }
+  @media (max-width: 900px){
+    .krb-has-bg{ min-height: 78vh; border-radius: 22px; margin-right: 12px; border-right:0 !important; padding-top:40px !important; padding-bottom:40px !important; }
+    .krb-pbg img{ left:0; width:100%; }
+  }
+  .krb-root[data-theme="day"] .krb-has-bg h2, .krb-root[data-theme="day"] .krb-has-bg h3,
+  .krb-root[data-theme="day"] .krb-has-bg .krb-hscroll__hint{ color:#f3ead9 !important; }
+  .krb-root[data-theme="day"] .krb-has-bg p{ color: rgba(243,234,217,.88) !important; }
+  .krb-pbg img{ filter: brightness(.9) saturate(1.1); }
+  .krb-pillar.is-active .krb-pbg img{ filter: brightness(1.05) saturate(1.15); }
+  .krb-pbg::after{ background: linear-gradient(90deg, rgba(10,8,7,.78) 0%, rgba(10,8,7,.4) 50%, rgba(10,8,7,.12) 100%),
+                linear-gradient(180deg, rgba(10,8,7,.45) 0%, transparent 28%, transparent 72%, rgba(10,8,7,.55) 100%); }
+  @media (max-width: 900px){
+    .krb-pbg::after{ background: linear-gradient(180deg, rgba(10,8,7,.2) 0%, rgba(10,8,7,.45) 35%, rgba(10,8,7,.82) 100%); }
+  }
+
+/* v4.2 — real product shelf photos are sharp & saturated: calmer grade + stronger scrim for legibility */
+.krb-pbg img{ filter: brightness(.62) saturate(.92) contrast(1.04); transition: filter .8s ease; }
+.krb-pillar.is-active .krb-pbg img{ filter: brightness(.74) saturate(1) contrast(1.05); }
+.krb-pbg::after{ background:
+  linear-gradient(90deg, rgba(10,8,7,.9) 0%, rgba(10,8,7,.68) 42%, rgba(10,8,7,.22) 100%),
+  linear-gradient(180deg, rgba(10,8,7,.5) 0%, transparent 30%, transparent 70%, rgba(10,8,7,.6) 100%); }
+.krb-root.krb-rtl .krb-pbg::after{ background:
+  linear-gradient(270deg, rgba(10,8,7,.9) 0%, rgba(10,8,7,.68) 42%, rgba(10,8,7,.22) 100%),
+  linear-gradient(180deg, rgba(10,8,7,.5) 0%, transparent 30%, transparent 70%, rgba(10,8,7,.6) 100%); }
+@media (max-width: 900px){
+  .krb-pbg img{ object-position: 65% center; }
+  .krb-pbg::after, .krb-root.krb-rtl .krb-pbg::after{ background: linear-gradient(180deg, rgba(10,8,7,.3) 0%, rgba(10,8,7,.62) 38%, rgba(10,8,7,.9) 100%); }
+}
+
+/* v4.3 — luxury header: 4 quiet links, centred glass pill, social buttons; no hints */
+@media (min-width: 901px){
+  .krb-nav-desktop{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    gap: 4px; padding: 5px; border-radius: 999px;
+    background: rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
+  .krb-nav-desktop a{ font-size:11px; letter-spacing:.2em; padding: 9px 18px; border-radius:999px;
+    color: rgba(243,234,217,.66); transition: color .3s ease, background .3s ease; }
+  .krb-nav-desktop a::after{ display:none; }
+  .krb-nav-desktop a:hover{ color:#f3ead9; background: rgba(255,255,255,.07); }
+  .krb-root.krb-rtl .krb-nav-desktop{ left:50%; right:auto; }
+}
+.krb-social{ display:flex; align-items:center; gap:8px; }
+.krb-social__btn{ width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+  color: rgba(243,234,217,.8); border:1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.03);
+  transition: color .3s ease, border-color .3s ease, background .3s ease, transform .3s ease; }
+.krb-social__btn svg{ width:16px; height:16px; }
+.krb-social__btn:hover{ color:#16110d; background: var(--krb-gold); border-color: var(--krb-gold); transform: translateY(-1px); }
+.krb-social__btn:focus-visible{ outline:2px solid var(--krb-gold); outline-offset:3px; }
+.krb-root[data-theme="day"] .krb-social__btn{ color:#1A0F0B; border-color:#1A0F0B; }
+.krb-root[data-theme="day"] .krb-nav-desktop{ background: rgba(26,15,11,.06); border-color: rgba(26,15,11,.35); }
+.krb-root[data-theme="day"] .krb-nav-desktop a{ color:#1A0F0B; }
+@media (max-width: 1100px) and (min-width: 901px){ .krb-nav-desktop a{ padding: 9px 12px; letter-spacing:.14em; } }
+@media (max-width: 640px){
+  .krb-header .krb-social{ display:none; }
+}
+.krb-menu__foot{ flex-wrap:wrap; align-items:center; }
+.krb-menu__soc{ display:inline-flex; align-items:center; gap:10px; padding: 11px 18px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.16); color: inherit; }
+.krb-menu__soc svg{ width:16px; height:16px; }
+.krb-menu__soc:hover{ border-color: var(--krb-gold); color: var(--krb-gold); }
+/* подсказки убраны */
+.krb-hscroll__hint, .krb-pillar__num, .krb-gallery__hint, .krb-crew__hint, .krb-hero__cue, .krb-scroll-cue{ display:none !important; }
+.krb-map__unlock span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+@media (min-width: 901px) and (max-width: 1240px){ .krb-header .krb-social{ display:none; } }
+.krb-menu__foot{ justify-content:center; }
+
+/* v4.4 — day theme: everything that sits on a dark photo/card stays light */
+.krb-root[data-theme="day"] .krb-finale .krb-booking h2,
+.krb-root[data-theme="day"] .krb-finale .krb-booking__card,
+.krb-root[data-theme="day"] .krb-finale .krb-booking__card p,
+.krb-root[data-theme="day"] .krb-finale .krb-booking__card span,
+.krb-root[data-theme="day"] .krb-finale .krb-booking__card small,
+.krb-root[data-theme="day"] .krb-finale .krb-info__value,
+.krb-root[data-theme="day"] .krb-finale .krb-info__value small,
+.krb-root[data-theme="day"] .krb-footer__mark,
+.krb-root[data-theme="day"] .krb-footer__city,
+.krb-root[data-theme="day"] .krb-footer__nav a,
+.krb-root[data-theme="day"] .krb-footer__bottom,
+.krb-root[data-theme="day"] .krb-footer__bottom span,
+.krb-root[data-theme="day"] .krb-footer__social a,
+.krb-root[data-theme="day"] .krb-credit{ color:#f3ead9 !important; }
+.krb-root[data-theme="day"] .krb-finale .krb-booking__card p{ color: rgba(243,234,217,.86) !important; }
+.krb-root[data-theme="day"] .krb-finale .krb-booking h2 em,
+.krb-root[data-theme="day"] .krb-footer__mark{ color: #e2c98a !important; }
+.krb-root[data-theme="day"] .krb-footer__top{ border-bottom-color: rgba(243,234,217,.18) !important; }
+.krb-root[data-theme="day"] .krb-footer__nav a:hover,
+.krb-root[data-theme="day"] .krb-footer__social a:hover{ color:#c9a45c !important; text-decoration:none; }
+.krb-root[data-theme="day"] .krb-finale .krb-booking__card{ border-color: rgba(255,255,255,.2) !important; }
+/* review cards are dark in both themes */
+.krb-root[data-theme="day"] .krb-rev blockquote{ color:#f3ead9 !important; }
+.krb-root[data-theme="day"] .krb-rev b{ color:#f3ead9 !important; }
+.krb-root[data-theme="day"] .krb-rev small{ color: rgba(243,234,217,.6) !important; }
+/* atmosphere italic words + hero caption on dark photos */
+.krb-root .krb-has-bg h2 em, .krb-root .krb-has-bg h3 em,
+.krb-root[data-theme="day"] .krb-atmos h2 em, .krb-root[data-theme="day"] .krb-pillar h3 em{ color: #e2c98a !important; }
+.krb-root[data-theme="day"] .krb-has-bg h2, .krb-root[data-theme="day"] .krb-pillar h3{ color:#f3ead9 !important; }
+.krb-root[data-theme="day"] .krb-hero__stillcap{ color: rgba(243,234,217,.8) !important; }
+/* manifesto collapsed to just the CTA when the hero story is on — no empty gap */
+.krb-root.krb-story-on .krb-manifesto{ padding-top: clamp(56px,8vw,96px); padding-bottom: clamp(56px,8vw,96px); }
+.krb-root.krb-story-on .krb-manifesto p{ margin-top:0; }
+.krb-root[data-theme="day"] .krb-footer__mark .krb-ltr{ color: #e2c98a !important; }
+/* mobile bottom padding (room for the music pill) must not show the page colour under the dark finale */
+.krb-root .krb-page{ background-image: linear-gradient(to top, #0b0807 0, #0b0807 var(--krb-page-pad,0px), transparent var(--krb-page-pad,0px)); }
+@media (max-width: 900px){ .krb-root .krb-page{ --krb-page-pad: 80px; } }
+
+.krb-root[data-theme="day"] .krb-footer__mark .krb-ltr{ color: color-mix(in srgb, #f6dfa0 calc(var(--p) * 100%), #e2c98a) !important; }
+
+/* =====================================================================
+   v5 — polish pass
+   ===================================================================== */
+/* service descriptions */
+.krb-service__desc{ margin-top:8px; font-size:14px; line-height:1.55; font-weight:300; color: var(--krb-ink-dim); max-width: 46ch; opacity:.85; }
+/* philosophy title: calmer, 3–4 lines */
+.krb-about h2{ font-size: clamp(30px,3.2vw,46px); line-height:1.12; }
+/* gallery captions: legible, refined */
+.krb-gallery__cap{ font-size:12px; letter-spacing:.22em; left:20px; bottom:18px; padding:7px 12px; border-radius:99px;
+  background: rgba(12,9,8,.38); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+/* manifesto after hero: only the short line, tight */
+.krb-root.krb-story-on .krb-manifesto p{ margin-bottom:0; }
+
+/* ---------- Day tone "cream" (alt, open with ?tone=cream), terracotta as accent ---------- */
+.krb-root[data-theme="day"][data-tone="cream"]{
+  --krb-bg:   #F4EDE2;
+  --krb-bg-2: #EFE6D8;
+  --krb-bg-3: #EAE0CF;
+  --krb-panel:#EAE0CF;
+  --krb-ink:  #1A0F0B;
+  --krb-ink-dim: #4a3a31;
+  --krb-gold: #A94F38;
+  --krb-gold-2: #A94F38;
+  --krb-accent: #A94F38;
+  --krb-line: rgba(26,15,11,.16);
+  --krb-shadow: 0 24px 60px rgba(60,35,20,.14);
+}
+body:has(.krb-root[data-theme="day"][data-tone="cream"]){ background:#F4EDE2; }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-header{ background: color-mix(in srgb, #F4EDE2 78%, transparent); border-bottom:1px solid rgba(26,15,11,.1); }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-header.krb-header--solid{ background: color-mix(in srgb, #F4EDE2 92%, transparent); border-bottom-color: rgba(26,15,11,.1); }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-nav-desktop{ background: rgba(255,255,255,.55); border-color: rgba(26,15,11,.1); }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-nav-desktop a{ color: rgba(26,15,11,.7); }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-nav-desktop a:hover{ color:#1A0F0B; background: rgba(169,79,56,.1); }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-social__btn{ border-color: rgba(26,15,11,.2); color:#1A0F0B; }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-social__btn:hover{ background:#A94F38; border-color:#A94F38; color:#fff; }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-lang__btn{ border-color: rgba(26,15,11,.2); }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-lang__menu{ background:#F4EDE2; border-color: rgba(26,15,11,.15); }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-lang__opt:hover{ background:#EAE0CF; }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-theme-toggle{ border-color: rgba(26,15,11,.2); }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-menu{ background:#F4EDE2; }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-menu__soc{ border-color: rgba(26,15,11,.2); }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-service:hover{ background:#EDE3D3; }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-service__desc{ color:#5a4a40; }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-finale{ background:#0b0807; }
+.krb-root[data-theme="day"][data-tone="cream"] .krb-sound{ background:#1A0F0B; color:#F4EDE2; }
+/* reflection under reviews only at night */
+.krb-root[data-theme="day"] .krb-voices__stack{ -webkit-box-reflect: unset; }
+
+/* ---------- Day theme default: noble terracotta (deeper, calmer, ivory accents) ---------- */
+.krb-root[data-theme="day"]:not([data-tone="cream"]){
+  --krb-bg:   #9B4B38;
+  --krb-bg-2: #934634;
+  --krb-bg-3: #A2523E;
+  --krb-panel:#A2523E;
+  --krb-ink:  #1C110D;
+  --krb-ink-dim: #3b2219;
+  --krb-gold: #F3E2C7;
+  --krb-gold-2: #F3E2C7;
+  --krb-accent: #F3E2C7;
+  --krb-line: rgba(28,17,13,.26);
+  --krb-shadow: 0 30px 70px rgba(40,14,6,.32);
+}
+body:has(.krb-root[data-theme="day"]:not([data-tone="cream"])){ background:#9B4B38; }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-header{ background: color-mix(in srgb, #9B4B38 80%, transparent); border-bottom:1px solid rgba(28,17,13,.22); }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-header.krb-header--solid{ background: color-mix(in srgb, #934634 92%, transparent); border-bottom-color: rgba(28,17,13,.22); }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-nav-desktop{ background: rgba(243,226,199,.08); border-color: rgba(243,226,199,.2); }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-nav-desktop a{ color: rgba(28,17,13,.82); }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-nav-desktop a:hover{ color:#1C110D; background: rgba(243,226,199,.18); }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-social__btn,
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-lang__btn,
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-theme-toggle{ border-color: rgba(28,17,13,.32); color:#1C110D; }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-social__btn:hover{ background:#F3E2C7; border-color:#F3E2C7; color:#1C110D; }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-lang__menu{ background:#A2523E; border-color: rgba(28,17,13,.25); }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-lang__opt:hover{ background:#934634; }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-menu{ background:#9B4B38; }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-menu__soc{ border-color: rgba(28,17,13,.3); }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-service:hover{ background: rgba(243,226,199,.07); }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-service__desc{ color: rgba(28,17,13,.72); }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-finale{ background:#0b0807; }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-sound{ background:#1C110D; color:#F3E2C7; }
+/* softer: hairlines instead of heavy black borders */
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-btn--ghost{ border-color: rgba(28,17,13,.45); }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-service__desc{ color:#2a1610 !important; opacity:.9; }
+
+/* v6 — mobile: horizontal blocks driven by vertical scroll (see mobileVDrive in main.js) */
+@media (max-width: 900px){
+  .is-vdrive{ overflow-x:hidden !important; scroll-snap-type:none !important; scroll-behavior:auto !important; touch-action: pan-y; cursor:default !important; }
+}
+
+/* =====================================================================
+   v7 — ЧИТАЕМОСТЬ (2026-12-08). Обе темы.
+   Текст: начертание 300 → 400, кегль абзацев 17–19px, подписи 12–13px,
+   межбуквенный разряд у капса чуть меньше. Терракотовая тема: абзацы —
+   светлые (#FFF3E3 на #9B4B38 ≈ 5.5:1 вместо ≈3:1 у тёмного текста);
+   заголовки остаются чёрными — крупный кегль, фирменная пара «терракот +
+   чёрный + светлый акцент».
+   ===================================================================== */
+.krb-root{ font-size:17px; }
+.krb-root p, .krb-root li, .krb-root blockquote{ font-weight:400; }
+.krb-hero__sub{ font-size: clamp(17px,1.7vw,20px) !important; font-weight:400 !important; line-height:1.6; }
+.krb-manifesto p,
+.krb-about__text p,
+.krb-team p.krb-lead,
+.krb-crew__lead,
+.krb-mm__text p,
+.krb-booking__card > p{ font-weight:400 !important; font-size: clamp(17px,1.35vw,19px) !important; line-height:1.72 !important; }
+.krb-pillar p{ font-weight:400; font-size: clamp(17px,1.45vw,20px); line-height:1.72; }
+.krb-service__desc{ font-weight:400 !important; font-size:16px !important; line-height:1.6; opacity:1 !important; }
+.krb-service__meta{ font-size:14px; letter-spacing:.06em; }
+.krb-ink-dim{ font-weight:400 !important; }
+
+/* мелкие подписи и капс: 10–11px → 12–13px */
+.krb-eyebrow, .krb-hscroll__hint, .krb-info__label, .krb-team__card .krb-team__role,
+.krb-crew__role, .krb-mm__label, .krb-mm__tags li, .krb-rev figcaption small,
+.krb-teamphoto__names li > span, .krb-service__book, .krb-menu__close, .krb-menu__foot,
+.krb-map__unlock span{ font-size:12.5px !important; letter-spacing:.16em !important; }
+.krb-gallery__cap{ font-size:12.5px; letter-spacing:.16em; }
+.krb-info__value small{ font-size:14px; }
+.krb-footer__nav a{ font-size:13px; letter-spacing:.12em; }
+.krb-footer__bottom{ font-size:13px; letter-spacing:.04em; }
+.krb-nav-desktop a, .krb-nav-desktop button{ font-size:12.5px !important; letter-spacing:.14em !important; }
+.krb-btn{ font-size:13px; letter-spacing:.14em; }
+.krb-voices__meta, .krb-map__card small{ font-size:15px; }
+
+/* ночь: вторичный текст чуть светлее */
+.krb-root:not([data-theme="day"]){ --krb-ink-dim:#ddd2c1; }
+
+/* терракота: абзацы светлые, заголовки чёрные */
+.krb-root[data-theme="day"]:not([data-tone="cream"]){ --krb-ink-dim:#FFF3E3; }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-service__desc{ color:#FFF3E3 !important; opacity:.92 !important; }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-nav-desktop a{ color:#1C110D; }
+/* терракота: все абзацы — светлые (перебивает старые #1A0F0B !important) */
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-manifesto p.krb-reveal,
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-about p.krb-reveal,
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-about__text p,
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-services__head p.krb-ink-dim,
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-pillar p,
+.krb-root[data-theme="day"]:not([data-tone="cream"]) p.krb-lead,
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-crew__lead,
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-booking__card p[data-i18n="bookingLead"],
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-voices__meta,
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-info__value small{ color:#FFF3E3 !important; }
+/* Jost вариативный: 450 — плотнее, но не жирно */
+.krb-root p, .krb-root li, .krb-root blockquote,
+.krb-manifesto p, .krb-about__text p, .krb-team p.krb-lead, .krb-crew__lead, .krb-mm__text p,
+.krb-booking__card > p, .krb-pillar p, .krb-service__desc, .krb-hero__sub, .krb-ink-dim{ font-weight:450 !important; }
+
+/* v8 — «Команда в сборе» на мобильном: кадр целиком (16:9), все трое мастеров видны */
+@media (max-width: 860px){
+  /* все 4 карточки галереи одинаковые; командный кадр панорамируется скроллом (main.js) */
+  .krb-gallery__grid{ align-items:stretch; }
+  .krb-gallery__item, .krb-gallery__item:nth-child(n){ flex: 0 0 84vw !important; width:84vw !important; max-width:none !important; height: min(105vw, 62svh) !important;
+    clip-path:none !important; opacity:1 !important; }
+  .krb-gallery__item img{ transform: scale(1.04) !important; will-change: object-position; }
+  .krb-gallery__item:nth-child(1) img{ object-position: 0% 50%; }
+}
+
+/* v8 — карта в терракотовой (дневной) теме: светлая, белая */
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-map{ background:#f4f1ec; border-color: rgba(255,243,227,.55);
+  box-shadow: 0 40px 100px -50px rgba(40,14,6,.6); }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-map iframe{ filter: grayscale(1) contrast(1.02) brightness(1.06) !important; }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-map__tint{ display:none; }
+/* карточка адреса на белой карте — тёмный текст */
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-map__card{ background: rgba(255,255,255,.72) !important; border-color: rgba(28,17,13,.12) !important; }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-map__card,
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-map__card *:not(.krb-btn):not(.krb-btn *){ color:#1C110D !important; }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-map__card small{ color: rgba(28,17,13,.75) !important; }
+.krb-root[data-theme="day"]:not([data-tone="cream"]) .krb-map::after{ opacity:.35; }
+
+/* v11 — правовые ссылки в подвале */
+.krb-footer__legal{ display:flex; gap:18px; flex-wrap:wrap; }
+.krb-footer__legal a{ color: var(--krb-ink-dim); text-decoration:none; border-bottom:1px solid transparent; transition: border-color .3s; }
+.krb-footer__legal a:hover{ border-bottom-color: currentColor; }

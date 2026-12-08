@@ -5,6 +5,17 @@
   if(!root) return;
 
   var hasGsap = !!window.gsap;
+  /* при перезагрузке всегда начинаем с первого экрана (hero), а не с места, где остановились */
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if(window.ScrollTrigger && ScrollTrigger.clearScrollMemory) ScrollTrigger.clearScrollMemory('manual');
+  if(location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  function krbToTop(){
+    if(window.krbLenis) window.krbLenis.scrollTo(0, { immediate:true, force:true });
+    window.scrollTo(0, 0);
+    if(window.ScrollTrigger) ScrollTrigger.update();
+  }
+  window.addEventListener('pageshow', function(e){ if(e.persisted) krbToTop(); });
   if(hasGsap){ gsap.registerPlugin(ScrollTrigger); }
 
   var isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
@@ -46,7 +57,7 @@
       manifestoText:"Пространство для своих в самом сердце Аликанте, где уважают традиции, ценят безупречный стиль. Мастер, который понимает с полуслова, и атмосфера, где все внимание уделено только вам.",
       altPortrait:"Бритва мастера Kareem", captionPortrait:"Kareem — Master Barber",
       aboutNum:"01 — Философия",
-      aboutTitle:"<em>Место,</em><br>построенное на честном подходе,<br>уважении к гостю<br>и верности ремеслу",
+      aboutTitle:"<em>Место,</em> построенное на честном подходе, уважении к гостю и верности ремеслу",
       aboutText1:"За плечами Карима — годы успешного дела и солидная школа большой барберии. В Аликанте он создал пространство совсем другого уровня — камерное, где нет суеты, а каждый гость окружён искренним вниманием. Безупречное мастерство хозяина сочетается с редким пониманием с полуслова: сюда с одинаковым удовольствием идут и взрослые мужчины, и мальчишки, а уходят всегда в отличном настроении, безупречно ухоженные и уверенные в себе. Здесь каждый визит начинается с крепкого рукопожатия и честного разговора, а порог переступают как дорогие гости.",
       aboutText2:"Тут не спешат. В традициях гостеприимства ценят каждого гостя, уделяя столько времени, сколько нужно для безупречного результата и спокойной беседы.",
       marqueeText:"Тихий ритуал <i>—</i> Забронировать визит <i>—</i> Мастерство, команда, стиль <i>—</i>",
@@ -83,7 +94,7 @@
       manifestoText:"Un espacio para los nuestros, en pleno corazón de Alicante, donde la tradición de la barbería clásica se encuentra con una atención impecable al detalle — desde el primer apretón de manos hasta el último toque de navaja.",
       altPortrait:"Navaja de latón de Kareem", captionPortrait:"Kareem — Maestro Barbero",
       aboutNum:"01 — Filosofía",
-      aboutTitle:"Una casa que se sostiene<br>en el <em>respeto</em> al huésped<br>y la fidelidad al oficio",
+      aboutTitle:"Una casa que se sostiene en el <em>respeto</em> al huésped y la fidelidad al oficio",
       aboutText1:"A espaldas de Kareem hay años de un negocio exitoso y una sólida escuela de gran barbería. En Alicante creó un espacio de un nivel completamente distinto — íntimo, sin prisas, donde cada huésped recibe una atención genuina. Su maestría impecable se combina con una rara capacidad de entender a la primera: aquí acuden con el mismo gusto hombres adultos y jóvenes, y todos se van de excelente humor, impecablemente arreglados y seguros de sí mismos.",
       aboutText2:"Aquí cada visita comienza con un apretón de manos firme y una conversación sincera, y se cruza el umbral como un huésped de honor. Aquí no se apresura nada. Fieles a la tradición de la hospitalidad, se dedica a cada huésped el tiempo que haga falta para un resultado impecable y una charla tranquila.",
       marqueeText:"Ritual sereno <i>—</i> Reservar visita <i>—</i> Maestría, equipo, estilo <i>—</i>",
@@ -120,7 +131,7 @@
       manifestoText:"A space for our own in the heart of Alicante, where tradition is respected and impeccable style is valued. A master who understands you at a glance, and an atmosphere where all attention is yours.",
       altPortrait:"Kareem's master razor", captionPortrait:"Kareem — Master Barber",
       aboutNum:"01 — Philosophy",
-      aboutTitle:"<em>A place</em><br>built on an honest approach,<br>respect for the guest<br>and devotion to the craft",
+      aboutTitle:"<em>A place</em> built on an honest approach, respect for the guest and devotion to the craft",
       aboutText1:"Kareem brings years of successful work and a solid grounding in big-city barbering. In Alicante he created a space of a different level — intimate, free of bustle, where every guest is surrounded by sincere attention. The owner's flawless craft is matched by a rare understanding at a glance: grown men and boys alike come here gladly, and always leave in a great mood, perfectly groomed and confident. Every visit starts with a firm handshake and an honest conversation, and guests are welcomed as honoured visitors.",
       aboutText2:"Nobody rushes here. In the spirit of hospitality, every guest gets as much time as it takes for a flawless result and a calm conversation.",
       marqueeText:"A quiet ritual <i>—</i> Book a visit <i>—</i> Craft, team, style <i>—</i>",
@@ -157,7 +168,7 @@
       manifestoText:"فضاء لأهل الذوق في قلب أليكانتي، حيث تلتقي تقاليد صالون الحلاقة الكلاسيكي بعناية لا تشوبها شائبة بالتفاصيل — من أول مصافحة إلى آخر لمسة من الموس.",
       altPortrait:"موس حلاقة نحاسي من كريم", captionPortrait:"كريم — كبير الحلاقين",
       aboutNum:"01 — الفلسفة",
-      aboutTitle:"بيتٌ يقوم<br>على <em>احترام</em> الضيف<br>والوفاء للحرفة",
+      aboutTitle:"بيتٌ يقوم على <em>احترام</em> الضيف والوفاء للحرفة",
       aboutText1:"خلف كريم سنوات من عمل ناجح ومدرسة عريقة في فن الحلاقة الكبرى. في أليكانتي، أنشأ فضاءً من مستوى مختلف تمامًا — حميميًا، بلا عجلة، حيث يحاط كل ضيف باهتمام صادق. تتلاقى حرفيته التي لا تشوبها شائبة مع قدرة نادرة على الفهم من أول إشارة: يقصده الرجال والصبية على حد سواء بنفس المتعة، ويغادرون دائمًا في مزاج ممتاز، بمظهر أنيق وثقة عالية بالنفس.",
       aboutText2:"هنا تبدأ كل زيارة بمصافحة حازمة وحديث صادق، ويُستقبل كل ضيف وكأنه ضيف عزيز. هنا لا أحد يستعجل. وفاءً لتقاليد الضيافة، يُمنح كل ضيف الوقت اللازم لنتيجة لا تشوبها شائبة وحديث هادئ.",
       marqueeText:"طقس هادئ <i>—</i> احجز زيارتك <i>—</i> حرفية وفريق وأسلوب <i>—</i>",
@@ -194,7 +205,7 @@
       manifestoText:"Простір для своїх у самому серці Аліканте, де традиції класичного барбершопу зустрічають бездоганну увагу до деталей — від першого рукостискання до останнього руху бритви.",
       altPortrait:"Латунна бритва Kareem", captionPortrait:"Kareem — головний барбер",
       aboutNum:"01 — Філософія",
-      aboutTitle:"Дім, який тримається<br>на <em>повазі</em> до гостя<br>і вірності ремеслу",
+      aboutTitle:"Дім, який тримається на <em>повазі</em> до гостя і вірності ремеслу",
       aboutText1:"За плечима Каріма — роки успішної справи та солідна школа великого барберства. В Аліканте він створив простір зовсім іншого рівня — камерний, без метушні, де кожен гість оточений щирою увагою. Бездоганна майстерність господаря поєднується з рідкісним умінням розуміти з півслова: сюди з однаковим задоволенням приходять і дорослі чоловіки, і хлопчаки, а йдуть завжди в чудовому настрої, бездоганно доглянуті та впевнені в собі.",
       aboutText2:"Тут кожен візит починається з міцного рукостискання та щирої розмови, а поріг переступають як дорогі гості. Тут не поспішають. У традиціях гостинності цінують кожного гостя, приділяючи стільки часу, скільки потрібно для бездоганного результату й спокійної бесіди.",
       marqueeText:"Тихий ритуал <i>—</i> Забронювати візит <i>—</i> Майстерність, команда, стиль <i>—</i>",
@@ -220,6 +231,158 @@
       btnBookOnline:"Записатися онлайн", btnCall:"Зателефонувати"
     }
   };
+
+  /* =====================================================================
+     0b. ТЕКСТЫ v3 — правки поверх словаря выше: смысл прежний, но без
+     повторов («тихий ритуал», «забронировать визит», «безупречный»,
+     «с полуслова», «работа на результат» встречались по 3–6 раз).
+     Плюс новые ключи блока «Команда» и окна мастера.
+     ===================================================================== */
+  var I18N_V3 = {
+    ru: {
+      closedNow:"Сейчас закрыто · откроемся в 09:00",
+      openNow:"Открыто сейчас · до 21:00",
+      cursorView:"Смотреть",
+      cursorOpen:"Открыть",
+      heroSub:"Мастерство, команда и стиль — в самом сердце Аликанте.",
+      manifestoText:"Пространство для своих, где уважают традиции и ценят безупречный стиль. Мастер, который понимает с полуслова, и атмосфера, в которой всё внимание — только вам.",
+      btnPickTime:"Выбрать время", altPortrait:"Карим за работой",
+      aboutText1:"За плечами Карима — годы успешного дела и солидная школа большой барберии. В Аликанте он создал пространство совсем другого уровня: без суеты, где каждого окружают искренним вниманием. Мастерство хозяина сочетается с умением услышать человека — сюда с одинаковым удовольствием идут и взрослые мужчины, и мальчишки, а уходят в отличном настроении, ухоженными и уверенными в себе. Каждый визит начинается с крепкого рукопожатия и честного разговора, а порог здесь переступают как дорогие гости.",
+      aboutText2:"Тут не спешат. По традициям гостеприимства каждому уделяют столько времени, сколько нужно для точного результата и спокойной беседы.",
+      marqueeText:"Стрижка фейд <i>—</i> Борода <i>—</i> Чистка лица с паром <i>—</i> Passatge Benferri, 2 <i>—</i>",
+      atmosTitle:"Атмосферу мы собираем по деталям: <em>свет</em>, кожа, латунь и мужской порядок.",
+      pillar1Text:"Стерильный инструмент и порядок в каждом движении. Ничего лишнего — дисциплина и уважение к процессу.",
+      pillar2Text:"Проверенные составы, масла и эссенции от небольших мануфактур. Никакого масс-маркета — только то, что действительно ухаживает за кожей.",
+      pillar3Text:"Без лишней суеты: уверенные движения, выверенный темп и качество, за которое не нужно оправдываться.",
+      galleryHint:"Проведите пальцем · Внутри KRB",
+      capGallery1:"Команда в сборе", capGallery2:"Золото и кожа", capGallery3:"Мойка", capGallery4:"Сквозь витрину",
+      teamLead:"Три мастера — одна школа. Запись помогает держать темп, но дверь открыта для каждого, кто ценит чистую работу и своё время.",
+      crewHint:"Нажмите на мастера — откроются его работы", crewWorks:"Работы мастера",
+      bookingTitle:"Запись и <em>контакты</em>",
+      bio_kareem:"Основатель барбершопа. Годы в большой барберии — теперь своё дело в Аликанте. Классика, фейды и борода; к нему приходят отцы с сыновьями.",
+      bio_samir:"Чистые фейды и текстура на кудрявых волосах, косы и плетения. Любит работу, где важна каждая линия.",
+      bio_zheka:"Кропы, скин-фейды и аккуратные переходы. Спокойная рука — к нему охотно садятся даже самые юные гости.",
+      tags_kareem:"Фейд|Классика|Борода", tags_samir:"Фейд|Текстура|Косы", tags_zheka:"Кроп|Скин-фейд|Детские"
+    },
+    en: {
+      closedNow:"Closed now · opens at 09:00",
+      openNow:"Open now · until 21:00",
+      cursorView:"View",
+      cursorOpen:"Open",
+      heroSub:"Craft, team, style — in the very heart of Alicante.",
+      manifestoText:"A space for our own, where tradition is respected and impeccable style is valued. A barber who understands you at a glance, and an atmosphere where all the attention is yours.",
+      btnPickTime:"Pick a time", altPortrait:"Kareem at work",
+      aboutText1:"Kareem brings years of successful business and a solid grounding in big-city barbering. In Alicante he built a space of a different level — unhurried, where everyone is surrounded by genuine attention. The owner's craft goes hand in hand with listening: grown men and boys come just as gladly, and leave in a great mood, well groomed and confident. Every visit starts with a firm handshake and an honest conversation, and everyone who walks in is welcomed as an honoured guest.",
+      aboutText2:"Nobody rushes here. True to the spirit of hospitality, everyone gets as much time as a precise result and a calm conversation take.",
+      marqueeText:"Fade haircut <i>—</i> Beard <i>—</i> Steam facial <i>—</i> Passatge Benferri, 2 <i>—</i>",
+      atmosTitle:"We build the atmosphere detail by detail: <em>light</em>, leather, brass and masculine order.",
+      pillar1Text:"Sterile tools and order in every movement. Nothing superfluous — discipline and respect for the process.",
+      pillar2Text:"Proven formulas, oils and essences from small manufactories. No mass market — only what truly cares for the skin.",
+      pillar3Text:"No fuss: confident movements, a measured pace and quality you never have to justify.",
+      galleryHint:"Swipe · Inside KRB",
+      capGallery1:"The team together", capGallery2:"Gold and leather", capGallery3:"Wash station", capGallery4:"Through the window",
+      teamLead:"Three barbers, one school. Booking keeps the pace, but the door is open to anyone who values clean work and their own time.",
+      crewHint:"Tap a barber to see their work", crewWorks:"Their work",
+      bookingTitle:"Booking & <em>contacts</em>",
+      bio_kareem:"Founder of the shop. Years in a big barbershop — now his own place in Alicante. Classic cuts, fades and beards; fathers bring their sons to him.",
+      bio_samir:"Clean fades and texture on curly hair, braids and plaits. Loves work where every line matters.",
+      bio_zheka:"Crops, skin fades and smooth transitions. A calm hand — even the youngest guests happily take his chair.",
+      tags_kareem:"Fade|Classic|Beard", tags_samir:"Fade|Texture|Braids", tags_zheka:"Crop|Skin fade|Kids"
+    },
+    es: {
+      closedNow:"Cerrado ahora · abrimos a las 09:00",
+      openNow:"Abierto ahora · hasta las 21:00",
+      cursorView:"Ver",
+      cursorOpen:"Abrir",
+      heroSub:"Maestría, equipo y estilo — en el corazón de Alicante.",
+      manifestoText:"Un espacio para los nuestros, donde se respeta la tradición y se valora un estilo impecable. Un barbero que te entiende a la primera y un ambiente donde toda la atención es para ti.",
+      btnPickTime:"Elegir hora", altPortrait:"Kareem trabajando",
+      aboutText1:"A espaldas de Kareem hay años de un negocio exitoso y una sólida escuela de gran barbería. En Alicante creó un espacio de otro nivel — sin prisas, donde cada persona recibe una atención sincera. Su oficio va de la mano de saber escuchar: vienen con el mismo gusto hombres y chavales, y todos se van de buen humor, bien arreglados y seguros de sí mismos. Cada visita empieza con un apretón de manos firme y una conversación honesta, y aquí se entra como un invitado de honor.",
+      aboutText2:"Aquí no hay prisa. Fieles a la hospitalidad, dedicamos a cada uno el tiempo que haga falta para un resultado preciso y una charla tranquila.",
+      marqueeText:"Corte fade <i>—</i> Barba <i>—</i> Limpieza facial con vapor <i>—</i> Passatge Benferri, 2 <i>—</i>",
+      atmosTitle:"La atmósfera la construimos detalle a detalle: <em>luz</em>, cuero, latón y orden masculino.",
+      pillar1Text:"Instrumental esterilizado y orden en cada movimiento. Nada de más — disciplina y respeto por el proceso.",
+      pillar2Text:"Fórmulas probadas, aceites y esencias de pequeñas manufacturas. Nada de gran consumo — solo lo que de verdad cuida la piel.",
+      pillar3Text:"Sin prisas innecesarias: movimientos seguros, un ritmo medido y una calidad que no necesita excusas.",
+      galleryHint:"Desliza · Dentro de KRB",
+      capGallery1:"El equipo al completo", capGallery2:"Oro y cuero", capGallery3:"Lavacabezas", capGallery4:"A través del cristal",
+      teamLead:"Tres barberos, una misma escuela. La cita ayuda a mantener el ritmo, pero la puerta está abierta para quien valora el trabajo limpio y su tiempo.",
+      crewHint:"Toca un barbero para ver sus trabajos", crewWorks:"Sus trabajos",
+      bookingTitle:"Reserva y <em>contacto</em>",
+      bio_kareem:"Fundador de la barbería. Años en una gran barbería — ahora su propio local en Alicante. Clásicos, fades y barba; los padres traen a sus hijos con él.",
+      bio_samir:"Fades limpios y textura en pelo rizado, trenzas y peinados trenzados. Le gusta el trabajo donde cada línea importa.",
+      bio_zheka:"Crops, skin fades y transiciones suaves. Mano tranquila — hasta los clientes más pequeños se sientan con gusto en su sillón.",
+      tags_kareem:"Fade|Clásico|Barba", tags_samir:"Fade|Textura|Trenzas", tags_zheka:"Crop|Skin fade|Niños"
+    },
+    ua: {
+      closedNow:"Зараз зачинено · відчинимо о 09:00",
+      openNow:"Відчинено зараз · до 21:00",
+      cursorView:"Дивитись",
+      cursorOpen:"Відкрити",
+      heroSub:"Майстерність, команда, стиль — у самому серці Аліканте.",
+      manifestoText:"Простір для своїх, де шанують традиції й цінують бездоганний стиль. Майстер, який розуміє з півслова, і атмосфера, де вся увага — тільки вам.",
+      btnPickTime:"Обрати час", altPortrait:"Карім за роботою",
+      aboutText1:"За плечима Каріма — роки успішної справи та солідна школа великого барберства. В Аліканте він створив простір зовсім іншого рівня — без метушні, де кожного оточують щирою увагою. Майстерність господаря поєднується з умінням почути людину: сюди з однаковим задоволенням приходять і дорослі чоловіки, і хлопчаки, а йдуть у чудовому настрої, доглянутими й упевненими в собі. Кожен візит починається з міцного рукостискання та чесної розмови, а поріг тут переступають як дорогі гості.",
+      aboutText2:"Тут не поспішають. За традиціями гостинності кожному приділяють стільки часу, скільки потрібно для точного результату й спокійної бесіди.",
+      marqueeText:"Стрижка фейд <i>—</i> Борода <i>—</i> Чистка обличчя з парою <i>—</i> Passatge Benferri, 2 <i>—</i>",
+      atmosTitle:"Атмосферу ми збираємо з деталей: <em>світло</em>, шкіра, латунь і чоловічий порядок.",
+      pillar1Text:"Стерильний інструмент і порядок у кожному русі. Нічого зайвого — дисципліна й повага до процесу.",
+      pillar2Text:"Перевірені склади, олії та есенції від невеликих мануфактур. Жодного мас-маркету — лише те, що справді доглядає за шкірою.",
+      pillar3Text:"Без зайвої метушні: впевнені рухи, вивірений темп і якість, за яку не треба виправдовуватися.",
+      galleryHint:"Проведіть пальцем · Всередині KRB",
+      capGallery1:"Команда в зборі", capGallery2:"Золото і шкіра", capGallery3:"Мийка", capGallery4:"Крізь вітрину",
+      teamLead:"Три майстри — одна школа. Запис допомагає тримати темп, але двері відчинені для кожного, хто цінує чисту роботу і свій час.",
+      crewHint:"Натисніть на майстра — відкриються його роботи", crewWorks:"Роботи майстра",
+      bookingTitle:"Запис і <em>контакти</em>",
+      bio_kareem:"Засновник барбершопу. Роки у великій барберії — тепер власна справа в Аліканте. Класика, фейди й борода; до нього приходять батьки із синами.",
+      bio_samir:"Чисті фейди й текстура на кучерявому волоссі, коси та плетіння. Любить роботу, де важлива кожна лінія.",
+      bio_zheka:"Кропи, скін-фейди та акуратні переходи. Спокійна рука — до нього охоче сідають навіть наймолодші гості.",
+      tags_kareem:"Фейд|Класика|Борода", tags_samir:"Фейд|Текстура|Коси", tags_zheka:"Кроп|Скін-фейд|Дитячі"
+    },
+    ar: {
+      closedNow:"مغلق الآن · نفتح الساعة 09:00",
+      openNow:"مفتوح الآن · حتى 21:00",
+      cursorView:"شاهد",
+      cursorOpen:"افتح",
+      heroSub:"حرفية وفريق وأسلوب — في قلب أليكانتي.",
+      manifestoText:"فضاء لأهل الذوق، حيث تُحترم التقاليد ويُقدَّر الأسلوب الرفيع. حلاق يفهمك من أول إشارة، وأجواء يكون فيها كل الاهتمام لك وحدك.",
+      btnPickTime:"اختر الموعد", altPortrait:"كريم أثناء العمل",
+      aboutText1:"خلف كريم سنوات من عمل ناجح ومدرسة متينة في صالونات الحلاقة الكبرى. في أليكانتي أنشأ فضاءً من مستوى مختلف — بلا عجلة، حيث يُحاط الجميع باهتمام صادق. تلتقي حرفيته بحسن الإصغاء: يأتي الرجال والصبية بالرغبة نفسها، ويغادرون بمزاج رائع وبمظهر أنيق وثقة بالنفس. تبدأ كل زيارة بمصافحة قوية وحديث صادق، ويُستقبل كل من يدخل كضيف عزيز.",
+      aboutText2:"لا أحد يستعجل هنا. وفاءً لتقاليد الضيافة، يُمنح كل ضيف الوقت الذي تتطلبه نتيجة دقيقة وحديث هادئ.",
+      marqueeText:"قصّة فيد <i>—</i> لحية <i>—</i> تنظيف الوجه بالبخار <i>—</i> Passatge Benferri, 2 <i>—</i>",
+      atmosTitle:"نبني الأجواء تفصيلةً تفصيلة: <em>الضوء</em> والجلد والنحاس والنظام الرجالي.",
+      pillar1Text:"أدوات معقّمة ونظام في كل حركة. لا شيء زائد — انضباط واحترام للعمل.",
+      pillar2Text:"تركيبات مجرّبة وزيوت وخلاصات من ورش صغيرة. لا منتجات تجارية — فقط ما يعتني بالبشرة حقًا.",
+      pillar3Text:"بلا عجلة: حركات واثقة وإيقاع محسوب وجودة لا تحتاج إلى تبرير.",
+      galleryHint:"مرّر بإصبعك · داخل KRB",
+      capGallery1:"الفريق مجتمعًا", capGallery2:"الذهب والجلد", capGallery3:"مغسلة الشعر", capGallery4:"عبر الواجهة",
+      teamLead:"ثلاثة حلاقين ومدرسة واحدة. الحجز يحافظ على الإيقاع، لكن الباب مفتوح لكل من يقدّر العمل النظيف ووقته.",
+      crewHint:"اضغط على الحلاق لرؤية أعماله", crewWorks:"أعمال الحلاق",
+      bookingTitle:"الحجز و<em>التواصل</em>",
+      bio_kareem:"مؤسس الصالون. سنوات في صالون حلاقة كبير — والآن مكانه الخاص في أليكانتي. قصّات كلاسيكية وفيد ولحية؛ يأتيه الآباء مع أبنائهم.",
+      bio_samir:"فيد نظيف وتكسير للشعر المجعّد، وضفائر وتسريحات مضفورة. يحب العمل الذي يهمّ فيه كل خط.",
+      bio_zheka:"قصّات كروب وسكين فيد وتدرّجات ناعمة. يد هادئة — حتى أصغر الضيوف يجلسون على كرسيه بسرور.",
+      tags_kareem:"فيد|كلاسيك|لحية", tags_samir:"فيد|تكسير|ضفائر", tags_zheka:"كروب|سكين فيد|أطفال"
+    }
+  };
+  /* v4: отзывы + карта */
+  var I18N_V4 = {
+    ru: { infoDays:"Ежедневно", infoHours:"Пн–Сб 09:00–21:00 · Вс 09:00–17:00", revMeta:"Средняя оценка · 3 отзыва на Setmore", svcd_fade:"Плавный переход от кожи, форма верха ножницами, укладка.", svcd_beard:"Форма и чёткий контур бороды, уход маслом.", svcd_combo:"Стрижка и борода за один визит — цельный образ.", svcd_kids:"Спокойная стрижка для мальчиков до 10 лет, без спешки.", svcd_senior:"Классическая аккуратная стрижка по особой цене.", svcd_facial:"Распаривание, очищение пор и успокаивающий уход.", navReviews:"Отзывы", revEyebrow:"Отзывы клиентов", revTitle:"Говорят <em>те, кто уже сидел в кресле</em>",
+          revAll:"Все отзывы", revSource:"Отзыв на Setmore", revAria:"Отзывы клиентов", mapHint:"Нажмите, чтобы двигать карту", mapRoute:"Построить маршрут", cursorDrag:"Листать" },
+    en: { infoDays:"Every day", infoHours:"Mon–Sat 09:00–21:00 · Sun 09:00–17:00", revMeta:"Average rating · 3 reviews on Setmore", svcd_fade:"Seamless skin fade, scissor-shaped top, styling.", svcd_beard:"Beard shaping with a sharp line-up and oil care.", svcd_combo:"Haircut and beard in one visit — one complete look.", svcd_kids:"A calm, unhurried cut for boys up to 10.", svcd_senior:"A neat classic cut at a special price.", svcd_facial:"Steam, deep pore cleansing and soothing care.", navReviews:"Reviews", revEyebrow:"Client reviews", revTitle:"Heard from <em>those who've sat in the chair</em>",
+          revAll:"All reviews", revSource:"Review on Setmore", revAria:"Client reviews", mapHint:"Tap to move the map", mapRoute:"Get directions", cursorDrag:"Swipe" },
+    es: { infoDays:"Todos los días", infoHours:"Lun–Sáb 09:00–21:00 · Dom 09:00–17:00", revMeta:"Valoración media · 3 reseñas en Setmore", svcd_fade:"Degradado desde piel, parte superior a tijera y peinado.", svcd_beard:"Forma y perfilado preciso de barba, cuidado con aceite.", svcd_combo:"Corte y barba en una sola visita: una imagen completa.", svcd_kids:"Un corte tranquilo y sin prisas para niños hasta 10 años.", svcd_senior:"Corte clásico y cuidado a un precio especial.", svcd_facial:"Vapor, limpieza de poros y cuidado calmante.", navReviews:"Opiniones", revEyebrow:"Opiniones", revTitle:"Lo dicen <em>quienes ya se sentaron en el sillón</em>",
+          revAll:"Todas las reseñas", revSource:"Reseña en Setmore", revAria:"Opiniones de clientes", mapHint:"Toca para mover el mapa", mapRoute:"Cómo llegar", cursorDrag:"Desliza" },
+    ua: { infoDays:"Щодня", infoHours:"Пн–Сб 09:00–21:00 · Нд 09:00–17:00", revMeta:"Середня оцінка · 3 відгуки на Setmore", svcd_fade:"Плавний перехід від шкіри, верх ножицями, укладання.", svcd_beard:"Форма й чіткий контур бороди, догляд олією.", svcd_combo:"Стрижка й борода за один візит — цілісний образ.", svcd_kids:"Спокійна стрижка для хлопчиків до 10 років, без поспіху.", svcd_senior:"Класична охайна стрижка за особливою ціною.", svcd_facial:"Розпарювання, очищення пор і заспокійливий догляд.", navReviews:"Відгуки", revEyebrow:"Відгуки клієнтів", revTitle:"Кажуть <em>ті, хто вже сидів у кріслі</em>",
+          revAll:"Усі відгуки", revSource:"Відгук на Setmore", revAria:"Відгуки клієнтів", mapHint:"Натисніть, щоб рухати карту", mapRoute:"Прокласти маршрут", cursorDrag:"Гортати" },
+    ar: { infoDays:"يوميًا", infoHours:"الإثنين–السبت 09:00–21:00 · الأحد 09:00–17:00", revMeta:"متوسط التقييم · 3 مراجعات على Setmore", svcd_fade:"تدرّج ناعم من الجلد، تشكيل الأعلى بالمقص وتصفيف.", svcd_beard:"تشكيل اللحية بحدود دقيقة مع العناية بالزيت.", svcd_combo:"قصّة ولحية في زيارة واحدة — إطلالة متكاملة.", svcd_kids:"قصّة هادئة دون استعجال للأولاد حتى 10 سنوات.", svcd_senior:"قصّة كلاسيكية أنيقة بسعر خاص.", svcd_facial:"بخار وتنظيف عميق للمسام وعناية مهدّئة.", navReviews:"الآراء", revEyebrow:"آراء العملاء", revTitle:"يقولها <em>من جلسوا على الكرسي</em>",
+          revAll:"كل المراجعات", revSource:"مراجعة على Setmore", revAria:"آراء العملاء", mapHint:"اضغط لتحريك الخريطة", mapRoute:"الاتجاهات", cursorDrag:"اسحب" }
+  };
+  Object.keys(I18N_V4).forEach(function(l){ Object.keys(I18N_V4[l]).forEach(function(k){ I18N[l][k] = I18N_V4[l][k]; }); });
+  Object.keys(I18N_V3).forEach(function(l){
+    if(!I18N[l]) return;
+    Object.keys(I18N_V3[l]).forEach(function(k){ I18N[l][k] = I18N_V3[l][k]; });
+  });
 
   function applyLang(lang){
     var dict = I18N[lang] ? lang : 'ru';
@@ -276,6 +439,7 @@
 
     var p = { v: 0 };
     var finish = function(){
+      krbToTop();
       document.documentElement.classList.remove('krb-lock');
       if(hasGsap){
         gsap.to(loader, { autoAlpha:0, duration:.8, ease:'power2.out', onComplete:function(){ loader.style.display='none'; playHeroIntro(); } });
@@ -655,8 +819,8 @@
       });
     });
 
-    // gallery items subtle scale on scroll
-    gsap.utils.toArray('.krb-gallery__item img').forEach(function(img){
+    // gallery items subtle scale on scroll (только десктоп — на мобильном галерея едет в пине)
+    if(!window.matchMedia('(max-width: 900px)').matches) gsap.utils.toArray('.krb-gallery__item img').forEach(function(img){
       gsap.fromTo(img, { scale:1.22 }, {
         scale:1.05, ease:'none',
         scrollTrigger: { trigger: img.closest('.krb-gallery__item'), start:'top bottom', end:'bottom top', scrub:true }
@@ -695,9 +859,14 @@
     if(th) gsap.fromTo(th, { x:dx, opacity:0 }, { x:0, opacity:1, ease:'power3.out',
           scrollTrigger:{ trigger:th, start:'top 95%', end:'top 60%', scrub:.8 } });
     // футер: фото порта слегка «дышит» при раскрытии
-    var fb = document.querySelector('.krb-finale__bg img');
-    if(fb) gsap.fromTo(fb, { yPercent:-5, scale:1.1 }, { yPercent:3, scale:1.1, ease:'none',
-          scrollTrigger:{ trigger:'#krbFinale', start:'top bottom', end:'bottom bottom', scrub:true } });
+    // финал: стойка «раскрывается» из скруглённого окна на весь блок, фото приближается
+    var fbg = document.querySelector('.krb-finale__bg'), fb = fbg && fbg.querySelector('.krb-finale__desk');
+    if(fbg && !reduceMotion){
+      gsap.fromTo(fbg, { clipPath:'inset(9% 12% 9% 12% round 48px)' }, { clipPath:'inset(0% 0% 0% 0% round 0px)', ease:'none',
+          scrollTrigger:{ trigger:'#krbFinale', start:'top 85%', end:'top top', scrub:true } });
+      gsap.fromTo(fb, { scale:1.22 }, { scale:1, ease:'none',
+          scrollTrigger:{ trigger:'#krbFinale', start:'top bottom', end:'top top', scrub:true } });
+    }
   }
 
   /* =====================================================================
@@ -707,39 +876,113 @@
      На мобильных/без GSAP — обычное поведение без пина.
      ===================================================================== */
   (function heroPin(){
+    if(window.ScrollTrigger) ScrollTrigger.config({ ignoreMobileResize: true });
     var hero = document.getElementById('krb-hero');
     if(!hero || !hasGsap || reduceMotion) return;
 
+    /* Сцена первого экрана (десктоп), всё на скролле, экран закреплён:
+       1) заголовок «Пространство Kareem» уходит вверх, видео темнеет;
+       2) «Тихий ритуал для мужчины…» — буквы падают сверху по одной;
+       3) текст растворяется, видео перетекает в кадр «Карим стрижёт Самира»;
+       4) кадр держится — и страница отпускается дальше. */
+    var title = hero.querySelector('.krb-hero__storyTitle');
+    var chars = [];
+    function splitTitle(){
+      if(!title) return;
+      var perWord = root.getAttribute('lang') === 'ar'; // арабская вязь — только по словам
+      (function walk(node){
+        Array.prototype.slice.call(node.childNodes).forEach(function(n){
+          if(n.nodeType === 1){ if(n.tagName !== 'BR') walk(n); return; }
+          if(n.nodeType !== 3 || !n.nodeValue.trim()) return;
+          var frag = document.createDocumentFragment();
+          n.nodeValue.split(/(\s+)/).forEach(function(w){
+            if(!w) return;
+            if(/^\s+$/.test(w)){ frag.appendChild(document.createTextNode(' ')); return; }
+            var ws = document.createElement('span'); ws.className = 'krb-w';
+            (perWord ? [w] : Array.from(w)).forEach(function(c){
+              var cs = document.createElement('span'); cs.className = 'krb-ch'; cs.textContent = c; ws.appendChild(cs);
+            });
+            frag.appendChild(ws);
+          });
+          node.replaceChild(frag, n);
+        });
+      })(title);
+      chars = Array.prototype.slice.call(title.querySelectorAll('.krb-ch'));
+    }
+    function paintChars(p){
+      // сначала просто идёт видео; буквы выплывают на отрезке прогресса .24 → .56
+      var local = Math.max(0, Math.min(1, (p - 0.24) / 0.32)), n = chars.length, w = 0.22;
+      for(var i = 0; i < n; i++){
+        var k = Math.max(0, Math.min(1, (local - (i / Math.max(1, n - 1)) * (1 - w)) / w));
+        k = 1 - Math.pow(1 - k, 3);
+        var st = chars[i].style;
+        st.opacity = k.toFixed(3);
+        st.transform = 'translate3d(0,' + ((1 - k) * -0.9).toFixed(3) + 'em,0) rotate(' + ((1 - k) * -8).toFixed(2) + 'deg)';
+        st.filter = k < 1 ? 'blur(' + ((1 - k) * 10).toFixed(1) + 'px)' : '';
+      }
+    }
+
     ScrollTrigger.matchMedia({
-      '(min-width: 769px)': function(){
+      'all': function(){
+        var mobile = window.matchMedia('(max-width: 768px)').matches;
         var img = hero.querySelector('.krb-hero__video');
         var scrim = hero.querySelector('.krb-hero__scrim');
         var body = hero.querySelector('.krb-hero__body');
         var badge = hero.querySelector('.krb-badge');
+        var still = hero.querySelector('.krb-hero__still');
+        var stillImg = still && still.querySelector('img');
+        var stillCap = still && still.querySelector('.krb-hero__stillcap');
+        var story = hero.querySelector('.krb-hero__story');
+        var useStory = !!(title && still && story);
+
+        if(useStory){ root.classList.add('krb-story-on'); splitTitle(); paintChars(0); }
 
         var tl = gsap.timeline({
           defaults: { ease: 'none' },
           scrollTrigger: {
             trigger: hero,
             start: 'top top',
-            end: '+=85%',
-            scrub: 0.7,
+            end: useStory ? (mobile ? '+=330%' : '+=420%') : '+=85%',
+            scrub: 0.8,
             pin: true,
             pinSpacing: true,
             anticipatePin: 1,
-            invalidateOnRefresh: true
+            invalidateOnRefresh: true,
+            onUpdate: useStory ? function(self){ paintChars(self.progress); } : null
           }
         });
-        tl.to(img, { scale: 1.16, yPercent: -8 }, 0)
-          .to(scrim, { opacity: 1 }, 0)
-          .to(body, { yPercent: -14, opacity: 0 }, 0)
-          ;
-        if(badge) tl.to(badge, { opacity: 0, scale: .85 }, 0);
+        if(useStory){
+          // 0–.14 текст первого экрана уходит · .14–.24 просто видео · .24–.56 буквы
+          // .56–.66 фраза держится · .66–.76 растворяется · .74–.92 кадр Карима · дальше пауза
+          tl.to(body, { yPercent: -18, opacity: 0, duration: .14 }, 0)
+            .to(scrim, { opacity: 1, duration: .24 }, .06)
+            .to(img, { scale: 1.12, yPercent: -4, duration: .74 }, 0)
+            .to(title, { opacity: 0, y: -50, filter: 'blur(12px)', duration: .1, ease: 'power1.in' }, .66)
+            .fromTo(still, { opacity: 0 }, { opacity: 1, duration: .16 }, .72)
+            .fromTo(stillImg, { scale: 1.18, filter: 'blur(14px) brightness(.6)' }, { scale: 1, filter: 'blur(0px) brightness(1)', duration: .22, ease: 'power2.out' }, .72)
+            .fromTo(stillCap, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .06 }, .9)
+            .to({}, { duration: .04 }, .96); // пауза на кадре перед отпусканием
+          if(badge) tl.to(badge, { opacity: 0, scale: .85, duration: .16 }, 0);
+        } else {
+          tl.to(img, { scale: 1.16, yPercent: -8 }, 0)
+            .to(scrim, { opacity: 1 }, 0)
+            .to(body, { yPercent: -14, opacity: 0 }, 0);
+          if(badge) tl.to(badge, { opacity: 0, scale: .85 }, 0);
+        }
+
+        // смена языка: пересобрать буквы и сразу выставить текущее состояние
+        var mo = null;
+        if(useStory){
+          mo = new MutationObserver(function(){ setTimeout(function(){ splitTitle(); paintChars(tl.scrollTrigger ? tl.scrollTrigger.progress : 0); }, 0); });
+          mo.observe(root, { attributes:true, attributeFilter:['lang'] });
+        }
 
         return function(){
+          if(mo) mo.disconnect();
+          root.classList.remove('krb-story-on');
           if(tl.scrollTrigger) tl.scrollTrigger.kill();
           tl.kill();
-          gsap.set([img, scrim, body, badge].filter(Boolean), { clearProps: 'all' });
+          gsap.set([img, scrim, body, badge, title, still, stillImg, stillCap].filter(Boolean), { clearProps: 'all' });
         };
       }
     });
@@ -786,6 +1029,11 @@
             gsap.fromTo(el, { x: 140 }, { x: -140, ease:'none',
               scrollTrigger: { trigger: panel, containerAnimation: tween, start:'left right', end:'right left', scrub:true } });
           });
+          // фоны карточек «Атмосферы» (полки с косметикой) едут медленнее — глубина
+          track.querySelectorAll('.krb-pbg img').forEach(function(im){
+            gsap.fromTo(im, { xPercent: -7 }, { xPercent: 7, ease:'none',
+              scrollTrigger: { trigger: im.closest('.krb-hscroll__panel'), containerAnimation: tween, start:'left right', end:'right left', scrub:true } });
+          });
           entries.push({ tween: tween, track: track, pin: pin });
         });
 
@@ -800,6 +1048,65 @@
       }
     });
 
+    ScrollTrigger.refresh();
+  })();
+
+  /* =====================================================================
+     9b-m. MOBILE: горизонтальные блоки едут от ВЕРТИКАЛЬНОГО скролла.
+     Секция пинится, а её горизонтальный скроллер прокручивается
+     (scrollLeft) по мере того, как человек листает вниз. Ритм:
+     вертикаль → горизонталь → вертикаль → горизонталь…
+     Атмосфера · Галерея · Команда.
+     ===================================================================== */
+  (function mobileVDrive(){
+    if(!hasGsap) return;
+    var pairs = [
+      ['#krb-atmos',  '#krbAtmosPin'],
+      ['.krb-gallery','#krbGalleryGrid'],
+      ['#krb-team',   '#krbCrewGrid']
+    ];
+    ScrollTrigger.matchMedia({
+      '(max-width: 900px)': function(){
+        var made = [];
+        pairs.forEach(function(pr){
+          var section = document.querySelector(pr[0]);
+          var sc = document.querySelector(pr[1]);
+          if(!section || !sc) return;
+          sc.classList.add('is-pinned-mode', 'is-vdrive');
+          sc.scrollLeft = 0;
+          var max = function(){ return Math.max(0, sc.scrollWidth - sc.clientWidth); };
+          // галерея: сначала кадр «Команда в сборе» панорамирует внутри карточки
+          // (Самир → Карим → Жека), потом лента уходит вбок
+          var panImg = (pr[1] === '#krbGalleryGrid') ? sc.querySelector('.krb-gallery__item:first-child img') : null;
+          var panPx = function(){ return panImg ? Math.round(window.innerHeight * 0.9) : 0; };
+          var tw = gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: {
+              trigger: section,
+              start: function(){ return section.offsetHeight < window.innerHeight ? 'center center' : 'bottom bottom'; },
+              end: function(){ return '+=' + Math.round(max() * 1.15 + panPx()); },
+              pin: true,
+              scrub: 0.6,
+              anticipatePin: 1,
+              invalidateOnRefresh: true
+            }
+          });
+          if(panImg){
+            tw.fromTo(panImg, { objectPosition: '0% 50%' }, { objectPosition: '100% 50%', duration: panPx() / Math.max(1, max() * 1.15) });
+          }
+          tw.to(sc, { scrollLeft: max, duration: 1 });
+          made.push({ tw: tw, sc: sc, img: panImg });
+        });
+        return function(){
+          made.forEach(function(m){
+            if(m.tw.scrollTrigger) m.tw.scrollTrigger.kill();
+            m.tw.kill();
+            m.sc.classList.remove('is-pinned-mode', 'is-vdrive');
+            if(m.img) gsap.set(m.img, { clearProps:'objectPosition' });
+          });
+        };
+      }
+    });
     ScrollTrigger.refresh();
   })();
 
@@ -872,7 +1179,13 @@
     }
     document.querySelectorAll('[data-book]').forEach(function(el){
       var id = el.getAttribute('data-book');
-      var url = (id === 'main') ? main : ((sm.services && sm.services[id]) || main);
+      var url;
+      if(id === 'main') url = main;
+      else if(id.indexOf('staff:') === 0){
+        var sid = sm.staff && sm.staff[id.slice(6)];
+        url = (sid && main) ? main.replace(/\/+$/, '') + '/team/' + sid : main;
+      }
+      else url = (sm.services && sm.services[id]) || main;
       if(url){
         el.setAttribute('href', url);
         el.setAttribute('target', '_blank');
@@ -894,11 +1207,21 @@
         el.hidden = false;
         el.setAttribute('href', url);
         if(/^https?:/.test(url)){ el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener'); }
+      } else if(el.hasAttribute('data-keep')){
+        /* соцсеть ещё без ссылки: кнопка видна, но никуда не ведёт */
+        el.hidden = false;
+        el.setAttribute('href', '#');
+        el.setAttribute('aria-disabled', 'true');
+        el.classList.add('is-pending');
       } else {
         el.hidden = true;
       }
     });
   }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a.is-pending');
+    if(a && a.getAttribute('href') === '#') e.preventDefault();
+  });
   root.__krbBindLinks = bookingLinks;
   bookingLinks('ru');
 
@@ -963,16 +1286,25 @@
       });
     }
 
+    /* У каждого языка своя страница (SEO): / — испанский (основной), /ru, /en, /ua, /ar.
+       Переключение остаётся мгновенным, адрес в строке меняется на страницу языка. */
+    var LANG_PATH = { es:'/', ru:'/ru', en:'/en', ua:'/ua', ar:'/ar' };
     opts.forEach(function(o){
       o.addEventListener('click', function(){
-        setLang(o.getAttribute('data-lang'));
+        var l = o.getAttribute('data-lang');
+        setLang(l);
+        if(LANG_PATH[l] && /^https?:/.test(location.protocol + '//') && history.replaceState){
+          try{ history.replaceState(null, '', LANG_PATH[l] + location.search); }catch(e){}
+        }
+        document.documentElement.setAttribute('lang', l === 'ua' ? 'uk' : l);
         closeMenu();
       });
     });
 
+    var pageLang = root.getAttribute('data-page-lang');
     var saved = null;
     try{ saved = localStorage.getItem('krb-lang'); }catch(e){}
-    setLang((saved && I18N[saved]) ? saved : 'ru');
+    setLang((pageLang && I18N[pageLang]) ? pageLang : ((saved && I18N[saved]) ? saved : 'es'));
   })();
 
   /* =====================================================================
@@ -1022,7 +1354,7 @@
         s.style.setProperty('--i', i); s.textContent = ch === ' ' ? '\u00a0' : ch;
         el.appendChild(s); letters.push(s);
       });
-      var zone = el.closest('[data-team-card], li, .krb-footer__brand') || el;
+      var zone = el.closest('.krb-crew__card, [data-team-card], li, .krb-footer__brand') || el;
       function move(e){
         letters.forEach(function(s){
           var r = s.getBoundingClientRect();
@@ -1046,8 +1378,8 @@
       });
     });
 
-    // галерея: фото проявляются «шторкой»
-    if(hasGsap){
+    // галерея: фото проявляются «шторкой» (только десктоп: на мобильном clip-path по кадру — тяжело)
+    if(hasGsap && !window.matchMedia('(max-width: 900px)').matches){
       document.querySelectorAll('.krb-gallery__item').forEach(function(it){
         gsap.fromTo(it, { clipPath:'inset(14% 14% 14% 14% round 6px)', opacity:.0 },
           { clipPath:'inset(0% 0% 0% 0% round 0px)', opacity:1, ease:'power3.out',

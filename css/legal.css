@@ -1,0 +1,27 @@
+:root{ --bg:#131010; --ink:#f3ead9; --dim:#ddd2c1; --gold:#c9a24b; --line:rgba(243,234,217,.14); }
+*{ box-sizing:border-box; }
+html,body{ margin:0; background:var(--bg); color:var(--ink); }
+body{ font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-weight:450; font-size:18px; line-height:1.72; -webkit-font-smoothing:antialiased; }
+a{ color:var(--gold); }
+.lg-top{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px clamp(20px,5vw,64px); border-bottom:1px solid var(--line); }
+.lg-logo{ display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:600; font-size:22px; }
+.lg-logo img{ width:44px; height:44px; }
+.lg-back{ font-size:13px; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; color:var(--ink); border:1px solid var(--line); padding:10px 18px; border-radius:99px; }
+.lg-back:hover{ border-color:var(--gold); color:var(--gold); }
+main{ max-width:760px; margin:0 auto; padding: clamp(40px,7vw,90px) clamp(20px,5vw,40px) 80px; }
+.lg-eyebrow{ font-size:12.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin:0 0 14px; }
+h1{ font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:clamp(34px,5vw,54px); line-height:1.1; margin:0 0 10px; }
+.lg-date{ color:var(--dim); font-size:15px; margin:0 0 40px; }
+h2{ font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:clamp(22px,2.6vw,28px); margin:46px 0 12px; }
+p, li{ color:var(--dim); }
+ul{ padding-left:1.2em; }
+table{ width:100%; border-collapse:collapse; font-size:16px; margin:16px 0; }
+th, td{ text-align:left; padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--dim); }
+th{ color:var(--ink); font-weight:600; }
+.lg-data{ border:1px solid var(--line); border-radius:18px; padding:20px 24px; margin:18px 0; }
+.lg-data p{ margin:4px 0; }
+.lg-todo{ color:#e9b86a; font-style:italic; }
+footer{ border-top:1px solid var(--line); padding:26px clamp(20px,5vw,64px); display:flex; gap:20px; flex-wrap:wrap; justify-content:space-between; font-size:14px; color:var(--dim); }
+footer nav{ display:flex; gap:18px; flex-wrap:wrap; }
+footer a{ color:var(--dim); text-decoration:none; }
+footer a:hover{ color:var(--ink); }
