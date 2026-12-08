@@ -8,9 +8,9 @@
   <link rel="apple-touch-icon" href="media/logo.png">
 
   <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=20">
+  <link rel="stylesheet" href="css/fonts.css?v=25">
   <link rel="preload" as="image" href="media/hero-poster.webp">
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=25">
 
   <script type="application/ld+json">
   {
@@ -86,7 +86,7 @@
   <!-- HEADER -->
   <header class="krb-header" id="krbHeader">
     <a href="#krb-hero" class="krb-logo krb-magnetic">
-      <img src="media/logo.png" alt="KAREEM" width="56" height="56" style="width:56px;height:56px;object-fit:contain;flex-shrink:0;">
+      <img src="media/logo-168.webp" alt="KAREEM" width="56" height="56" fetchpriority="high" style="width:56px;height:56px;object-fit:contain;flex-shrink:0;">
       KAREEM
     </a>
     <nav class="krb-nav-desktop">
@@ -157,17 +157,13 @@
              .krb-hero__kb — медленный «кинонаезд» (Ken Burns) отдельно от пин-зума. -->
         <div class="krb-hero__kb">
           <video class="krb-hero__video" id="krbHeroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.webp" aria-hidden="true" tabindex="-1">
+            <source src="media/hero-m.mp4" type="video/mp4" media="(max-width: 768px)">
             <source src="media/hero.mp4" type="video/mp4">
           </video>
         </div>
         <div class="krb-hero__leak" aria-hidden="true"><i></i><i></i></div>
         <div class="krb-hero__bars" aria-hidden="true"></div>
         <div class="krb-hero__scrim"></div>
-        <!-- финал пин-сцены (десктоп): видео растворяется в кадр «Карим стрижёт Самира» -->
-        <div class="krb-hero__still" aria-hidden="true">
-          <picture><source media="(max-width: 768px)" srcset="media/hero-still-m.webp"><img src="media/hero-still.webp" alt="" loading="eager" decoding="async"></picture>
-          <span class="krb-hero__stillcap" data-i18n="captionPortrait">Kareem — Master Barber</span>
-        </div>
       </div>
 
 
@@ -202,13 +198,69 @@
       </div>
     </section>
 
-    <!-- PORTRAIT -->
+    <!-- PORTRAIT — убран (v23): разгружаем начало, после манифеста сразу сцена Карима.
+         Чтобы вернуть — раскомментировать.
     <section class="krb-section krb-portrait">
       <div class="krb-wrap">
         <div class="krb-portrait__frame krb-reveal">
           <img data-parallax src="media/work-kareem.webp" data-i18n-alt="altPortrait" alt="Карим за работой" loading="lazy">
           <span class="krb-portrait__cap" data-i18n="captionPortrait">Kareem — Master Barber</span>
         </div>
+      </div>
+    </section>
+    -->
+
+    <!-- ОСНОВАТЕЛЬ (v22). Сцена на прокрутке: кадр ч/б → цвет раскрывается кругом от лица,
+         цитата проявляется по словам. Дальше — история, портрет,
+         три шага ритуала и запись лично к Кариму. Логика — js/founder.js.
+         Фото: Google Drive фотосессия, кадры 0134 (сцена), 0102 (портрет), 0004–0006 (ритуал).
+         TODO: цитату fdQuote утвердить у Карима (сейчас черновик). -->
+    <section class="krb-founder" id="krb-founder">
+      <div class="krb-founder__scene">
+        <div class="krb-founder__stage">
+          <div class="krb-founder__media">
+            <picture class="krb-founder__bw"><source media="(max-width: 760px)" srcset="media/f-tall.webp"><img src="media/f-wide.webp" alt="" width="2400" height="1350" loading="lazy" decoding="async"></picture>
+            <picture class="krb-founder__color"><source media="(max-width: 760px)" srcset="media/f-tall.webp"><img src="media/f-wide.webp" data-i18n-alt="fdAlt" alt="Карим, основатель Kareem Barbershop" width="2400" height="1350" loading="lazy" decoding="async"></picture>
+          </div>
+          <div class="krb-founder__shade" aria-hidden="true"></div>
+          <div class="krb-founder__intro">
+            <span class="krb-founder__eyebrow" data-i18n="fdEyebrow">Основатель</span>
+            <h2 class="krb-founder__lede" data-i18n="fdLede">Человек, чьё имя<br><em>на вывеске</em>.</h2>
+          </div>
+          <blockquote class="krb-founder__quote">
+            <p data-i18n="fdQuote">Хорошая стрижка — это когда мужчина выходит увереннее, чем вошёл.</p>
+            <cite data-i18n="fdCite">Карим, основатель</cite>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="krb-wrap krb-founder__story">
+        <figure class="krb-founder__portrait">
+          <img src="media/f-portrait.webp" data-i18n-alt="fdAlt2" alt="Карим в своём барбершопе" width="1200" height="1500" loading="lazy" decoding="async">
+          <figcaption>Kareem · Alicante</figcaption>
+        </figure>
+        <div class="krb-founder__text">
+          <span class="krb-eyebrow krb-fade" data-i18n="fdKicker">История</span>
+          <h3 class="krb-founder__title krb-fade" data-i18n="fdTitle">Своё имя<br><em>не ставят на дверь случайно</em>.</h3>
+          <p class="krb-reveal" data-i18n="fdText">Годы в большой барберии научили Карима ремеслу. Своё место в Аликанте он открыл, чтобы работать так, как считает правильным: без спешки и с вниманием к каждому, кто садится в кресло. К нему приходят отцы с сыновьями — и возвращаются уже вместе.</p>
+          <div class="krb-founder__sign" aria-hidden="true">Kareem</div>
+          <a href="#krb-booking" class="krb-btn krb-magnetic krb-founder__cta" data-book="staff:kareem"><span data-i18n="fdCta">Записаться к Кариму</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="krb-wrap krb-founder__ritual">
+        <div class="krb-founder__ritual-head">
+          <span class="krb-eyebrow krb-fade" data-i18n="fdRitual">Ритуал Карима</span>
+        </div>
+        <ol class="krb-founder__steps">
+          <li class="krb-founder__step"><span class="krb-founder__shot"><img src="media/f-r1.webp" alt="" width="900" height="1125" loading="lazy" decoding="async"></span>
+            <span class="krb-founder__n">01</span><b data-i18n="fdS1">Взгляд</b><p data-i18n="fdS1t">Сначала разговор: форма головы, рост волос, ваш ритм жизни.</p></li>
+          <li class="krb-founder__step"><span class="krb-founder__shot"><img src="media/f-r2.webp" alt="" width="900" height="1125" loading="lazy" decoding="async"></span>
+            <span class="krb-founder__n">02</span><b data-i18n="fdS2">Линия</b><p data-i18n="fdS2t">Переход, которого не видно, и контур, который видно сразу.</p></li>
+          <li class="krb-founder__step"><span class="krb-founder__shot"><img src="media/f-r3.webp" alt="" width="900" height="1125" loading="lazy" decoding="async"></span>
+            <span class="krb-founder__n">03</span><b data-i18n="fdS3">Финиш</b><p data-i18n="fdS3t">Опасная бритва, укладка и последний взгляд в зеркало — вместе.</p></li>
+        </ol>
       </div>
     </section>
 
@@ -295,23 +347,23 @@
         <div class="krb-hscroll__track" id="krbAtmosTrack">
 
           <div class="krb-hscroll__panel krb-hscroll__panel--wide krb-has-bg">
-            <span class="krb-pbg" aria-hidden="true"><img src="media/atm-1.webp" alt="" loading="lazy"></span>
+            <span class="krb-pbg" aria-hidden="true"><picture><source media="(max-width: 768px)" srcset="media/atm-1-m.webp"><img src="media/atm-1.webp" alt="" loading="lazy" decoding="async"></picture></span>
             <span class="krb-eyebrow krb-fade" data-i18n="navAtmos">Атмосфера</span>
             <h2 class="krb-fade" style="margin-top:18px;" data-i18n="atmosTitle">Мы создаём атмосферу. Каждая деталь здесь — <em>созидание</em> света, кожи, латуни и мужского порядка.</h2>
           </div>
 
           <div class="krb-hscroll__panel krb-pillar krb-has-bg" data-pillar>
-            <span class="krb-pbg" aria-hidden="true"><img src="media/atm-2.webp" alt="" loading="lazy"></span>
+            <span class="krb-pbg" aria-hidden="true"><picture><source media="(max-width: 768px)" srcset="media/atm-2-m.webp"><img src="media/atm-2.webp" alt="" loading="lazy" decoding="async"></picture></span>
             <h3 data-i18n="pillar1Title">Чистая <em>работа</em></h3>
             <p data-i18n="pillar1Text">Безупречная стерильность инструмента и порядок в каждом движении. Ничего лишнего — только железобетонная дисциплина и уважение к процессу.</p>
           </div>
           <div class="krb-hscroll__panel krb-pillar krb-has-bg" data-pillar>
-            <span class="krb-pbg" aria-hidden="true"><img src="media/atm-3.webp" alt="" loading="lazy"></span>
+            <span class="krb-pbg" aria-hidden="true"><picture><source media="(max-width: 768px)" srcset="media/atm-3-m.webp"><img src="media/atm-3.webp" alt="" loading="lazy" decoding="async"></picture></span>
             <h3 data-i18n="pillar2Title">Мужской <em>арсенал</em></h3>
             <p data-i18n="pillar2Text">Проверенные составы, масла и эссенции от закрытых мануфактур. Никакого масс-маркета — только то, что работает на результат и уважает кожу.</p>
           </div>
           <div class="krb-hscroll__panel krb-pillar krb-has-bg" data-pillar>
-            <span class="krb-pbg" aria-hidden="true"><img src="media/atm-4.webp" alt="" loading="lazy"></span>
+            <span class="krb-pbg" aria-hidden="true"><picture><source media="(max-width: 768px)" srcset="media/atm-4-m.webp"><img src="media/atm-4.webp" alt="" loading="lazy" decoding="async"></picture></span>
             <h3 data-i18n="pillar3Title">Точный <em>расчёт</em></h3>
             <p data-i18n="pillar3Text">Никакой лишней суеты. Чёткая работа на результат: уверенные движения, безупречный темп и качество, за которое не нужно оправдываться.</p>
           </div>
@@ -325,19 +377,19 @@
       <div class="krb-wrap">
         <div class="krb-gallery__grid" id="krbGalleryGrid">
           <div class="krb-gallery__item krb-reveal" data-cursor="view">
-            <img src="media/g-team-wide.webp" data-i18n-alt="capGallery1" alt="Команда в сборе" decoding="async">
+            <img src="media/g-team-wide.webp" loading="lazy" data-i18n-alt="capGallery1" alt="Команда в сборе" decoding="async">
             <span class="krb-gallery__cap" data-i18n="capGallery1">Команда в сборе</span>
           </div>
           <div class="krb-gallery__item krb-reveal" data-cursor="view">
-            <img src="media/g-chair.webp" data-i18n-alt="capGallery2" alt="Золото и кожа" decoding="async">
+            <img src="media/g-chair.webp" loading="lazy" data-i18n-alt="capGallery2" alt="Золото и кожа" decoding="async">
             <span class="krb-gallery__cap" data-i18n="capGallery2">Золото и кожа</span>
           </div>
           <div class="krb-gallery__item krb-reveal" data-cursor="view">
-            <img src="media/g-glass-face.webp" data-i18n-alt="capGallery4" alt="Сквозь витрину" decoding="async">
+            <img src="media/g-glass-face.webp" loading="lazy" data-i18n-alt="capGallery4" alt="Сквозь витрину" decoding="async">
             <span class="krb-gallery__cap" data-i18n="capGallery4">Сквозь витрину</span>
           </div>
           <div class="krb-gallery__item krb-reveal" data-cursor="view">
-            <img src="media/g-wash.webp" data-i18n-alt="capGallery3" alt="Мойка" decoding="async">
+            <img src="media/g-wash.webp" loading="lazy" data-i18n-alt="capGallery3" alt="Мойка" decoding="async">
             <span class="krb-gallery__cap" data-i18n="capGallery3">Мойка</span>
           </div>
         </div>
@@ -379,6 +431,52 @@
               <span class="krb-crew__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </span>
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАБОТЫ (v21): сравнение «профиль / затылок» одного клиента (реальные пары кадров
+         из портфолио мастеров) + 6 избранных работ, по 2 на мастера. Клик по работе
+         открывает окно мастера (js/team.js → window.krbOpenMaster). Логика — js/works.js.
+         Когда будут настоящие «до/после» — заменить пары cmp-*a/b и подписи cmpA/cmpB. -->
+    <section class="krb-section krb-works" id="krb-works">
+      <div class="krb-wrap">
+        <div class="krb-works__head">
+          <div>
+            <span class="krb-eyebrow krb-fade" data-i18n="worksEyebrow">Работы</span>
+            <h2 class="krb-fade" data-i18n="worksTitle">Подпись мастера —<br><em>в каждой линии</em>.</h2>
+          </div>
+          <p class="krb-works__lead krb-reveal" data-i18n="worksLead">Настоящие клиенты, снято в нашем кресле. Без ретуши и чужих фото из интернета.</p>
+        </div>
+
+        <div class="krb-cmpx">
+          <div class="krb-cmp" id="krbCmp" data-cursor="drag" style="--p:50%">
+            <img class="krb-cmp__img krb-cmp__img--a" src="media/cmp-2b.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="krb-cmp__img krb-cmp__img--b" src="media/cmp-2a.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <span class="krb-cmp__tag krb-cmp__tag--a" data-i18n="cmpA">Профиль</span>
+            <span class="krb-cmp__tag krb-cmp__tag--b" data-i18n="cmpB">Затылок</span>
+            <span class="krb-cmp__line" aria-hidden="true"><span class="krb-cmp__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
+            <input class="krb-cmp__range" type="range" min="0" max="100" value="50" step="5" data-i18n-aria="cmpAria" aria-label="Сравнить ракурсы">
+          </div>
+          <div class="krb-cmpx__side">
+            <span class="krb-cmpx__kicker" data-i18n="cmpKicker">Один клиент · два ракурса</span>
+            <h3 class="krb-cmpx__title" data-i18n="cmpTitle">Стрижка, которую<br><em>видно со всех сторон</em></h3>
+            <p class="krb-cmpx__text" data-i18n="cmpText">Чистый переход на затылке так же важен, как форма спереди. Потяните линию — и посмотрите работу целиком.</p>
+            <div class="krb-cmpx__tabs" role="tablist">
+              <button type="button" class="krb-cmpx__tab is-on" role="tab" aria-selected="true" data-a="media/cmp-2b.webp" data-b="media/cmp-2a.webp" data-master="samir"><i>01</i><b data-i18n="nm_samir">Самир</b><span>Textured crop · taper</span></button>
+              <button type="button" class="krb-cmpx__tab" role="tab" aria-selected="false" data-a="media/cmp-3a.webp" data-b="media/cmp-3b.webp" data-flip data-master="zheka"><i>02</i><b data-i18n="nm_zheka">Жека</b><span>French crop · high fade</span></button>
+              <button type="button" class="krb-cmpx__tab" role="tab" aria-selected="false" data-a="media/cmp-1a.webp" data-b="media/cmp-1b.webp" data-flip data-master="samir"><i>03</i><b data-i18n="nm_samir">Самир</b><span>Short crop · skin fade</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="krb-works__grid" id="krbWorksGrid">
+          <button type="button" class="krb-work" data-cursor="open" data-master="kareem" data-work="1"><span class="krb-work__frame"><img src="media/wk-1.webp" alt="Slick back · low taper" width="1000" height="1250" loading="lazy" decoding="async"></span><span class="krb-work__cap"><i>01</i><b data-i18n="nm_kareem">Карим</b><span>Slick back · low taper</span></span></button>
+          <button type="button" class="krb-work" data-cursor="open" data-master="samir" data-work="5"><span class="krb-work__frame"><img src="media/wk-3.webp" alt="Textured crop · taper" width="1000" height="1250" loading="lazy" decoding="async"></span><span class="krb-work__cap"><i>02</i><b data-i18n="nm_samir">Самир</b><span>Textured crop · taper</span></span></button>
+          <button type="button" class="krb-work" data-cursor="open" data-master="zheka" data-work="7"><span class="krb-work__frame"><img src="media/wk-5.webp" alt="Bleached crop · mid fade" width="1000" height="1250" loading="lazy" decoding="async"></span><span class="krb-work__cap"><i>03</i><b data-i18n="nm_zheka">Жека</b><span>Bleached crop · mid fade</span></span></button>
+          <button type="button" class="krb-work" data-cursor="open" data-master="kareem" data-work="3"><span class="krb-work__frame"><img src="media/wk-2.webp" alt="Curly crop · line design" width="1000" height="1250" loading="lazy" decoding="async"></span><span class="krb-work__cap"><i>04</i><b data-i18n="nm_kareem">Карим</b><span>Curly crop · line design</span></span></button>
+          <button type="button" class="krb-work" data-cursor="open" data-master="samir" data-work="2"><span class="krb-work__frame"><img src="media/wk-4.webp" alt="Low taper · natural top" width="1000" height="1250" loading="lazy" decoding="async"></span><span class="krb-work__cap"><i>05</i><b data-i18n="nm_samir">Самир</b><span>Low taper · natural top</span></span></button>
+          <button type="button" class="krb-work" data-cursor="open" data-master="zheka" data-work="8"><span class="krb-work__frame"><img src="media/wk-6.webp" alt="Skin fade · crop" width="1000" height="1250" loading="lazy" decoding="async"></span><span class="krb-work__cap"><i>06</i><b data-i18n="nm_zheka">Жека</b><span>Skin fade · crop</span></span></button>
         </div>
       </div>
     </section>
@@ -469,8 +567,8 @@
       <div class="krb-finale__bg" aria-hidden="true">
         <!-- стойка целиком стоит на месте во весь экран, карточка записи проезжает поверх стеклом -->
         <div class="krb-finale__stage">
-          <img class="krb-finale__ambient" src="media/desk-full.webp" alt="" loading="lazy">
-          <img class="krb-finale__desk" src="media/desk-full.webp" alt="" loading="lazy">
+          <picture><source media="(max-width: 768px)" srcset="media/desk-full-m.webp"><img class="krb-finale__ambient" src="media/desk-full.webp" alt="" loading="lazy" decoding="async"></picture>
+          <picture><source media="(max-width: 768px)" srcset="media/desk-full-m.webp"><img class="krb-finale__desk" src="media/desk-full.webp" alt="" loading="lazy" decoding="async"></picture>
         </div>
       </div>
       <div class="krb-finale__fog" aria-hidden="true"><i></i><i></i></div>
@@ -529,7 +627,7 @@
               <a href="/cookies">Cookies</a>
               <button type="button" class="krb-footer__ck" data-consent="open" data-i18n="ckSettings">Настройки cookies</button>
             </nav>
-            <a class="krb-credit" href="https://withardesign.com" target="_blank" rel="noopener" title="withardesign.com" aria-label="AR design — withardesign.com"><span>by</span><img src="media/ar-logo.png" alt="AR" width="22" height="22"><span>design</span></a>
+            <a class="krb-credit" href="https://withardesign.com" target="_blank" rel="noopener" title="withardesign.com" aria-label="AR design — withardesign.com"><span>by</span><img src="media/ar-logo.png" alt="AR" width="22" height="22" loading="lazy" decoding="async"><span>design</span></a>
           </div>
           
         </div>
@@ -554,12 +652,14 @@
 
 </div>
 
-<script src="js/vendor/gsap.min.js?v=20"></script>
+<script src="js/vendor/gsap.min.js?v=25"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/vendor/lenis.min.js?v=20"></script>
-<script src="js/config.js?v=20"></script>
-<script src="js/main.js?v=20"></script>
-<script src="js/team.js?v=20"></script>
-<script src="js/fx.js?v=20"></script>
+<script src="js/vendor/lenis.min.js?v=25"></script>
+<script src="js/config.js?v=25"></script>
+<script src="js/main.js?v=25"></script>
+<script src="js/team.js?v=25"></script>
+<script src="js/works.js?v=25"></script>
+<script src="js/founder.js?v=25"></script>
+<script src="js/fx.js?v=25"></script>
 </body>
 </html>

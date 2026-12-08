@@ -91,6 +91,14 @@
     else { b.classList.add('is-on'); setPhoto(b.getAttribute('data-src')); }
   });
 
+  // v21: открыть мастера из секции «Работы» сразу с нужной работой крупно
+  window.krbOpenMaster = function(id, workNo, from){
+    if(!MASTERS[id]) return;
+    open(id, from);
+    var b = workNo ? worksEl.querySelectorAll('button[data-src]')[workNo - 1] : null;
+    if(b) b.click();
+  };
+
   dlg.querySelector('[data-close]').addEventListener('click', close);
   // клик по фону (вне карточки окна) закрывает
   dlg.addEventListener('click', function(e){

@@ -1831,3 +1831,200 @@ html.krb-ck-open .krb-root .krb-sound{ opacity:0; pointer-events:none; transform
     content:''; position:absolute; left:50%; top:50%; width:max(100%, 46px); height:max(100%, 46px); transform:translate(-50%,-50%);
   }
 }
+
+/* =====================================================================
+   v21 — РАБОТЫ: сравнение «профиль / затылок» + избранные работы
+   ===================================================================== */
+.krb-works{ background: var(--krb-bg-2); overflow:hidden; }
+.krb-works__head{ display:flex; align-items:flex-end; justify-content:space-between; gap:32px; flex-wrap:wrap; margin-bottom: clamp(44px,6vw,88px); }
+.krb-works__head h2{ font-family: var(--krb-serif); font-weight:700; font-size: clamp(34px,4.6vw,64px); line-height:1.06; margin-top:18px; }
+.krb-works__head h2 em{ font-style:italic; color: var(--krb-gold-2); font-weight:600; }
+.krb-works__lead{ max-width:380px; margin:0; color: var(--krb-ink-dim); font-weight:300; line-height:1.8; font-size:16px !important; }
+
+/* --- сравнение --- */
+.krb-cmpx{ display:grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: clamp(36px,6vw,110px); align-items:center; margin-bottom: clamp(90px,11vw,170px); }
+.krb-cmp{ position:relative; aspect-ratio:4/5; overflow:hidden; isolation:isolate;
+  border-radius: 999px 999px 18px 18px; background: var(--krb-panel);
+  box-shadow: 0 0 0 1px var(--krb-line), 0 40px 90px -40px rgba(0,0,0,.7);
+  touch-action: pan-y; user-select:none; -webkit-user-select:none; cursor: ew-resize; }
+.krb-cmp__img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none;
+  filter: contrast(1.04) saturate(.96); transition: opacity .28s ease; -webkit-user-drag:none; }
+.krb-cmp__img--b{ clip-path: inset(0 0 0 var(--p)); }
+.krb-cmp.is-swap .krb-cmp__img{ opacity:0; }
+.krb-cmp::after{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background: linear-gradient(transparent 62%, rgba(10,8,7,.6)); }
+.krb-cmp__line{ position:absolute; top:0; bottom:0; left: var(--p); z-index:2; width:1px; margin-left:-.5px; background:#e2c98a; box-shadow: 0 0 18px rgba(226,201,138,.55); pointer-events:none; }
+.krb-cmp__knob{ position:absolute; top:58%; left:50%; width:58px; height:58px; transform:translate(-50%,-50%); border-radius:50%;
+  display:grid; place-items:center; color:#f6e7c4; background: rgba(16,12,10,.42); border:1px solid rgba(226,201,138,.75);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: transform .5s cubic-bezier(.16,1,.3,1), background .3s; }
+.krb-cmp__knob svg{ width:22px; height:22px; }
+.krb-cmp:hover .krb-cmp__knob, .krb-cmp.is-drag .krb-cmp__knob{ transform:translate(-50%,-50%) scale(1.1); background: rgba(16,12,10,.6); }
+.krb-cmp__tag{ position:absolute; bottom:22px; z-index:2; padding:8px 14px; border-radius:99px; pointer-events:none;
+  font: 500 12px/1 var(--krb-sans); letter-spacing:.22em; text-transform:uppercase; color:#f6eee1;
+  background: rgba(16,12,10,.45); border:1px solid rgba(243,234,217,.22); transition: opacity .35s; }
+.krb-cmp__tag--a{ left:22px; } .krb-cmp__tag--b{ right:22px; }
+.krb-cmp.is-b .krb-cmp__tag--a, .krb-cmp.is-a .krb-cmp__tag--b{ opacity:0; }
+.krb-cmp__range{ position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; pointer-events:none; }
+.krb-cmp:focus-within{ outline: 2px solid #e2c98a; outline-offset: 4px; }
+
+.krb-cmpx__kicker{ display:block; font-size:12.5px; letter-spacing:.24em; text-transform:uppercase; color: var(--krb-gold); }
+.krb-cmpx__title{ margin:18px 0 0; font-family: var(--krb-serif); font-weight:600; font-size: clamp(30px,3.3vw,50px); line-height:1.08; color: var(--krb-ink); }
+.krb-cmpx__title em{ font-style:italic; color: var(--krb-gold-2); }
+.krb-cmpx__text{ margin:22px 0 0; max-width:460px; color: var(--krb-ink-dim); font-weight:300; line-height:1.8; font-size: clamp(16px,1.3vw,18px); }
+.krb-cmpx__tabs{ margin-top: clamp(28px,3.4vw,48px); border-top:1px solid var(--krb-line); }
+.krb-root .krb-cmpx__tab{ position:relative; display:grid; grid-template-columns: 44px auto 1fr; align-items:baseline; gap:14px; width:100%;
+  padding: 20px 0 20px 0; text-align:start; color: var(--krb-ink-dim); border-bottom:1px solid var(--krb-line); cursor:pointer;
+  transition: color .4s, padding .6s cubic-bezier(.16,1,.3,1); }
+.krb-cmpx__tab i{ font-family: var(--krb-serif); font-style:italic; font-size:15px; color: var(--krb-gold); }
+.krb-cmpx__tab b{ font-family: var(--krb-serif); font-weight:600; font-size: clamp(20px,1.8vw,26px); }
+.krb-cmpx__tab span{ justify-self:end; font-size:12px; letter-spacing:.16em; text-transform:uppercase; }
+.krb-cmpx__tab::before{ content:''; position:absolute; left:0; bottom:-1px; height:1px; width:0; background: var(--krb-gold-2); transition: width .8s cubic-bezier(.16,1,.3,1); }
+.krb-root .krb-cmpx__tab:hover, .krb-root .krb-cmpx__tab.is-on{ color: var(--krb-ink); }
+.krb-cmpx__tab.is-on::before{ width:100%; }
+@media (hover:hover){ .krb-root .krb-cmpx__tab:hover{ padding-inline-start:10px; } }
+
+/* --- сетка работ --- */
+.krb-works__grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: clamp(18px,2.6vw,40px); align-items:start; }
+.krb-root .krb-work{ display:block; width:100%; padding:0; text-align:start; color: var(--krb-ink); cursor:pointer; }
+.krb-work:nth-child(3n+2){ margin-top: clamp(60px,9vw,150px); }
+.krb-work:nth-child(3n+3){ margin-top: clamp(24px,3.5vw,60px); }
+.krb-work__frame{ position:relative; display:block; aspect-ratio:4/5; overflow:hidden; border-radius:14px; background: var(--krb-panel);
+  box-shadow: 0 0 0 1px var(--krb-line);
+  transition: clip-path 1.3s cubic-bezier(.7,0,.2,1), border-radius .8s cubic-bezier(.16,1,.3,1), box-shadow .6s; }
+.krb-work__frame img{ position:absolute; left:0; top:-8%; width:100%; height:116%; object-fit:cover;
+  filter: grayscale(.35) contrast(1.06) brightness(.9);
+  transition: filter 1s cubic-bezier(.16,1,.3,1), scale 1.4s cubic-bezier(.16,1,.3,1); }
+.krb-work.is-pre .krb-work__frame{ clip-path: inset(100% 0 0 0 round 14px); }
+.krb-work.is-pre .krb-work__frame img{ scale:1.25; }
+.krb-work.is-in .krb-work__frame{ clip-path: inset(0 0 0 0 round 14px); }
+.krb-work.is-in .krb-work__frame img{ scale:1; }
+.krb-work:nth-child(3n+2).is-in .krb-work__frame{ transition-delay:.12s; }
+.krb-work:nth-child(3n+3).is-in .krb-work__frame{ transition-delay:.24s; }
+@media (hover:hover){
+  .krb-work:hover .krb-work__frame{ border-radius: 999px 999px 14px 14px; box-shadow: 0 0 0 1px var(--krb-gold), 0 34px 80px -34px rgba(217,83,30,.5); }
+  .krb-work:hover .krb-work__frame img{ filter:none; scale:1.06; }
+}
+.krb-work__cap{ display:grid; grid-template-columns:auto auto 1fr; align-items:baseline; gap:12px; padding-top:16px; border-top:1px solid transparent; }
+.krb-work__cap i{ font-family: var(--krb-serif); font-style:italic; font-size:14px; color: var(--krb-gold); }
+.krb-work__cap b{ font-family: var(--krb-serif); font-weight:600; font-size: clamp(19px,1.6vw,24px); }
+.krb-work__cap span{ justify-self:end; text-align:end; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color: var(--krb-ink-dim); }
+
+/* дневная (терракотовая) тема */
+.krb-root[data-theme="day"] .krb-works__lead,
+.krb-root[data-theme="day"] .krb-cmpx__text,
+.krb-root[data-theme="day"] .krb-work__cap span{ color:#FFF3E3; }
+.krb-root[data-theme="day"] .krb-works__head h2 em,
+.krb-root[data-theme="day"] .krb-cmpx__title em{ color:#F3E2C7; }
+.krb-root[data-theme="day"] .krb-cmp,
+.krb-root[data-theme="day"] .krb-work__frame{ box-shadow: 6px 6px 0 #1A0F0B; }
+
+@media (max-width: 900px){
+  .krb-cmpx{ grid-template-columns:1fr; gap:34px; }
+  .krb-cmp{ width:100%; max-width:520px; margin:0 auto; }
+  .krb-cmp__knob{ width:52px; height:52px; }
+  .krb-cmp__tag{ bottom:16px; font-size:11px; padding:7px 12px; }
+  .krb-cmp__tag--a{ left:16px; } .krb-cmp__tag--b{ right:16px; }
+  .krb-root .krb-cmpx__tab{ grid-template-columns: 34px auto 1fr; gap:10px; padding:16px 0; min-height:56px; }
+  .krb-cmpx__tab span{ font-size:11px; letter-spacing:.1em; }
+  .krb-works__grid{ grid-template-columns: repeat(2,1fr); gap:14px; }
+  .krb-work:nth-child(n){ margin-top:0; }
+  .krb-work:nth-child(even){ margin-top:54px; }
+  .krb-work__frame, .krb-work.is-pre .krb-work__frame, .krb-work.is-in .krb-work__frame{ border-radius:10px; }
+  .krb-work__frame img{ top:0; height:100%; }
+  .krb-work__cap{ grid-template-columns:auto 1fr; gap:4px 8px; padding-top:10px; }
+  .krb-work__cap span{ grid-column: 1 / -1; justify-self:start; text-align:start; font-size:10.5px; letter-spacing:.1em; }
+  .krb-work__cap b{ font-size:18px; }
+}
+@media (min-width: 901px){ .krb-cmp{ width: min(100%, calc((100svh - 150px) * .8)); justify-self:center; } }
+
+/* =====================================================================
+   v22 — ОСНОВАТЕЛЬ: сцена ч/б → цвет, KAREEM, цитата; история; ритуал
+   ===================================================================== */
+.krb-founder{ position:relative; background: var(--krb-bg-3); }
+.krb-founder__scene{ position:relative; height: 270vh; }
+.krb-founder__stage{ --r:0%; --z:1.14; --shade:0; --fx:60%; --fy:44%;
+  position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; isolation:isolate; background:#0c0a09; }
+.krb-founder__media, .krb-founder__media picture{ position:absolute; inset:0; }
+.krb-founder__media img{ width:100%; height:100%; object-fit:cover; object-position: 60% 18%;
+  transform: scale(var(--z)); transform-origin: var(--fx) var(--fy); will-change: transform; }
+.krb-founder__bw img{ filter: grayscale(1) contrast(1.18) brightness(.78); }
+.krb-founder__color{ clip-path: circle(var(--r) at var(--fx) var(--fy)); opacity: var(--ca, 1); }
+.krb-founder__color img{ filter: contrast(1.05) saturate(1.02) brightness(.95); }
+.krb-founder__shade{ position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(10,8,7,.88) 0%, rgba(10,8,7,.55) 30%, rgba(10,8,7,0) 52%),
+    linear-gradient(0deg, rgba(10,8,7,.9) 0%, rgba(10,8,7,0) 38%);
+  opacity: calc(.55 + var(--shade) * .45); }
+.krb-founder__intro{ position:absolute; z-index:2; left: clamp(24px,6vw,96px); top: calc(var(--krb-header-h) + 8vh); max-width: 40vw; will-change: transform, opacity; }
+.krb-founder__eyebrow{ display:block; font: 500 12.5px/1 var(--krb-sans); letter-spacing:.34em; text-transform:uppercase; color:#e2c98a; }
+.krb-founder__lede{ margin:22px 0 0; font-family: var(--krb-serif); font-weight:600; font-size: clamp(40px,5.2vw,84px); line-height:1.02; color:#f6eee1; }
+.krb-founder__lede em{ font-style:italic; color:#e2c98a; }
+.krb-founder__quote{ position:absolute; z-index:2; left: clamp(24px,6vw,96px); top: 50%; transform: translateY(-62%); max-width: min(40vw, 620px); margin:0; opacity:0; }
+.krb-founder__quote p{ margin:0; font-family: var(--krb-serif); font-style:italic; font-weight:500; font-size: clamp(28px,3vw,48px); line-height:1.22; color:#f6eee1; }
+.krb-founder__quote p::before{ content:'“'; display:block; height:.5em; margin-bottom:.2em; font-size:2.4em; line-height:1; color:#e2c98a; font-style:normal; }
+.krb-founder__quote .w{ transition: opacity .25s linear; }
+.krb-founder__quote cite{ display:block; margin-top:26px; font: 500 12.5px/1 var(--krb-sans); font-style:normal; letter-spacing:.3em; text-transform:uppercase; color:#e2c98a; opacity:0; }
+.krb-founder__quote cite::before{ content:''; display:inline-block; width:40px; height:1px; margin-inline-end:14px; vertical-align:middle; background:#e2c98a; }
+.krb-founder__name{ position:absolute; z-index:2; left:0; right:0; bottom:-.16em; display:flex; justify-content:center; overflow:hidden;
+  font-family: var(--krb-serif); font-weight:700; font-size: clamp(90px, 21vw, 360px); line-height:1; letter-spacing:-.02em; pointer-events:none;
+  color: transparent; -webkit-text-stroke: 1px rgba(226,201,138,.85); }
+.krb-founder__name span{ display:inline-block; opacity:0; transform: translate3d(0,110%,0); will-change: transform; }
+
+/* история */
+.krb-founder__story{ display:grid; grid-template-columns: minmax(0,.9fr) minmax(0,1fr); gap: clamp(40px,7vw,130px); align-items:center;
+  padding-top: clamp(100px,12vw,180px); padding-bottom: clamp(80px,10vw,150px); }
+.krb-founder__portrait{ position:relative; margin:0; aspect-ratio:4/5; overflow:hidden; border-radius: 999px 999px 18px 18px;
+  box-shadow: 0 0 0 1px var(--krb-line), 0 50px 100px -50px rgba(0,0,0,.8); }
+.krb-founder__portrait img{ width:100%; height:100%; object-fit:cover; object-position: center 20%; }
+.krb-founder__portrait figcaption{ position:absolute; left:0; right:0; bottom:22px; text-align:center; font: 500 12px/1 var(--krb-sans); letter-spacing:.3em; text-transform:uppercase; color:#f3e2c7; }
+.krb-founder__portrait::after{ content:''; position:absolute; inset:0; background: linear-gradient(transparent 70%, rgba(10,8,7,.7)); pointer-events:none; }
+.krb-founder__portrait figcaption{ z-index:1; }
+.krb-founder__title{ margin:20px 0 0; font-family: var(--krb-serif); font-weight:700; font-size: clamp(34px,4.2vw,62px); line-height:1.06; color: var(--krb-ink); }
+.krb-founder__title em{ font-style:italic; font-weight:600; color: var(--krb-gold-2); }
+.krb-founder__text p{ margin:28px 0 0; max-width:520px; color: var(--krb-ink-dim); font-weight:300; line-height:1.85; font-size: clamp(16px,1.35vw,19px); }
+.krb-founder__sign{ margin-top:26px; font-family: var(--krb-serif); font-style:italic; font-size: clamp(44px,4.6vw,72px); line-height:1; color: var(--krb-gold); transform: rotate(-4deg); transform-origin:left; opacity:.9; }
+.krb-founder__cta{ margin-top:34px; }
+
+/* ритуал */
+.krb-founder__ritual{ padding-bottom: clamp(100px,12vw,180px); }
+.krb-founder__ritual-head{ margin-bottom: clamp(26px,3vw,44px); }
+.krb-founder__steps{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns: repeat(3,1fr); gap: clamp(18px,2.6vw,40px); counter-reset:none; }
+.krb-founder__step{ position:relative; }
+.krb-founder__step:nth-child(2){ margin-top: clamp(40px,6vw,100px); }
+.krb-founder__step:nth-child(3){ margin-top: clamp(80px,12vw,200px); }
+.krb-founder__shot{ display:block; aspect-ratio:4/5; overflow:hidden; border-radius:14px; box-shadow: 0 0 0 1px var(--krb-line); }
+.krb-founder__shot img{ width:100%; height:100%; object-fit:cover; filter: grayscale(1) contrast(1.1) brightness(.85); transition: filter 1.1s cubic-bezier(.16,1,.3,1), transform 1.4s cubic-bezier(.16,1,.3,1); }
+@media (hover:hover){ .krb-founder__step:hover .krb-founder__shot img{ filter:none; transform: scale(1.05); } }
+.krb-founder__n{ display:block; margin-top:22px; font-family: var(--krb-serif); font-style:italic; font-size:15px; color: var(--krb-gold); }
+.krb-founder__step b{ display:block; margin-top:6px; font-family: var(--krb-serif); font-weight:600; font-size: clamp(26px,2.4vw,36px); color: var(--krb-ink); }
+.krb-founder__step p{ margin:10px 0 0; max-width:340px; color: var(--krb-ink-dim); font-weight:300; line-height:1.7; font-size:16px; }
+
+/* дневная тема: сцена остаётся тёмной (это фото), текст ниже — по правилам терракоты */
+.krb-root[data-theme="day"] .krb-founder__text p,
+.krb-root[data-theme="day"] .krb-founder__step p{ color:#FFF3E3; }
+.krb-root[data-theme="day"] .krb-founder__title em{ color:#F3E2C7; }
+.krb-root[data-theme="day"] .krb-founder__portrait,
+.krb-root[data-theme="day"] .krb-founder__shot{ box-shadow: 6px 6px 0 #1A0F0B; }
+
+@media (max-width: 760px){
+  .krb-founder__scene{ height: 240vh; }
+  .krb-founder__stage{ --fx:48%; --fy:21%; }
+  .krb-founder__media img{ object-position: center top; }
+  .krb-founder__shade{ background: linear-gradient(0deg, rgba(10,8,7,.94) 0%, rgba(10,8,7,.75) 34%, rgba(10,8,7,0) 62%), linear-gradient(180deg, rgba(10,8,7,.55) 0%, rgba(10,8,7,0) 22%); }
+  .krb-founder__intro{ top:auto; bottom: 24vw; left:22px; right:22px; max-width:none; }
+  .krb-founder__lede{ font-size: clamp(36px,10vw,48px); }
+  .krb-founder__quote{ top:auto; bottom: 25vw; left:22px; right:22px; max-width:none; transform:none; }
+  .krb-founder__quote p{ font-size: clamp(25px,7vw,32px); }
+  .krb-founder__quote cite{ margin-top:18px; }
+  .krb-founder__name{ font-size: 23vw; bottom:-.14em; }
+}
+@media (max-width: 900px){
+  .krb-founder__story{ grid-template-columns:1fr; gap:44px; }
+  .krb-founder__portrait{ width:100%; max-width:460px; margin:0 auto; }
+  .krb-founder__steps{ grid-template-columns:1fr; gap:48px; }
+  .krb-founder__step:nth-child(n){ margin-top:0; }
+  .krb-founder__shot{ aspect-ratio: 5/4; }
+}
+.krb-founder.is-static .krb-founder__scene{ height:auto; }
+.krb-founder.is-static .krb-founder__stage{ position:relative; }
+.krb-founder.is-static .krb-founder__intro{ display:none; }

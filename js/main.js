@@ -394,6 +394,25 @@
   };
   Object.keys(I18N_V5).forEach(function(l){ Object.keys(I18N_V5[l]).forEach(function(k){ I18N[l][k] = I18N_V5[l][k]; }); });
 
+  /* v21: секция «Работы» */
+  var I18N_V6 = {
+    ru: { worksEyebrow:"Работы", worksTitle:"Подпись мастера —<br><em>в каждой линии</em>.", worksLead:"Настоящие клиенты, снято в нашем кресле. Без ретуши и чужих фото из интернета.", cmpA:"Профиль", cmpB:"Затылок", cmpAria:"Сравнить ракурсы: профиль и затылок", cmpKicker:"Один клиент · два ракурса", cmpTitle:"Стрижка, которую<br><em>видно со всех сторон</em>", cmpText:"Чистый переход на затылке так же важен, как форма спереди. Потяните линию — и посмотрите работу целиком.", nm_kareem:"Карим", nm_samir:"Самир", nm_zheka:"Жека" },
+    en: { worksEyebrow:"Work", worksTitle:"A barber's signature —<br><em>in every line</em>.", worksLead:"Real clients, shot in our chair. No retouching, no stock photos.", cmpA:"Profile", cmpB:"Back", cmpAria:"Compare angles: profile and back", cmpKicker:"One client · two angles", cmpTitle:"A cut that looks right<br><em>from every side</em>", cmpText:"A clean fade at the back matters as much as the shape in front. Drag the line to see the whole cut.", nm_kareem:"Kareem", nm_samir:"Samir", nm_zheka:"Zheka" },
+    es: { worksEyebrow:"Trabajos", worksTitle:"La firma del barbero,<br><em>en cada línea</em>.", worksLead:"Clientes reales, fotografiados en nuestro sillón. Sin retoques ni fotos de stock.", cmpA:"Perfil", cmpB:"Nuca", cmpAria:"Comparar ángulos: perfil y nuca", cmpKicker:"Un cliente · dos ángulos", cmpTitle:"Un corte que se ve bien<br><em>desde todos los lados</em>", cmpText:"Un degradado limpio en la nuca importa tanto como la forma por delante. Desliza la línea y mira el corte completo.", nm_kareem:"Kareem", nm_samir:"Samir", nm_zheka:"Zheka" },
+    ua: { worksEyebrow:"Роботи", worksTitle:"Підпис майстра —<br><em>у кожній лінії</em>.", worksLead:"Справжні клієнти, знято в нашому кріслі. Без ретуші й чужих фото з інтернету.", cmpA:"Профіль", cmpB:"Потилиця", cmpAria:"Порівняти ракурси: профіль і потилиця", cmpKicker:"Один клієнт · два ракурси", cmpTitle:"Стрижка, яку<br><em>видно з усіх боків</em>", cmpText:"Чистий перехід на потилиці так само важливий, як форма спереду. Потягніть лінію — і подивіться роботу цілком.", nm_kareem:"Карім", nm_samir:"Самір", nm_zheka:"Жека" },
+    ar: { worksEyebrow:"أعمالنا", worksTitle:"توقيع الحلاق —<br><em>في كل خط</em>.", worksLead:"زبائن حقيقيون، صُوّروا على كرسينا. بلا تعديل ولا صور من الإنترنت.", cmpA:"الجانب", cmpB:"الخلف", cmpAria:"قارن الزاويتين: الجانب والخلف", cmpKicker:"زبون واحد · زاويتان", cmpTitle:"قصّة تبدو متقنة<br><em>من كل الجهات</em>", cmpText:"التدرّج النظيف في الخلف مهم بقدر الشكل من الأمام. اسحب الخط لترى القصّة كاملة.", nm_kareem:"كريم", nm_samir:"سمير", nm_zheka:"جيكا" }
+  };
+  /* v22: блок «Основатель». fdQuote — черновик, утвердить у Карима */
+  var I18N_V7 = {
+    ru: { fdEyebrow:"Основатель", fdLede:"Человек, чьё имя<br><em>на вывеске</em>.", fdQuote:"Хорошая стрижка — это когда мужчина выходит увереннее, чем вошёл.", fdCite:"Карим, основатель", fdAlt:"Карим, основатель Kareem Barbershop", fdAlt2:"Карим в своём барбершопе", fdKicker:"История", fdTitle:"Своё имя<br><em>не ставят на дверь случайно</em>.", fdText:"Годы в большой барберии научили Карима ремеслу. Своё место в Аликанте он открыл, чтобы работать так, как считает правильным: без спешки и с вниманием к каждому, кто садится в кресло. К нему приходят отцы с сыновьями — и возвращаются уже вместе. А у детей своя причина прийти: у Карима для каждого найдётся конфета.", fdCta:"Записаться к Кариму", fdRitual:"Ритуал Карима", fdS1:"Взгляд", fdS1t:"Сначала разговор: форма головы, рост волос, ваш ритм жизни.", fdS2:"Линия", fdS2t:"Переход, которого не видно, и контур, который видно сразу.", fdS3:"Финиш", fdS3t:"Опасная бритва, укладка и последний взгляд в зеркало — вместе." },
+    en: { fdEyebrow:"Founder", fdLede:"The man whose name<br><em>is on the door</em>.", fdQuote:"A good haircut is when a man walks out more confident than he walked in.", fdCite:"Kareem, founder", fdAlt:"Kareem, founder of Kareem Barbershop", fdAlt2:"Kareem in his barbershop", fdKicker:"The story", fdTitle:"Nobody puts their name<br><em>on the door by chance</em>.", fdText:"Years in a big barbershop taught Kareem the craft. He opened his own place in Alicante to work the way he believes is right: unhurried, with full attention for everyone who takes the chair. Fathers bring their sons — and keep coming back together. Kids have their own reason to come: Kareem always has a sweet for every one of them.", fdCta:"Book with Kareem", fdRitual:"Kareem's ritual", fdS1:"The look", fdS1t:"First, a conversation: head shape, how your hair grows, the pace of your life.", fdS2:"The line", fdS2t:"A fade you can't see and a line-up you notice at once.", fdS3:"The finish", fdS3t:"Straight razor, styling and a last look in the mirror — together." },
+    es: { fdEyebrow:"Fundador", fdLede:"El hombre cuyo nombre<br><em>está en la puerta</em>.", fdQuote:"Un buen corte es cuando un hombre sale con más seguridad de la que tenía al entrar.", fdCite:"Kareem, fundador", fdAlt:"Kareem, fundador de Kareem Barbershop", fdAlt2:"Kareem en su barbería", fdKicker:"La historia", fdTitle:"Nadie pone su nombre<br><em>en la puerta por casualidad</em>.", fdText:"Años en una gran barbería le enseñaron el oficio. Kareem abrió su propio local en Alicante para trabajar como cree que se debe: sin prisas y con atención a cada persona que se sienta en el sillón. Vienen padres con sus hijos, y vuelven juntos. Y los niños tienen su propio motivo: Kareem siempre guarda un caramelo para cada uno.", fdCta:"Reservar con Kareem", fdRitual:"El ritual de Kareem", fdS1:"La mirada", fdS1t:"Primero, una conversación: forma de la cabeza, cómo crece el pelo, tu ritmo de vida.", fdS2:"La línea", fdS2t:"Un degradado que no se nota y un perfilado que se ve al instante.", fdS3:"El acabado", fdS3t:"Navaja, peinado y una última mirada al espejo, juntos." },
+    ua: { fdEyebrow:"Засновник", fdLede:"Людина, чиє ім'я<br><em>на вивісці</em>.", fdQuote:"Гарна стрижка — це коли чоловік виходить упевненішим, ніж зайшов.", fdCite:"Карім, засновник", fdAlt:"Карім, засновник Kareem Barbershop", fdAlt2:"Карім у своєму барбершопі", fdKicker:"Історія", fdTitle:"Своє ім'я<br><em>не ставлять на двері випадково</em>.", fdText:"Роки у великій барберії навчили Каріма ремесла. Своє місце в Аліканте він відкрив, щоб працювати так, як вважає правильним: без поспіху й з увагою до кожного, хто сідає в крісло. До нього приходять батьки з синами — і повертаються вже разом. А в дітей своя причина прийти: у Каріма для кожного знайдеться цукерка.", fdCta:"Записатися до Каріма", fdRitual:"Ритуал Каріма", fdS1:"Погляд", fdS1t:"Спершу розмова: форма голови, ріст волосся, ваш ритм життя.", fdS2:"Лінія", fdS2t:"Перехід, якого не видно, і контур, який видно одразу.", fdS3:"Фініш", fdS3t:"Небезпечна бритва, укладання й останній погляд у дзеркало — разом." },
+    ar: { fdEyebrow:"المؤسس", fdLede:"الرجل الذي يحمل<br><em>الصالون اسمه</em>.", fdQuote:"القصّة الجيدة هي حين يخرج الرجل أكثر ثقة مما دخل.", fdCite:"كريم، المؤسس", fdAlt:"كريم، مؤسس Kareem Barbershop", fdAlt2:"كريم في صالونه", fdKicker:"الحكاية", fdTitle:"لا أحد يضع اسمه<br><em>على الباب صدفة</em>.", fdText:"سنوات في صالون حلاقة كبير علّمت كريم الحرفة. افتتح مكانه الخاص في أليكانتي ليعمل كما يراه صحيحًا: دون استعجال، وباهتمام بكل من يجلس على الكرسي. يأتيه الآباء مع أبنائهم — ويعودون معًا. وللأطفال سببهم الخاص: لدى كريم دائمًا حلوى لكل واحد منهم.", fdCta:"احجز مع كريم", fdRitual:"طقس كريم", fdS1:"النظرة", fdS1t:"أولًا حديث: شكل الرأس، اتجاه نمو الشعر، وإيقاع حياتك.", fdS2:"الخط", fdS2t:"تدرّج لا يُرى، وحدود تُلاحظ فورًا.", fdS3:"اللمسة الأخيرة", fdS3t:"موس الحلاقة، التصفيف، ونظرة أخيرة في المرآة — معًا." }
+  };
+  Object.keys(I18N_V7).forEach(function(l){ Object.keys(I18N_V7[l]).forEach(function(k){ I18N[l][k] = I18N_V7[l][k]; }); });
+  Object.keys(I18N_V6).forEach(function(l){ Object.keys(I18N_V6[l]).forEach(function(k){ I18N[l][k] = I18N_V6[l][k]; }); });
+
   function applyLang(lang){
     var dict = I18N[lang] ? lang : 'ru';
     var d = I18N[dict];
@@ -909,8 +928,8 @@
     /* Сцена первого экрана (десктоп), всё на скролле, экран закреплён:
        1) заголовок «Пространство Kareem» уходит вверх, видео темнеет;
        2) «Тихий ритуал для мужчины…» — буквы падают сверху по одной;
-       3) текст растворяется, видео перетекает в кадр «Карим стрижёт Самира»;
-       4) кадр держится — и страница отпускается дальше. */
+       3) фраза держится и растворяется — страница отпускается дальше, к сцене Карима.
+       (v25: промежуточный кадр «Карим стрижёт Самира» убран — разгрузили начало.) */
     var title = hero.querySelector('.krb-hero__storyTitle');
     var chars = [];
     function splitTitle(){
@@ -936,8 +955,8 @@
       chars = Array.prototype.slice.call(title.querySelectorAll('.krb-ch'));
     }
     function paintChars(p){
-      // сначала просто идёт видео; буквы выплывают на отрезке прогресса .24 → .56
-      var local = Math.max(0, Math.min(1, (p - 0.24) / 0.32)), n = chars.length, w = 0.22;
+      // сначала просто идёт видео; буквы выплывают на отрезке прогресса .22 → .62
+      var local = Math.max(0, Math.min(1, (p - 0.22) / 0.40)), n = chars.length, w = 0.22;
       for(var i = 0; i < n; i++){
         var k = Math.max(0, Math.min(1, (local - (i / Math.max(1, n - 1)) * (1 - w)) / w));
         k = 1 - Math.pow(1 - k, 3);
@@ -955,11 +974,8 @@
         var scrim = hero.querySelector('.krb-hero__scrim');
         var body = hero.querySelector('.krb-hero__body');
         var badge = hero.querySelector('.krb-badge');
-        var still = hero.querySelector('.krb-hero__still');
-        var stillImg = still && still.querySelector('img');
-        var stillCap = still && still.querySelector('.krb-hero__stillcap');
         var story = hero.querySelector('.krb-hero__story');
-        var useStory = !!(title && still && story);
+        var useStory = !!(title && story);
 
         if(useStory){ root.classList.add('krb-story-on'); splitTitle(); paintChars(0); }
 
@@ -968,7 +984,7 @@
           scrollTrigger: {
             trigger: hero,
             start: 'top top',
-            end: useStory ? (mobile ? '+=330%' : '+=420%') : '+=85%',
+            end: useStory ? (mobile ? '+=260%' : '+=330%') : '+=85%',
             scrub: 0.8,
             pin: true,
             pinSpacing: true,
@@ -978,16 +994,12 @@
           }
         });
         if(useStory){
-          // 0–.14 текст первого экрана уходит · .14–.24 просто видео · .24–.56 буквы
-          // .56–.66 фраза держится · .66–.76 растворяется · .74–.92 кадр Карима · дальше пауза
+          // 0–.14 текст первого экрана уходит · .14–.22 просто видео · .22–.62 буквы
+          // .62–.8 фраза держится · .8–.94 растворяется · дальше короткая пауза и отпускание
           tl.to(body, { yPercent: -18, opacity: 0, duration: .14 }, 0)
             .to(scrim, { opacity: 1, duration: .24 }, .06)
-            .to(img, { scale: 1.12, yPercent: -4, duration: .74 }, 0)
-            .to(title, { opacity: 0, y: -50, filter: 'blur(12px)', duration: .1, ease: 'power1.in' }, .66)
-            .fromTo(still, { opacity: 0 }, { opacity: 1, duration: .16 }, .72)
-            .fromTo(stillImg, { scale: 1.18, filter: 'blur(14px) brightness(.6)' }, { scale: 1, filter: 'blur(0px) brightness(1)', duration: .22, ease: 'power2.out' }, .72)
-            .fromTo(stillCap, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .06 }, .9)
-            .to({}, { duration: .04 }, .96); // пауза на кадре перед отпусканием
+            .to(img, { scale: 1.12, yPercent: -4, duration: 1 }, 0)
+            .to(title, { opacity: 0, y: -50, filter: 'blur(12px)', duration: .14, ease: 'power1.in' }, .8);
           if(badge) tl.to(badge, { opacity: 0, scale: .85, duration: .16 }, 0);
         } else {
           tl.to(img, { scale: 1.16, yPercent: -8 }, 0)
@@ -1008,7 +1020,7 @@
           root.classList.remove('krb-story-on');
           if(tl.scrollTrigger) tl.scrollTrigger.kill();
           tl.kill();
-          gsap.set([img, scrim, body, badge, title, still, stillImg, stillCap].filter(Boolean), { clearProps: 'all' });
+          gsap.set([img, scrim, body, badge, title].filter(Boolean), { clearProps: 'all' });
         };
       }
     });
