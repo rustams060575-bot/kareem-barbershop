@@ -1339,7 +1339,7 @@
      всего файла). Параллельно файл целиком декодируется в Web Audio и, как
      только готов, воспроизведение незаметно переходит на AudioBufferSourceNode
      с loop — цикл без щели. Файл media/music.m4a склеен по такту (80 BPM).
-     Громкость 13 %, появление за 2,5 с, выключение — мягкое затухание.
+     Громкость 50 %, старт с 45-й секунды, появление за 2,5 с, выключение — мягкое затухание.
      Переключение языка страницу не перезагружает — звук не прерывается.
      ===================================================================== */
   (function musicToggle(){
@@ -1348,7 +1348,8 @@
     if(!buttons.length) return;
     if(!AC){ buttons.forEach(function(b){ b.hidden = true; }); return; }
 
-    var SRC = 'media/music.m4a?v=3', VOL = 0.13, FADE_IN = 2.5, FADE_OUT = 0.8;
+    var SRC = 'media/music.m4a?v=3', VOL = 0.5, FADE_IN = 2.5, FADE_OUT = 0.8;
+    var START = 45; // первый запуск — с 45-й секунды трека (сильная доля, где вступают барабаны)
     var ctx, master, analyser, freq, el, elGain, buffer, source = null, srcGain, loading = null;
     var on = false, pausedByHide = false, raf = 0, offTimer = 0, mode = 'none';
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1372,6 +1373,9 @@
       analyser.connect(master); master.connect(ctx.destination);
       // потоковый плеер — звучит через доли секунды после клика
       el = new Audio(); el.src = SRC; el.loop = true; el.preload = 'auto';
+      // старт с 45-й секунды: позиция ставится сразу и повторно, когда известна длительность
+      try{ el.currentTime = START; }catch(e){}
+      el.addEventListener('loadedmetadata', function(){ if(el.currentTime < 1) el.currentTime = START; }, { once:true });
       el.setAttribute('playsinline', '');
       elGain = ctx.createGain(); elGain.gain.value = 1;
       ctx.createMediaElementSource(el).connect(elGain); elGain.connect(analyser);
@@ -1468,9 +1472,12 @@
     (function hint(){
       var tries = 0;
       (function wait(){
-        if(document.documentElement.classList.contains('krb-lock') && tries++ < 40) return setTimeout(wait, 250);
+        var h = document.documentElement;
+        // ждём конца интро и закрытия окна cookies — подсказка должна быть видна
+        if((h.classList.contains('krb-lock') || h.classList.contains('krb-ck-open')) && tries++ < 240) return setTimeout(wait, 250);
         setTimeout(function(){
           if(on) return;
+          if(document.documentElement.classList.contains('krb-ck-open')) return wait(); // окно cookies открылось — ждём его закрытия
           buttons.forEach(function(b){ b.classList.add('is-hint'); });
           setTimeout(function(){ buttons.forEach(function(b){ b.classList.remove('is-hint'); }); }, 4500);
         }, 1400);

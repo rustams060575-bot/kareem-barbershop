@@ -301,8 +301,8 @@
       map.classList.remove('is-consented', 'is-live');
     }
   }
-  function show(){ if(!bar) return; bar.hidden = false; requestAnimationFrame(function(){ bar.classList.add('is-in'); }); }
-  function hide(){ if(!bar) return; bar.classList.remove('is-in'); setTimeout(function(){ bar.hidden = true; }, 450); }
+  function show(){ if(!bar) return; document.documentElement.classList.add('krb-ck-open'); bar.hidden = false; requestAnimationFrame(function(){ bar.classList.add('is-in'); }); }
+  function hide(){ if(!bar) return; document.documentElement.classList.remove('krb-ck-open'); bar.classList.remove('is-in'); setTimeout(function(){ bar.hidden = true; }, 450); }
   function set(state){
     try{ localStorage.setItem(KEY, JSON.stringify({ v: state, t: Date.now() })); }catch(e){}
     apply(state); hide();

@@ -1820,3 +1820,14 @@ body:has(.krb-root[data-theme="day"]:not([data-tone="cream"])){ background:#9B4B
   .krb-root .krb-sound{ -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(13,11,10,.82); }
   .krb-root[data-theme="day"] .krb-sound{ background:#1A0F0B; }
 }
+
+/* v18 — UX на телефоне */
+/* пока открыто окно cookies, кнопка музыки прячется (не просвечивает из-под окна) */
+html.krb-ck-open .krb-root .krb-sound{ opacity:0; pointer-events:none; transform:translateY(8px); }
+/* зоны нажатия ≥ 44 px для мелких кнопок шапки и меню (визуально ничего не меняется) */
+@media (hover: none), (pointer: coarse){
+  .krb-burger, .krb-theme-toggle, .krb-lang__btn, .krb-menu__close, a[data-link="phone"]{ position:relative; }
+  .krb-burger::after, .krb-theme-toggle::after, .krb-lang__btn::after, .krb-menu__close::after, a[data-link="phone"]::after{
+    content:''; position:absolute; left:50%; top:50%; width:max(100%, 46px); height:max(100%, 46px); transform:translate(-50%,-50%);
+  }
+}
