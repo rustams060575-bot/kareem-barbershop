@@ -4,19 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!--SEO-->
-  <link rel="icon" type="image/png" href="media/logo.png">
-  <link rel="apple-touch-icon" href="media/logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="media/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="media/apple-touch-icon.png">
 
   <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=26">
+  <link rel="stylesheet" href="css/fonts.css?v=27">
   <link rel="preload" as="image" href="media/hero-poster.webp">
-  <link rel="stylesheet" href="css/style.css?v=26">
+  <link rel="stylesheet" href="css/style.css?v=27">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BarberShop",
+    "@id": "{{SITE}}/#barbershop",
     "name": "Kareem Barbershop",
+    "alternateName": "Barbería Kareem Alicante",
+    "description": "Barbería en Alicante: corte fade, arreglo de barba, corte infantil y para jubilados, limpieza facial con vapor. Reserva online.",
     "url": "{{SITE}}/",
     "image": "{{SITE}}/media/og.jpg",
     "logo": "{{SITE}}/media/logo.png",
@@ -35,7 +39,18 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "21:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "17:00" }
     ],
-    "areaServed": "Alicante",
+    "areaServed": { "@type": "City", "name": "Alicante" },
+    "founder": { "@type": "Person", "name": "Kareem", "jobTitle": "Master Barber" },
+    "employee": [
+      { "@type": "Person", "name": "Kareem", "jobTitle": "Master Barber" },
+      { "@type": "Person", "name": "Samir", "jobTitle": "Barber" },
+      { "@type": "Person", "name": "Zheka", "jobTitle": "Barber" }
+    ],
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": { "@type": "EntryPoint", "urlTemplate": "https://barbershopkareem.setmore.com/", "actionPlatform": ["https://schema.org/DesktopWebPlatform","https://schema.org/MobileWebPlatform"] },
+      "result": { "@type": "Reservation", "name": "Cita en Kareem Barbershop" }
+    },
     "hasMap": "https://www.google.com/maps/search/?api=1&query=Passatge+Benferri+2+03013+Alicante",
     "sameAs": [
       "https://www.instagram.com/barber_shopkareem/",
@@ -652,14 +667,14 @@
 
 </div>
 
-<script src="js/vendor/gsap.min.js?v=26"></script>
+<script src="js/vendor/gsap.min.js?v=27"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/vendor/lenis.min.js?v=26"></script>
-<script src="js/config.js?v=26"></script>
-<script src="js/main.js?v=26"></script>
-<script src="js/team.js?v=26"></script>
-<script src="js/works.js?v=26"></script>
-<script src="js/founder.js?v=26"></script>
-<script src="js/fx.js?v=26"></script>
+<script src="js/vendor/lenis.min.js?v=27"></script>
+<script src="js/config.js?v=27"></script>
+<script src="js/main.js?v=27"></script>
+<script src="js/team.js?v=27"></script>
+<script src="js/works.js?v=27"></script>
+<script src="js/founder.js?v=27"></script>
+<script src="js/fx.js?v=27"></script>
 </body>
 </html>

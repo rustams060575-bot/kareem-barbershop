@@ -9,7 +9,7 @@ sitemap.xml, robots.txt. Когда будет куплен домен — по�
 import http.server, threading, functools, os, json, socket, datetime
 from playwright.sync_api import sync_playwright
 
-SITE = 'https://kareem-barbershop.vercel.app'   # TODO: заменить на купленный домен
+SITE = 'https://kareembarber.eu'   # домен куплен 2026-12-08 (Spaceship), подключён в Vercel
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 

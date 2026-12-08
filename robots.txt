@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kareem-barbershop.vercel.app/sitemap.xml
+Sitemap: https://kareembarber.eu/sitemap.xml

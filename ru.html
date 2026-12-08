@@ -6,19 +6,19 @@
   <meta name="description" content="Барбершоп в Аликанте (Passatge Benferri, 2). Стрижка фейд, борода, детская стрижка, стрижка пенсионерам, чистка лица с паром. Онлайн-запись в два клика.">
   <meta name="theme-color" content="#131010">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://kareem-barbershop.vercel.app/ru">
-  <link rel="alternate" hreflang="es" href="https://kareem-barbershop.vercel.app/">
-  <link rel="alternate" hreflang="ru" href="https://kareem-barbershop.vercel.app/ru">
-  <link rel="alternate" hreflang="en" href="https://kareem-barbershop.vercel.app/en">
-  <link rel="alternate" hreflang="uk" href="https://kareem-barbershop.vercel.app/ua">
-  <link rel="alternate" hreflang="ar" href="https://kareem-barbershop.vercel.app/ar">
-  <link rel="alternate" hreflang="x-default" href="https://kareem-barbershop.vercel.app/">
+  <link rel="canonical" href="https://kareembarber.eu/ru">
+  <link rel="alternate" hreflang="es" href="https://kareembarber.eu/">
+  <link rel="alternate" hreflang="ru" href="https://kareembarber.eu/ru">
+  <link rel="alternate" hreflang="en" href="https://kareembarber.eu/en">
+  <link rel="alternate" hreflang="uk" href="https://kareembarber.eu/ua">
+  <link rel="alternate" hreflang="ar" href="https://kareembarber.eu/ar">
+  <link rel="alternate" hreflang="x-default" href="https://kareembarber.eu/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kareem Barbershop">
-  <meta property="og:url" content="https://kareem-barbershop.vercel.app/ru">
+  <meta property="og:url" content="https://kareembarber.eu/ru">
   <meta property="og:title" content="Kareem Barbershop · Барбершоп в Аликанте — стрижки, фейд, борода">
   <meta property="og:description" content="Барбершоп в Аликанте (Passatge Benferri, 2). Стрижка фейд, борода, детская стрижка, стрижка пенсионерам, чистка лица с паром. Онлайн-запись в два клика.">
-  <meta property="og:image" content="https://kareem-barbershop.vercel.app/media/og.jpg">
+  <meta property="og:image" content="https://kareembarber.eu/media/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="ru_RU">
@@ -27,23 +27,27 @@
   <meta property="og:locale:alternate" content="uk_UA">
   <meta property="og:locale:alternate" content="ar_AR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://kareem-barbershop.vercel.app/media/og.jpg">
-  <link rel="icon" type="image/png" href="media/logo.png">
-  <link rel="apple-touch-icon" href="media/logo.png">
+  <meta name="twitter:image" content="https://kareembarber.eu/media/og.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="media/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="media/apple-touch-icon.png">
 
   <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="stylesheet" href="css/fonts.css?v=26">
+  <link rel="stylesheet" href="css/fonts.css?v=27">
   <link rel="preload" as="image" href="media/hero-poster.webp">
-  <link rel="stylesheet" href="css/style.css?v=26">
+  <link rel="stylesheet" href="css/style.css?v=27">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BarberShop",
+    "@id": "https://kareembarber.eu/#barbershop",
     "name": "Kareem Barbershop",
-    "url": "https://kareem-barbershop.vercel.app/",
-    "image": "https://kareem-barbershop.vercel.app/media/og.jpg",
-    "logo": "https://kareem-barbershop.vercel.app/media/logo.png",
+    "alternateName": "Barbería Kareem Alicante",
+    "description": "Barbería en Alicante: corte fade, arreglo de barba, corte infantil y para jubilados, limpieza facial con vapor. Reserva online.",
+    "url": "https://kareembarber.eu/",
+    "image": "https://kareembarber.eu/media/og.jpg",
+    "logo": "https://kareembarber.eu/media/logo.png",
     "telephone": "+34672052609",
     "priceRange": "€",
     "currenciesAccepted": "EUR",
@@ -59,7 +63,18 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "21:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "17:00" }
     ],
-    "areaServed": "Alicante",
+    "areaServed": { "@type": "City", "name": "Alicante" },
+    "founder": { "@type": "Person", "name": "Kareem", "jobTitle": "Master Barber" },
+    "employee": [
+      { "@type": "Person", "name": "Kareem", "jobTitle": "Master Barber" },
+      { "@type": "Person", "name": "Samir", "jobTitle": "Barber" },
+      { "@type": "Person", "name": "Zheka", "jobTitle": "Barber" }
+    ],
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": { "@type": "EntryPoint", "urlTemplate": "https://barbershopkareem.setmore.com/", "actionPlatform": ["https://schema.org/DesktopWebPlatform","https://schema.org/MobileWebPlatform"] },
+      "result": { "@type": "Reservation", "name": "Cita en Kareem Barbershop" }
+    },
     "hasMap": "https://www.google.com/maps/search/?api=1&query=Passatge+Benferri+2+03013+Alicante",
     "sameAs": [
       "https://www.instagram.com/barber_shopkareem/",
@@ -675,15 +690,15 @@
 
 </div>
 
-<script src="js/vendor/gsap.min.js?v=26"></script>
+<script src="js/vendor/gsap.min.js?v=27"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/vendor/lenis.min.js?v=26"></script>
-<script src="js/config.js?v=26"></script>
-<script src="js/main.js?v=26"></script>
-<script src="js/team.js?v=26"></script>
-<script src="js/works.js?v=26"></script>
-<script src="js/founder.js?v=26"></script>
-<script src="js/fx.js?v=26"></script>
+<script src="js/vendor/lenis.min.js?v=27"></script>
+<script src="js/config.js?v=27"></script>
+<script src="js/main.js?v=27"></script>
+<script src="js/team.js?v=27"></script>
+<script src="js/works.js?v=27"></script>
+<script src="js/founder.js?v=27"></script>
+<script src="js/fx.js?v=27"></script>
 
 
 </body></html>
