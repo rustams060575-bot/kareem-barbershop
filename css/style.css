@@ -184,6 +184,8 @@
     mix-blend-mode: var(--krb-cursor-mix);
   }
   .krb-cursor-dot{ width:6px; height:6px; background: var(--krb-gold-2); }
+  /* на телефонах/планшетах курсора нет — кольцо не должно висеть в углу */
+  @media (hover: none), (pointer: coarse){ .krb-cursor-dot, .krb-cursor-ring{ display:none !important; } }
   .krb-cursor-ring{ width:38px; height:38px; border:1px solid var(--krb-ink); opacity:.7; transition: width .3s ease, height .3s ease, opacity .3s ease, border-color .3s ease; }
   .krb-cursor-ring.is-active{ width:70px; height:70px; opacity:1; border-color: var(--krb-gold); }
   .krb-has-cursor a, .krb-has-cursor button, .krb-has-cursor input, .krb-has-cursor select, .krb-has-cursor textarea{ cursor:none; }

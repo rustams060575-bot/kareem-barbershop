@@ -1318,11 +1318,12 @@
 
   /* =====================================================================
      14. МУЗЫКА — включается только по клику посетителя.
-     Web Audio: файл media/music.m4a заранее склеен по такту (80 BPM, конец
-     перетекает в начало), AudioBufferSourceNode.loop даёт цикл без щели.
+     Старт мгновенный: звук сразу идёт потоком через <audio> (не ждём загрузки
+     всего файла). Параллельно файл целиком декодируется в Web Audio и, как
+     только готов, воспроизведение незаметно переходит на AudioBufferSourceNode
+     с loop — цикл без щели. Файл media/music.m4a склеен по такту (80 BPM).
      Громкость 13 %, появление за 2,5 с, выключение — мягкое затухание.
-     Переключение языка страницу не перезагружает, поэтому звук не прерывается.
-     Индикатор — 5 полосок, которые двигаются по реальному звуку (AnalyserNode).
+     Переключение языка страницу не перезагружает — звук не прерывается.
      ===================================================================== */
   (function musicToggle(){
     var buttons = Array.prototype.slice.call(document.querySelectorAll('.krb-music-toggle'));
@@ -1331,8 +1332,8 @@
     if(!AC){ buttons.forEach(function(b){ b.hidden = true; }); return; }
 
     var SRC = 'media/music.m4a?v=3', VOL = 0.13, FADE_IN = 2.5, FADE_OUT = 0.8;
-    var ctx, gain, analyser, freq, buffer, source, loading = null;
-    var on = false, pausedByHide = false, raf = 0, offTimer = 0;
+    var ctx, master, analyser, freq, el, elGain, buffer, source = null, srcGain, loading = null;
+    var on = false, pausedByHide = false, raf = 0, offTimer = 0, mode = 'none';
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var bars = buttons.map(function(b){ return Array.prototype.slice.call(b.querySelectorAll('.krb-sound__eq i')); });
 
@@ -1341,65 +1342,88 @@
         btn.classList.toggle('is-playing', state === 'on');
         btn.classList.toggle('is-loading', state === 'loading');
         btn.setAttribute('aria-pressed', state === 'off' ? 'false' : 'true');
+        if(state !== 'off') btn.classList.remove('is-hint');
       });
     }
     function init(){
       if(ctx) return;
-      try{ if(navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){} // iOS: играть и при беззвучном режиме
+      try{ if(navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
       ctx = new AC();
-      gain = ctx.createGain(); gain.gain.value = 0;
+      master = ctx.createGain(); master.gain.value = 0;
       analyser = ctx.createAnalyser(); analyser.fftSize = 64; analyser.smoothingTimeConstant = 0.82;
       freq = new Uint8Array(analyser.frequencyBinCount);
-      analyser.connect(gain); gain.connect(ctx.destination);
+      analyser.connect(master); master.connect(ctx.destination);
+      // потоковый плеер — звучит через доли секунды после клика
+      el = new Audio(); el.src = SRC; el.loop = true; el.preload = 'auto';
+      el.setAttribute('playsinline', '');
+      elGain = ctx.createGain(); elGain.gain.value = 1;
+      ctx.createMediaElementSource(el).connect(elGain); elGain.connect(analyser);
+      mode = 'stream';
     }
-    function load(){
-      if(buffer) return Promise.resolve(buffer);
-      if(loading) return loading;
+    function fadeParam(param, to, dur, at){
+      var t = at || ctx.currentTime;
+      try{ if(param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(t); else { param.cancelScheduledValues(t); param.setValueAtTime(param.value, t); } }catch(e){}
+      var from = param.value, n = 32, curve = new Float32Array(n);
+      for(var k = 0; k < n; k++){ var x = k / (n - 1); curve[k] = from + (to - from) * (to > from ? x * x : 1 - (1 - x) * (1 - x)); }
+      try{ param.setValueCurveAtTime(curve, t + 0.005, dur); }
+      catch(e){ param.cancelScheduledValues(0); param.setValueAtTime(from, t); param.linearRampToValueAtTime(to, t + dur); }
+    }
+    /* фоновая загрузка всего файла для бесшовного цикла */
+    function loadBuffer(){
+      if(buffer || loading) return;
       loading = fetch(SRC).then(function(r){ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-        .then(function(data){
-          return new Promise(function(res, rej){ ctx.decodeAudioData(data, res, rej); }); // форма с колбэками — для старого Safari
-        })
-        .then(function(b){ buffer = b; return b; })
-        .catch(function(e){ loading = null; throw e; });
-      return loading;
+        .then(function(data){ return new Promise(function(res, rej){ ctx.decodeAudioData(data, res, rej); }); })
+        .then(function(b){ buffer = b; handoff(); })
+        .catch(function(){ loading = null; }); // не вышло — остаётся потоковый <audio loop>, музыка всё равно играет
     }
-    function startSource(){
-      if(source) return;
-      source = ctx.createBufferSource();
-      source.buffer = buffer; source.loop = true;
-      // если декодер оставил тишину в начале (задержка AAC) — цикл начинается с первого звука
+    /* незаметный переход с потока на буфер: стартуем буфер в той же точке и за 60 мс меняем местами */
+    function handoff(){
+      if(!buffer || source || !on || pausedByHide || el.paused || ctx.state !== 'running') return;
+      var lead = 0.12, at = ctx.currentTime + lead;
       var ch = buffer.getChannelData(0), i = 0, lim = Math.min(ch.length, 8192);
       while(i < lim && Math.abs(ch[i]) < 1e-4) i++;
-      if(i < lim){ source.loopStart = i / buffer.sampleRate; }
-      source.loopEnd = buffer.duration;
-      source.connect(analyser);
-      source.start(0, source.loopStart);
-    }
-    function ramp(to, dur){
-      var t = ctx.currentTime, g = gain.gain;
-      if(g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); }
-      var from = g.value, n = 32, curve = new Float32Array(n);
-      for(var k = 0; k < n; k++){ var x = k / (n - 1); curve[k] = from + (to - from) * (to > from ? x * x : 1 - (1 - x) * (1 - x)); }
-      try{ g.setValueCurveAtTime(curve, t + 0.01, dur); }
-      catch(e){ g.cancelScheduledValues(0); g.setValueAtTime(from, t); g.linearRampToValueAtTime(to, t + dur); }
+      var loopStart = i < lim ? i / buffer.sampleRate : 0;
+      var dur = buffer.duration - loopStart;
+      var pos = ((el.currentTime + lead) % dur) + loopStart;
+      source = ctx.createBufferSource(); source.buffer = buffer; source.loop = true;
+      source.loopStart = loopStart; source.loopEnd = buffer.duration;
+      srcGain = ctx.createGain(); srcGain.gain.value = 0;
+      source.connect(srcGain); srcGain.connect(analyser);
+      source.start(at, pos);
+      fadeParam(srcGain.gain, 1, 0.06, at);
+      fadeParam(elGain.gain, 0, 0.06, at);
+      mode = 'buffer';
+      setTimeout(function(){ el.pause(); el.removeAttribute('src'); el.load(); }, (lead + 0.3) * 1000);
     }
     function play(){
       on = true; clearTimeout(offTimer);
       init();
-      var resumed = ctx.state === 'suspended' ? ctx.resume() : Promise.resolve();
-      if(!buffer) setState('loading');
-      Promise.all([resumed, load()]).then(function(){
-        if(!on) return;
-        startSource(); ramp(VOL, FADE_IN); setState('on'); meter();
-      }).catch(function(){ on = false; setState('off'); });
+      if(ctx.state === 'suspended') ctx.resume();
+      if(mode === 'stream'){
+        setState('loading');
+        var p = el.play();
+        var started = function(){
+          if(!on) return;
+          setState('on'); fadeParam(master.gain, VOL, FADE_IN); meter();
+          setTimeout(loadBuffer, 3000); // полную копию грузим чуть позже, чтобы не тормозить старт потока
+        };
+        if(p && p.then) p.then(started).catch(function(){ on = false; setState('off'); });
+        else started();
+      } else {
+        setState('on'); fadeParam(master.gain, VOL, FADE_IN); meter();
+      }
     }
     function stop(soft){
-      on = soft ? on : false;
-      if(!ctx || !source){ setState(on ? 'loading' : 'off'); return; }
-      ramp(0, FADE_OUT);
+      if(!soft) on = false;
+      if(!ctx){ setState('off'); return; }
+      fadeParam(master.gain, 0, FADE_OUT);
       if(!soft) setState('off');
       clearTimeout(offTimer);
-      offTimer = setTimeout(function(){ if(ctx.state === 'running' && (!on || pausedByHide)) ctx.suspend(); }, FADE_OUT * 1000 + 80);
+      offTimer = setTimeout(function(){
+        if(on && !pausedByHide) return;
+        if(mode === 'stream') el.pause();
+        if(ctx.state === 'running') ctx.suspend();
+      }, FADE_OUT * 1000 + 80);
     }
 
     /* полоски-волны: по спектру, пока звучит; без звука — плоская линия */
@@ -1423,7 +1447,7 @@
     buttons.forEach(function(btn){
       btn.addEventListener('click', function(){ if(on) stop(false); else play(); });
     });
-    /* подсказка: после интро кнопка на 4,5 с раскрывается с подписью «Музыка» — чтобы было понятно, что это */
+    /* подсказка: после интро кнопка на 4,5 с раскрывается с подписью «Музыка» */
     (function hint(){
       var tries = 0;
       (function wait(){
@@ -1435,13 +1459,15 @@
         }, 1400);
       })();
     })();
-    /* вкладка скрыта — тихо уводим звук и не тратим батарею; вернулись — снова появляется */
+    /* вкладка скрыта — звук мягко уходит; вернулись — снова появляется */
     document.addEventListener('visibilitychange', function(){
       if(!on || !ctx) return;
       if(document.hidden){ pausedByHide = true; stop(true); }
       else {
         pausedByHide = false; clearTimeout(offTimer);
-        (ctx.state === 'suspended' ? ctx.resume() : Promise.resolve()).then(function(){ ramp(VOL, FADE_IN); meter(); });
+        var r = ctx.state === 'suspended' ? ctx.resume() : Promise.resolve();
+        if(mode === 'stream' && el.paused) el.play().catch(function(){});
+        Promise.resolve(r).then(function(){ fadeParam(master.gain, VOL, FADE_IN); meter(); handoff(); });
       }
     });
   })();
