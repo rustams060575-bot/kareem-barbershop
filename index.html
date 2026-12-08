@@ -31,11 +31,10 @@
   <link rel="icon" type="image/png" href="media/logo.png">
   <link rel="apple-touch-icon" href="media/logo.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,500;1,600;1,700&amp;family=Jost:wght@300..700&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="css/fonts.css?v=12">
   <link rel="preload" as="image" href="media/hero-poster.webp">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
 
   <script type="application/ld+json">
   {
@@ -461,9 +460,13 @@
 
         <!-- карта в два цвета (графит + золото) -->
         <div class="krb-map krb-reveal" id="krbMap">
-          <iframe title="Kareem Barbershop — Passatge Benferri, 2, Alicante" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Passatge%20Benferri%202%2C%2003013%20Alicante&amp;z=16&amp;output=embed"></iframe>
+          <iframe title="Kareem Barbershop — Passatge Benferri, 2, Alicante" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=Passatge%20Benferri%202%2C%2003013%20Alicante&amp;z=16&amp;output=embed"></iframe>
           <span class="krb-map__tint" aria-hidden="true"></span>
           <span class="krb-map__pin" aria-hidden="true"><i></i><i></i><b></b></span>
+          <div class="krb-map__consent" id="krbMapConsent">
+            <p data-i18n="mapConsent">El mapa de Google se carga solo con tu permiso: Google puede instalar sus propias cookies.</p>
+            <button type="button" class="krb-ck__btn" data-consent="accept" data-i18n="mapShow">Mostrar mapa</button>
+          </div>
           <button type="button" class="krb-map__unlock" id="krbMapUnlock"><span data-i18n="mapHint">Toca para mover el mapa</span></button>
           <div class="krb-map__card">
             <span class="krb-eyebrow" data-i18n="infoLabelAtelier">Estudio</span>
@@ -558,8 +561,9 @@
               <a href="/aviso-legal">Aviso legal</a>
               <a href="/privacidad">Privacidad</a>
               <a href="/cookies">Cookies</a>
+              <button type="button" class="krb-footer__ck" data-consent="open" data-i18n="ckSettings">Configurar cookies</button>
             </nav>
-            <a class="krb-credit" href="#" aria-label="by AR design"><span>by</span><img src="media/ar-logo.png" alt="AR" width="22" height="22"><span>design</span></a>
+            <a class="krb-credit" href="https://withardesign.com" target="_blank" rel="noopener" title="withardesign.com" aria-label="AR design — withardesign.com"><span>by</span><img src="media/ar-logo.png" alt="AR" width="22" height="22"><span>design</span></a>
           </div>
           
         </div>
@@ -569,17 +573,28 @@
 
   </main>
 
+  <!-- COOKIE CONSENT (LSSI-CE art. 22.2 / guía AEPD): Google Maps грузится только после «Принять» -->
+  <div class="krb-ck" id="krbCk" role="dialog" aria-live="polite" aria-labelledby="krbCkTitle" hidden="">
+    <p class="krb-ck__title" id="krbCkTitle">Cookies</p>
+    <p class="krb-ck__text" data-i18n="ckText">Esta web solo guarda preferencias técnicas (idioma y tema). Google Maps puede instalar cookies de Google: cargamos el mapa solo si lo aceptas.</p>
+    <div class="krb-ck__row">
+      <button type="button" class="krb-ck__btn" data-consent="reject" data-i18n="ckReject">Rechazar</button>
+      <button type="button" class="krb-ck__btn" data-consent="accept" data-i18n="ckAccept">Aceptar</button>
+    </div>
+    <a class="krb-ck__more" href="/cookies" data-i18n="ckMore">Política de cookies</a>
+  </div>
+
 
 
 </div>
 
-<script src="js/vendor/gsap.min.js?v=11"></script>
+<script src="js/vendor/gsap.min.js?v=12"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/vendor/lenis.min.js?v=11"></script>
-<script src="js/config.js?v=11"></script>
-<script src="js/main.js?v=11"></script>
-<script src="js/team.js?v=11"></script>
-<script src="js/fx.js?v=11"></script>
+<script src="js/vendor/lenis.min.js?v=12"></script>
+<script src="js/config.js?v=12"></script>
+<script src="js/main.js?v=12"></script>
+<script src="js/team.js?v=12"></script>
+<script src="js/fx.js?v=12"></script>
 
 
 </body></html>

@@ -384,6 +384,16 @@
     Object.keys(I18N_V3[l]).forEach(function(k){ I18N[l][k] = I18N_V3[l][k]; });
   });
 
+  /* v12: согласие на cookies (Google Maps) */
+  var I18N_V5 = {
+    ru: { ckText:"Сайт хранит только технические настройки (язык и тема). Карта Google Maps может установить cookies Google — мы загрузим её только с вашего согласия.", ckAccept:"Принять", ckReject:"Отклонить", ckMore:"Политика cookies", ckSettings:"Настройки cookies", mapConsent:"Карта Google загружается только с вашего согласия: Google может установить свои cookies.", mapShow:"Показать карту" },
+    en: { ckText:"This site only stores technical preferences (language and theme). Google Maps may set Google cookies — we load the map only with your consent.", ckAccept:"Accept", ckReject:"Reject", ckMore:"Cookie policy", ckSettings:"Cookie settings", mapConsent:"The Google map loads only with your consent: Google may set its own cookies.", mapShow:"Show map" },
+    es: { ckText:"Esta web solo guarda preferencias técnicas (idioma y tema). Google Maps puede instalar cookies de Google: cargamos el mapa solo si lo aceptas.", ckAccept:"Aceptar", ckReject:"Rechazar", ckMore:"Política de cookies", ckSettings:"Configurar cookies", mapConsent:"El mapa de Google se carga solo con tu permiso: Google puede instalar sus propias cookies.", mapShow:"Mostrar mapa" },
+    ua: { ckText:"Сайт зберігає лише технічні налаштування (мова й тема). Карта Google Maps може встановити cookies Google — ми завантажимо її лише з вашої згоди.", ckAccept:"Прийняти", ckReject:"Відхилити", ckMore:"Політика cookies", ckSettings:"Налаштування cookies", mapConsent:"Карта Google завантажується лише з вашої згоди: Google може встановити свої cookies.", mapShow:"Показати карту" },
+    ar: { ckText:"يحفظ هذا الموقع الإعدادات التقنية فقط (اللغة والمظهر). قد تضع خرائط Google ملفات تعريف ارتباط خاصة بها — لن نحمّل الخريطة إلا بموافقتك.", ckAccept:"قبول", ckReject:"رفض", ckMore:"سياسة ملفات تعريف الارتباط", ckSettings:"إعدادات ملفات تعريف الارتباط", mapConsent:"لا تُحمَّل خريطة Google إلا بموافقتك: قد تضع Google ملفات تعريف ارتباط خاصة بها.", mapShow:"عرض الخريطة" }
+  };
+  Object.keys(I18N_V5).forEach(function(l){ Object.keys(I18N_V5[l]).forEach(function(k){ I18N[l][k] = I18N_V5[l][k]; }); });
+
   function applyLang(lang){
     var dict = I18N[lang] ? lang : 'ru';
     var d = I18N[dict];

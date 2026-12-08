@@ -276,3 +276,52 @@
 
 /* ?tone=cream — preview the alternative cream day palette */
 (function(){ var t = new URLSearchParams(location.search).get('tone'); var r = document.getElementById('krbRoot'); if(t && r) r.setAttribute('data-tone', t); })();
+
+/* v12 — COOKIE CONSENT (LSSI-CE art. 22.2, guía AEPD 2023).
+   Единственный не-технический сторонний ресурс — iframe Google Maps:
+   его src подставляется только после «Принять». Выбор хранится 12 месяцев,
+   «Настройки cookies» в подвале открывает баннер снова (отзыв согласия). */
+(function consent(){
+  var KEY = 'krb-consent', TTL = 365*24*3600*1000;
+  var bar = document.getElementById('krbCk');
+  var map = document.getElementById('krbMap');
+  var frame = map && map.querySelector('iframe[data-src]');
+  function read(){
+    try{ var v = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if(v && (Date.now() - v.t) < TTL) return v.v; }catch(e){}
+    return null;
+  }
+  function apply(state){
+    if(!map || !frame) return;
+    if(state === 'granted'){
+      if(!frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+      map.classList.add('is-consented');
+    } else {
+      if(frame.getAttribute('src')) frame.removeAttribute('src');
+      map.classList.remove('is-consented', 'is-live');
+    }
+  }
+  function show(){ if(!bar) return; bar.hidden = false; requestAnimationFrame(function(){ bar.classList.add('is-in'); }); }
+  function hide(){ if(!bar) return; bar.classList.remove('is-in'); setTimeout(function(){ bar.hidden = true; }, 450); }
+  function set(state){
+    try{ localStorage.setItem(KEY, JSON.stringify({ v: state, t: Date.now() })); }catch(e){}
+    apply(state); hide();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-consent]');
+    if(!b) return;
+    var a = b.getAttribute('data-consent');
+    if(a === 'accept') set('granted');
+    else if(a === 'reject') set('denied');
+    else if(a === 'open') show();
+  });
+  var st = read();
+  apply(st);
+  if(st) return;
+  /* показываем после интро, чтобы не перекрывать прелоадер */
+  var html = document.documentElement, tries = 0;
+  (function wait(){
+    if(html.classList.contains('krb-lock') && tries++ < 40) return setTimeout(wait, 300);
+    setTimeout(show, 900);
+  })();
+})();

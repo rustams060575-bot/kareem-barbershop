@@ -1761,3 +1761,30 @@ body:has(.krb-root[data-theme="day"]:not([data-tone="cream"])){ background:#9B4B
 .krb-footer__legal{ display:flex; gap:18px; flex-wrap:wrap; }
 .krb-footer__legal a{ color: var(--krb-ink-dim); text-decoration:none; border-bottom:1px solid transparent; transition: border-color .3s; }
 .krb-footer__legal a:hover{ border-bottom-color: currentColor; }
+
+/* v12 — cookie consent + заглушка карты до согласия */
+.krb-ck{ position:fixed; z-index:9000; left:50%; bottom:max(18px, env(safe-area-inset-bottom)); transform:translate(-50%, 24px);
+  width:min(560px, calc(100vw - 28px)); padding:22px 24px 18px; border-radius:22px; color:#f3ead9;
+  background:rgba(18,14,12,.82); border:1px solid rgba(226,201,138,.28);
+  backdrop-filter:blur(18px) saturate(1.2); -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.85); opacity:0; transition:opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+.krb-ck.is-in{ opacity:1; transform:translate(-50%, 0); }
+.krb-ck__title{ margin:0 0 6px; font:600 12.5px/1 var(--krb-sans); letter-spacing:.18em; text-transform:uppercase; color:#e2c98a; }
+.krb-ck__text{ margin:0 0 16px; font:450 15.5px/1.5 var(--krb-sans); color:#f3ead9 !important; }
+.krb-ck__row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.krb-ck__btn{ min-height:48px; padding:0 18px; border-radius:99px; font:600 13px/1 var(--krb-sans) !important; letter-spacing:.14em; text-transform:uppercase;
+  color:#f3ead9 !important; background:rgba(255,255,255,.04) !important; border:1px solid rgba(226,201,138,.55) !important; cursor:pointer; transition:background .3s, color .3s; }
+.krb-ck__btn:hover, .krb-ck__btn:focus-visible{ background:#e2c98a !important; color:#140f0c !important; }
+.krb-ck__more{ display:inline-block; margin-top:12px; font:450 13.5px/1.2 var(--krb-sans); color:#d8cdbb; text-decoration:underline; text-underline-offset:3px; }
+.krb-rtl .krb-ck{ direction:rtl; }
+
+.krb-map__consent{ position:absolute; z-index:3; top:22px; left:50%; transform:translateX(-50%); width:min(420px, calc(100% - 32px));
+  padding:18px 20px; border-radius:18px; text-align:center; color:#f3ead9;
+  background:rgba(18,14,12,.78); border:1px solid rgba(226,201,138,.3); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+.krb-map__consent p{ margin:0 0 12px; font:450 14.5px/1.45 var(--krb-sans); color:#f3ead9 !important; }
+.krb-map__consent .krb-ck__btn{ min-height:44px; padding:0 24px; }
+.krb-map.is-consented .krb-map__consent{ display:none; }
+.krb-map:not(.is-consented) .krb-map__unlock{ display:none; }
+
+.krb-footer__ck{ padding:0; background:none; border:0; border-bottom:1px solid transparent; color:var(--krb-ink-dim); font:inherit; letter-spacing:inherit; text-transform:inherit; cursor:pointer; transition:border-color .3s; }
+.krb-footer__ck:hover{ border-bottom-color:currentColor; }
