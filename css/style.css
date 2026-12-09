@@ -1824,6 +1824,11 @@ body:has(.krb-root[data-theme="day"]:not([data-tone="cream"])){ background:#9B4B
 /* v18 — UX на телефоне */
 /* пока открыто окно cookies, кнопка музыки прячется (не просвечивает из-под окна) */
 html.krb-ck-open .krb-root .krb-sound{ opacity:0; pointer-events:none; transform:translateY(8px); }
+/* v28 — на телефоне кнопка музыки остаётся доступной: пока открыто окно cookies, она стоит над ним */
+@media (max-width:700px){
+  html.krb-ck-open .krb-root .krb-sound{ opacity:1; pointer-events:auto; transform:none;
+    bottom:calc(max(18px, env(safe-area-inset-bottom)) + var(--krb-ck-h, 320px) + 12px); }
+}
 /* зоны нажатия ≥ 44 px для мелких кнопок шапки и меню (визуально ничего не меняется) */
 @media (hover: none), (pointer: coarse){
   .krb-burger, .krb-theme-toggle, .krb-lang__btn, .krb-menu__close, a[data-link="phone"]{ position:relative; }
