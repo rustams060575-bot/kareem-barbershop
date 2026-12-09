@@ -32,6 +32,13 @@ META = {
     'ar': ('Kareem Barbershop · صالون حلاقة في أليكانتي — قصّات وفيد ولحية',
            'صالون حلاقة رجالي في أليكانتي (Passatge Benferri, 2). قصّات فيد، تهذيب اللحية، قصّات الأطفال وكبار السن، تنظيف البشرة بالبخار. احجز عبر الإنترنت بنقرتين.'),
 }
+OGALT = {
+    'es': 'Kareem Barbershop — barbería en Alicante',
+    'ru': 'Kareem Barbershop — барбершоп в Аликанте',
+    'en': 'Kareem Barbershop — barbershop in Alicante',
+    'ua': 'Kareem Barbershop — барбершоп в Аліканте',
+    'ar': 'Kareem Barbershop — صالون حلاقة في أليكانتي',
+}
 DIR = {'ar': 'rtl'}
 
 def url(path): return SITE + ('' if path == '/' else path) if path != '/' else SITE + '/'
@@ -59,9 +66,14 @@ def seo_head(lang):
         f'  <meta property="og:image" content="{SITE}/media/og.jpg">',
         '  <meta property="og:image:width" content="1200">',
         '  <meta property="og:image:height" content="630">',
+        '  <meta property="og:image:type" content="image/jpeg">',
+        f'  <meta property="og:image:alt" content="{esc(OGALT[lang])}">',
         f'  <meta property="og:locale" content="{loc}">',
     ] + [f'  <meta property="og:locale:alternate" content="{v[3]}">' for k, v in PAGES.items() if k != lang] + [
         '  <meta name="twitter:card" content="summary_large_image">',
+        f'  <meta name="twitter:title" content="{esc(title)}">',
+        f'  <meta name="twitter:description" content="{esc(desc)}">',
+        f'  <meta name="twitter:image:alt" content="{esc(OGALT[lang])}">',
         f'  <meta name="twitter:image" content="{SITE}/media/og.jpg">',
     ]
     return '\n'.join(out) + '\n'
