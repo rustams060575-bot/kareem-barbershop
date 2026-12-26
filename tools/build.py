@@ -22,7 +22,7 @@ PAGES = {  # lang(code в словаре) -> (файл, путь, hreflang, og:l
 }
 META = {
     'es': ('Kareem Barbershop · Barbería en Alicante — corte, fade y barba',
-           'Barbería en Alicante (Passatge Benferri, 2). Corte fade, arreglo de barba, corte infantil y para jubilados, limpieza facial con vapor. Reserva online en dos clics.'),
+           'Barbería y peluquería de caballeros en Alicante (Passatge Benferri, 2). Corte fade, barba, corte infantil y jubilados, limpieza facial. Reserva online.'),
     'ru': ('Kareem Barbershop · Барбершоп в Аликанте — стрижки, фейд, борода',
            'Барбершоп в Аликанте (Passatge Benferri, 2). Стрижка фейд, борода, детская стрижка, стрижка пенсионерам, чистка лица с паром. Онлайн-запись в два клика.'),
     'en': ('Kareem Barbershop · Barber in Alicante — haircuts, fades & beard',

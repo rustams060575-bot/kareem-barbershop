@@ -16,10 +16,10 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BarberShop",
+    "@type": "HairSalon",
     "@id": "{{SITE}}/#barbershop",
     "name": "Kareem Barbershop",
-    "alternateName": "Barbería Kareem Alicante",
+    "alternateName": ["Peluquería Kareem", "Barbería Kareem Alicante"],
     "description": "Barbería en Alicante: corte fade, arreglo de barba, corte infantil y para jubilados, limpieza facial con vapor. Reserva online.",
     "url": "{{SITE}}/",
     "image": "{{SITE}}/media/og.jpg",
@@ -51,15 +51,14 @@
       "target": { "@type": "EntryPoint", "urlTemplate": "https://barbershopkareem.setmore.com/", "actionPlatform": ["https://schema.org/DesktopWebPlatform","https://schema.org/MobileWebPlatform"] },
       "result": { "@type": "Reservation", "name": "Cita en Kareem Barbershop" }
     },
-    "geo": { "@type": "GeoCoordinates", "latitude": 38.3581, "longitude": -0.4752 },
+    "geo": { "@type": "GeoCoordinates", "latitude": 38.3578863, "longitude": -0.4755232 },
     "knowsLanguage": ["es", "en", "ru", "uk", "ar"],
-    "hasMap": "https://www.google.com/maps/search/?api=1&query=Passatge+Benferri+2+03013+Alicante",
+    "hasMap": "https://www.google.com/maps?cid=3739679244262436753",
     "sameAs": [
       "https://www.instagram.com/barber_shopkareem/",
       "https://www.tiktok.com/@kareembarbershop",
       "https://barbershopkareem.setmore.com/"
     ],
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "3", "bestRating": "5" },
     "makesOffer": [
       {"@type":"Offer","price":"12","priceCurrency":"EUR","itemOffered":{"@type":"Service","name":"Corte fade","provider":{"@id":"{{SITE}}/#barbershop"}}},
       {"@type":"Offer","price":"8","priceCurrency":"EUR","itemOffered":{"@type":"Service","name":"Arreglo de barba","provider":{"@id":"{{SITE}}/#barbershop"}}},
