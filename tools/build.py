@@ -79,7 +79,7 @@ def seo_head(lang):
     return '\n'.join(out) + '\n'
 
 APPLY_JS = r"""
-([d, lang, hl, dir]) => {
+([d, lang, hl, dir, L]) => {
   const set = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
   set('[data-i18n]',      el => { const k = el.getAttribute('data-i18n');      if (d[k] !== undefined) el.innerHTML = d[k]; });
   set('[data-i18n-ph]',   el => { const k = el.getAttribute('data-i18n-ph');   if (d[k] !== undefined) el.setAttribute('placeholder', d[k]); });
@@ -99,8 +99,15 @@ APPLY_JS = r"""
   const r = document.getElementById('krbRoot');
   r.setAttribute('lang', lang); r.setAttribute('data-page-lang', lang); r.setAttribute('dir', dir);
   if (dir === 'rtl') r.classList.add('krb-rtl');
-  set('.krb-lang__opt', o => { const a = o.getAttribute('data-lang') === lang; o.classList.toggle('is-active', a); o.setAttribute('aria-selected', a ? 'true' : 'false'); });
+  set('.krb-lang__opt', o => { const a = o.getAttribute('data-lang') === lang; o.classList.toggle('is-active', a); a ? o.setAttribute('aria-current', 'page') : o.removeAttribute('aria-current'); });
   const cur = document.getElementById('krbLangCurrent'); if (cur) cur.textContent = lang.toUpperCase();
+  // телефон, запись, карта и соцсети — настоящие ссылки сразу в HTML (та же логика, что bookingLinks в main.js)
+  const sm = L.setmore, main = sm.main[sm.byLang[lang]];
+  const ext = (el, u) => { el.setAttribute('href', u); el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener'); };
+  set('[data-book]', el => { const id = el.getAttribute('data-book');
+    ext(el, id.startsWith('staff:') ? main + '/team/' + sm.staff[id.slice(6)] : (sm.services[id] || main)); });
+  set('[data-link]', el => { const k = el.getAttribute('data-link'); el.hidden = false;
+    if (k === 'phone') el.setAttribute('href', 'tel:' + L.phone); else ext(el, k === 'map' ? L.map : L.social[k]); });
   // ключи, которых нет в словаре (останутся на русском) — для проверки
   const miss = []; set('[data-i18n]', el => { if (d[el.getAttribute('data-i18n')] === undefined) miss.push(el.getAttribute('data-i18n')); });
   return miss;
@@ -122,6 +129,7 @@ def main():
         pg.goto(f'http://127.0.0.1:{port}/index.html', wait_until='domcontentloaded')
         pg.wait_for_function('document.getElementById("krbRoot").__krbI18n')
         I18N = pg.evaluate('document.getElementById("krbRoot").__krbI18n')
+        LINKS = pg.evaluate('window.KRB_LINKS')
         pg.close()
         # 2) статическая подстановка без выполнения скриптов
         ctx = b.new_context(java_script_enabled=False)
@@ -129,7 +137,7 @@ def main():
         for lang, (fname, path, hl, loc) in PAGES.items():
             page = ctx.new_page()
             page.set_content(tpl.replace('  <!--SEO-->\n', seo_head(lang)), wait_until='domcontentloaded')
-            miss = page.evaluate(APPLY_JS, [I18N[lang], lang, hl, DIR.get(lang, 'ltr')])
+            miss = page.evaluate(APPLY_JS, [I18N[lang], lang, hl, DIR.get(lang, 'ltr'), LINKS])
             html = '<!DOCTYPE html>\n' + page.evaluate('document.documentElement.outerHTML') + '\n'
             open(os.path.join(ROOT, fname), 'w', encoding='utf-8').write(html)
             print(f'{fname:11} {lang}  missing keys: {sorted(set(miss)) or "-"}')

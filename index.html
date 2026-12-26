@@ -40,7 +40,7 @@
   <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin="">
   <link rel="stylesheet" href="css/fonts.css?v=27">
   <link rel="preload" as="image" href="media/hero-poster.webp">
-  <link rel="stylesheet" href="css/style.css?v=29">
+  <link rel="stylesheet" href="css/style.css?v=30">
 
   <script type="application/ld+json">
   {
@@ -143,20 +143,20 @@
     </nav>
     <div class="krb-header__right">
       <div class="krb-social" aria-label="Social">
-        <a href="#" class="krb-social__btn" data-link="instagram" data-keep="" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg></a>
-        <a href="#" class="krb-social__btn" data-link="tiktok" data-keep="" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7.4 7.4 0 0 1-3.8-1.1v6.1c0 3.6-2.6 6.2-6.1 6.2A6 6 0 0 1 4.5 15c0-3.5 2.8-6.1 6.6-5.9v3.1c-1.8-.3-3.4.9-3.4 2.8 0 1.6 1.2 2.9 2.9 2.9 1.8 0 3-1.2 3-3.3V3h3z"></path></svg></a>
+        <a href="https://www.instagram.com/barber_shopkareem/" class="krb-social__btn" data-link="instagram" data-keep="" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg></a>
+        <a href="https://www.tiktok.com/@kareembarbershop" class="krb-social__btn" data-link="tiktok" data-keep="" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7.4 7.4 0 0 1-3.8-1.1v6.1c0 3.6-2.6 6.2-6.1 6.2A6 6 0 0 1 4.5 15c0-3.5 2.8-6.1 6.6-5.9v3.1c-1.8-.3-3.4.9-3.4 2.8 0 1.6 1.2 2.9 2.9 2.9 1.8 0 3-1.2 3-3.3V3h3z"></path></svg></a>
       </div>
       <div class="krb-lang" id="krbLang">
-        <button type="button" class="krb-lang__btn" id="krbLangBtn" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="langSwitcherAria" aria-label="Elegir idioma">
+        <button type="button" class="krb-lang__btn" id="krbLangBtn" aria-controls="krbLangMenu" aria-expanded="false" data-i18n-aria="langSwitcherAria" aria-label="Elegir idioma">
           <span id="krbLangCurrent">ES</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
         </button>
-        <ul class="krb-lang__menu" id="krbLangMenu" role="listbox">
-          <li role="presentation"><button type="button" class="krb-lang__opt" data-lang="ru" role="option" aria-selected="false">RU<span>Русский</span></button></li>
-          <li role="presentation"><button type="button" class="krb-lang__opt" data-lang="en" role="option" aria-selected="false">EN<span>English</span></button></li>
-          <li role="presentation"><button type="button" class="krb-lang__opt is-active" data-lang="es" role="option" aria-selected="true">ES<span>Español</span></button></li>
-          <li role="presentation"><button type="button" class="krb-lang__opt" data-lang="ar" role="option" aria-selected="false">AR<span>العربية</span></button></li>
-          <li role="presentation"><button type="button" class="krb-lang__opt" data-lang="ua" role="option" aria-selected="false">UA<span>Українська</span></button></li>
+        <ul class="krb-lang__menu" id="krbLangMenu">
+          <li><a class="krb-lang__opt" href="/ru" hreflang="ru" data-lang="ru">RU<span lang="ru">Русский</span></a></li>
+          <li><a class="krb-lang__opt" href="/en" hreflang="en" data-lang="en">EN<span lang="en">English</span></a></li>
+          <li><a class="krb-lang__opt is-active" href="/" hreflang="es" data-lang="es" aria-current="page">ES<span lang="es">Español</span></a></li>
+          <li><a class="krb-lang__opt" href="/ar" hreflang="ar" data-lang="ar">AR<span lang="ar">العربية</span></a></li>
+          <li><a class="krb-lang__opt" href="/ua" hreflang="uk" data-lang="ua">UA<span lang="uk">Українська</span></a></li>
         </ul>
       </div>
       <button class="krb-theme-toggle" id="krbThemeToggle" data-i18n-aria="themeToggleAria" aria-label="Cambiar día/noche">
@@ -183,9 +183,9 @@
       <li><a href="#krb-booking" class="krb-menu-link" data-i18n="navBooking">Reserva</a></li>
     </ul>
     <div class="krb-menu__foot">
-      <a href="#" class="krb-menu__soc" data-link="instagram" data-keep=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg><span>Instagram</span></a>
-      <a href="#" class="krb-menu__soc" data-link="tiktok" data-keep=""><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7.4 7.4 0 0 1-3.8-1.1v6.1c0 3.6-2.6 6.2-6.1 6.2A6 6 0 0 1 4.5 15c0-3.5 2.8-6.1 6.6-5.9v3.1c-1.8-.3-3.4.9-3.4 2.8 0 1.6 1.2 2.9 2.9 2.9 1.8 0 3-1.2 3-3.3V3h3z"></path></svg><span>TikTok</span></a>
-      <a href="#" data-link="phone">+34 672 052 609</a>
+      <a href="https://www.instagram.com/barber_shopkareem/" class="krb-menu__soc" data-link="instagram" data-keep="" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg><span>Instagram</span></a>
+      <a href="https://www.tiktok.com/@kareembarbershop" class="krb-menu__soc" data-link="tiktok" data-keep="" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7.4 7.4 0 0 1-3.8-1.1v6.1c0 3.6-2.6 6.2-6.1 6.2A6 6 0 0 1 4.5 15c0-3.5 2.8-6.1 6.6-5.9v3.1c-1.8-.3-3.4.9-3.4 2.8 0 1.6 1.2 2.9 2.9 2.9 1.8 0 3-1.2 3-3.3V3h3z"></path></svg><span>TikTok</span></a>
+      <a href="tel:+34672052609" data-link="phone">+34 672 052 609</a>
     </div>
   </nav>
 
@@ -216,12 +216,12 @@
       <div class="krb-hero__body">
         <span class="krb-eyebrow krb-hero__eyebrow">K · R · B · Alicante</span>
         <h1 class="krb-hero__title">
-          <span class="krb-mask"><span class="krb-split" data-i18n="heroTitle1">Espacio</span></span>
+          <span class="krb-mask"><span class="krb-split" data-i18n="heroTitle1">Barbería en Alicante</span></span>
           <span class="krb-mask"><span class="krb-split"><em>Kareem</em></span></span>
         </h1>
         <p class="krb-hero__sub" data-i18n="heroSub">Maestría, equipo y estilo — en el corazón de Alicante.</p>
         <div class="krb-hero__row">
-          <a href="#krb-booking" data-book="main" class="krb-btn krb-magnetic"><span data-i18n="btnBookVisit">Reservar visita</span>
+          <a href="https://barbershopkareem.setmore.com/es" data-book="main" class="krb-btn krb-magnetic" target="_blank" rel="noopener"><span data-i18n="btnBookVisit">Reservar visita</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
           </a>
           <!-- живой статус: открыто/закрыто по времени Аликанте (js/fx.js) -->
@@ -231,7 +231,7 @@
 
       <!-- «Тихий ритуал…» буквы падают сверху поверх видео во время пина (js: heroPin) -->
       <div class="krb-hero__story">
-        <h2 class="krb-hero__storyTitle" data-i18n="manifestoTitle">Un ritual sereno para el hombre,<br><strong>que valora la calidad.</strong></h2>
+        <div class="krb-hero__storyTitle" data-i18n="manifestoTitle">Un ritual sereno para el hombre,<br><strong>que valora la calidad.</strong></div>
       </div>
     </section>
 
@@ -290,7 +290,7 @@
           <h3 class="krb-founder__title krb-fade" data-i18n="fdTitle">Nadie pone su nombre<br><em>en la puerta por casualidad</em>.</h3>
           <p class="krb-reveal" data-i18n="fdText">Años en una gran barbería le enseñaron el oficio. Kareem abrió su propio local en Alicante para trabajar como cree que se debe: sin prisas y con atención a cada persona que se sienta en el sillón. Los niños vienen encantados: Kareem siempre guarda un caramelo para cada uno.</p>
           <div class="krb-founder__sign" aria-hidden="true">Kareem</div>
-          <a href="#krb-booking" class="krb-btn krb-magnetic krb-founder__cta" data-book="staff:kareem"><span data-i18n="fdCta">Reservar con Kareem</span>
+          <a href="https://barbershopkareem.setmore.com/es/team/c02d840c-03a2-4d9b-a629-611fcdb3fb79" class="krb-btn krb-magnetic krb-founder__cta" data-book="staff:kareem" target="_blank" rel="noopener"><span data-i18n="fdCta">Reservar con Kareem</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
         </div>
       </div>
@@ -341,42 +341,42 @@
 
         <div class="krb-services__list">
 
-          <a class="krb-service krb-reveal" href="#krb-booking" data-book="fade">
+          <a class="krb-service krb-reveal" href="https://barbershopkareem.setmore.com/es" data-book="fade" target="_blank" rel="noopener">
             <span class="krb-service__num">№ 01</span>
             <div class="krb-service__body"><h3 class="krb-service__name" data-i18n="svc_fade">Corte <em>fade</em></h3><p class="krb-service__desc" data-i18n="svcd_fade">Degradado desde piel, parte superior a tijera y peinado.</p></div>
             <div class="krb-service__meta"><span class="krb-service__price">12 €</span><br><span data-i18n="dur30">30 min</span></div>
             <span class="krb-service__book" data-i18n="btnBookArrow">Reservar →</span>
           </a>
 
-          <a class="krb-service krb-reveal" href="#krb-booking" data-book="beard">
+          <a class="krb-service krb-reveal" href="https://barbershopkareem.setmore.com/es" data-book="beard" target="_blank" rel="noopener">
             <span class="krb-service__num">№ 02</span>
             <div class="krb-service__body"><h3 class="krb-service__name" data-i18n="svc_beard">Arreglo de <em>barba</em></h3><p class="krb-service__desc" data-i18n="svcd_beard">Forma y perfilado preciso de barba, cuidado con aceite.</p></div>
             <div class="krb-service__meta"><span class="krb-service__price">8 €</span><br><span data-i18n="dur30">30 min</span></div>
             <span class="krb-service__book" data-i18n="btnBookArrow">Reservar →</span>
           </a>
 
-          <a class="krb-service krb-reveal" href="#krb-booking" data-book="combo">
+          <a class="krb-service krb-reveal" href="https://barbershopkareem.setmore.com/es" data-book="combo" target="_blank" rel="noopener">
             <span class="krb-service__num">№ 03</span>
             <div class="krb-service__body"><h3 class="krb-service__name" data-i18n="svc_combo">Corte + <em>barba</em></h3><p class="krb-service__desc" data-i18n="svcd_combo">Corte y barba en una sola visita: una imagen completa.</p></div>
             <div class="krb-service__meta"><span class="krb-service__price">17 €</span><br><span data-i18n="dur45">45 min</span></div>
             <span class="krb-service__book" data-i18n="btnBookArrow">Reservar →</span>
           </a>
 
-          <a class="krb-service krb-reveal" href="#krb-booking" data-book="kids">
+          <a class="krb-service krb-reveal" href="https://barbershopkareem.setmore.com/es" data-book="kids" target="_blank" rel="noopener">
             <span class="krb-service__num">№ 04</span>
             <div class="krb-service__body"><h3 class="krb-service__name" data-i18n="svc_kids">Corte <em>infantil</em> (hasta 10 años)</h3><p class="krb-service__desc" data-i18n="svcd_kids">Un corte tranquilo y sin prisas para niños hasta 10 años.</p></div>
             <div class="krb-service__meta"><span class="krb-service__price">12 €</span><br><span data-i18n="dur30">30 min</span></div>
             <span class="krb-service__book" data-i18n="btnBookArrow">Reservar →</span>
           </a>
 
-          <a class="krb-service krb-reveal" href="#krb-booking" data-book="senior">
+          <a class="krb-service krb-reveal" href="https://barbershopkareem.setmore.com/es" data-book="senior" target="_blank" rel="noopener">
             <span class="krb-service__num">№ 05</span>
             <div class="krb-service__body"><h3 class="krb-service__name" data-i18n="svc_senior">Corte para <em>jubilados</em></h3><p class="krb-service__desc" data-i18n="svcd_senior">Corte clásico y cuidado a un precio especial.</p></div>
             <div class="krb-service__meta"><span class="krb-service__price">12 €</span><br><span data-i18n="dur30">30 min</span></div>
             <span class="krb-service__book" data-i18n="btnBookArrow">Reservar →</span>
           </a>
 
-          <a class="krb-service krb-reveal" href="#krb-booking" data-book="facial">
+          <a class="krb-service krb-reveal" href="https://barbershopkareem.setmore.com/es" data-book="facial" target="_blank" rel="noopener">
             <span class="krb-service__num">№ 06</span>
             <div class="krb-service__body"><h3 class="krb-service__name" data-i18n="svc_facial">Limpieza facial <em>con vapor</em></h3><p class="krb-service__desc" data-i18n="svcd_facial">Vapor, limpieza de poros y cuidado calmante.</p></div>
             <div class="krb-service__meta"><span class="krb-service__price">15 €</span><br><span data-i18n="dur30">30 min</span></div>
@@ -581,7 +581,7 @@
             <span class="krb-eyebrow" data-i18n="infoLabelAtelier">Estudio</span>
             <b>Passatge Benferri, 2</b>
             <small>03013 · Alicante, España</small>
-            <a href="#" data-link="map" class="krb-btn krb-magnetic"><span data-i18n="mapRoute">Cómo llegar</span>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Passatge+Benferri+2+03013+Alicante" data-link="map" class="krb-btn krb-magnetic" target="_blank" rel="noopener"><span data-i18n="mapRoute">Cómo llegar</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
           </div>
         </div>
@@ -600,7 +600,7 @@
           <ul class="krb-mm__tags" id="krbMmTags"></ul>
           <span class="krb-mm__label" data-i18n="crewWorks">Sus trabajos</span>
           <div class="krb-mm__works" id="krbMmWorks"></div>
-          <a href="#" data-book="main" class="krb-btn krb-magnetic krb-mm__book"><span data-i18n="btnBookOnline">Reservar online</span>
+          <a href="https://barbershopkareem.setmore.com/es" data-book="main" class="krb-btn krb-magnetic krb-mm__book" target="_blank" rel="noopener"><span data-i18n="btnBookOnline">Reservar online</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
           </a>
         </div>
@@ -624,16 +624,16 @@
           <p data-i18n="bookingLead">Reserva online con Setmore: elige servicio, barbero y hora. O simplemente llámanos.</p>
 
           <div class="krb-booking__actions">
-            <a href="#" data-book="main" class="krb-btn krb-magnetic"><span data-i18n="btnBookOnline">Reservar online</span>
+            <a href="https://barbershopkareem.setmore.com/es" data-book="main" class="krb-btn krb-magnetic" target="_blank" rel="noopener"><span data-i18n="btnBookOnline">Reservar online</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
-            <a href="#" data-link="phone" class="krb-btn krb-btn--ghost krb-magnetic"><span data-i18n="btnCall">Llamar</span></a>
+            <a href="tel:+34672052609" data-link="phone" class="krb-btn krb-btn--ghost krb-magnetic"><span data-i18n="btnCall">Llamar</span></a>
           </div>
 
           <div class="krb-info">
             <div class="krb-info__row">
               <span class="krb-info__label" data-i18n="infoLabelAtelier">Estudio</span>
-              <span class="krb-info__value"><a href="#" data-link="map">Passatge Benferri, 2</a><small>03013 · Alicante, España</small></span>
+              <span class="krb-info__value"><a href="https://www.google.com/maps/search/?api=1&amp;query=Passatge+Benferri+2+03013+Alicante" data-link="map" target="_blank" rel="noopener">Passatge Benferri, 2</a><small>03013 · Alicante, España</small></span>
             </div>
             <div class="krb-info__row">
               <span class="krb-info__label" data-i18n="infoLabelHours">Horario</span>
@@ -641,7 +641,7 @@
             </div>
             <div class="krb-info__row">
               <span class="krb-info__label" data-i18n="infoLabelContact">Contacto</span>
-              <span class="krb-info__value"><a href="#" data-link="phone">+34 672 052 609</a><small data-i18n="infoCallNote">WhatsApp / llamada</small></span>
+              <span class="krb-info__value"><a href="tel:+34672052609" data-link="phone">+34 672 052 609</a><small data-i18n="infoCallNote">WhatsApp / llamada</small></span>
             </div>
           </div>
         </div>
@@ -662,8 +662,8 @@
           <div class="krb-footer__bottom">
             <span>© 2026 Kareem Barbershop · Alicante</span>
             <div class="krb-footer__social">
-              <a href="#" data-link="instagram" hidden="">Instagram</a>
-              <a href="#" data-link="tiktok" hidden="">TikTok</a>
+              <a href="https://www.instagram.com/barber_shopkareem/" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://www.tiktok.com/@kareembarbershop" data-link="tiktok" target="_blank" rel="noopener">TikTok</a>
             </div>
             <span>Passatge Benferri, 2 · Alicante, España</span>
             <nav class="krb-footer__legal" aria-label="Legal">
@@ -701,7 +701,7 @@
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js?v=27"></script>
 <script src="js/config.js?v=27"></script>
-<script src="js/main.js?v=27"></script>
+<script src="js/main.js?v=28"></script>
 <script src="js/team.js?v=27"></script>
 <script src="js/works.js?v=27"></script>
 <script src="js/founder.js?v=27"></script>

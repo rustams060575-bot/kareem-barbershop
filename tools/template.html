@@ -11,7 +11,7 @@
   <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=27">
   <link rel="preload" as="image" href="media/hero-poster.webp">
-  <link rel="stylesheet" href="css/style.css?v=29">
+  <link rel="stylesheet" href="css/style.css?v=30">
 
   <script type="application/ld+json">
   {
@@ -118,16 +118,16 @@
         <a href="#" class="krb-social__btn" data-link="tiktok" data-keep aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7.4 7.4 0 0 1-3.8-1.1v6.1c0 3.6-2.6 6.2-6.1 6.2A6 6 0 0 1 4.5 15c0-3.5 2.8-6.1 6.6-5.9v3.1c-1.8-.3-3.4.9-3.4 2.8 0 1.6 1.2 2.9 2.9 2.9 1.8 0 3-1.2 3-3.3V3h3z"/></svg></a>
       </div>
       <div class="krb-lang" id="krbLang">
-        <button type="button" class="krb-lang__btn" id="krbLangBtn" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="langSwitcherAria" aria-label="Выбрать язык">
+        <button type="button" class="krb-lang__btn" id="krbLangBtn" aria-controls="krbLangMenu" aria-expanded="false" data-i18n-aria="langSwitcherAria" aria-label="Выбрать язык">
           <span id="krbLangCurrent">RU</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
         </button>
-        <ul class="krb-lang__menu" id="krbLangMenu" role="listbox">
-          <li role="presentation"><button type="button" class="krb-lang__opt is-active" data-lang="ru" role="option" aria-selected="true">RU<span>Русский</span></button></li>
-          <li role="presentation"><button type="button" class="krb-lang__opt" data-lang="en" role="option" aria-selected="false">EN<span>English</span></button></li>
-          <li role="presentation"><button type="button" class="krb-lang__opt" data-lang="es" role="option" aria-selected="false">ES<span>Español</span></button></li>
-          <li role="presentation"><button type="button" class="krb-lang__opt" data-lang="ar" role="option" aria-selected="false">AR<span>العربية</span></button></li>
-          <li role="presentation"><button type="button" class="krb-lang__opt" data-lang="ua" role="option" aria-selected="false">UA<span>Українська</span></button></li>
+        <ul class="krb-lang__menu" id="krbLangMenu">
+          <li><a class="krb-lang__opt is-active" href="/ru" hreflang="ru" data-lang="ru">RU<span lang="ru">Русский</span></a></li>
+          <li><a class="krb-lang__opt" href="/en" hreflang="en" data-lang="en">EN<span lang="en">English</span></a></li>
+          <li><a class="krb-lang__opt" href="/" hreflang="es" data-lang="es">ES<span lang="es">Español</span></a></li>
+          <li><a class="krb-lang__opt" href="/ar" hreflang="ar" data-lang="ar">AR<span lang="ar">العربية</span></a></li>
+          <li><a class="krb-lang__opt" href="/ua" hreflang="uk" data-lang="ua">UA<span lang="uk">Українська</span></a></li>
         </ul>
       </div>
       <button class="krb-theme-toggle" id="krbThemeToggle" data-i18n-aria="themeToggleAria" aria-label="Переключить день/ночь">
@@ -187,7 +187,7 @@
       <div class="krb-hero__body">
         <span class="krb-eyebrow krb-hero__eyebrow">K · R · B · Alicante</span>
         <h1 class="krb-hero__title">
-          <span class="krb-mask"><span class="krb-split" data-i18n="heroTitle1">Пространство</span></span>
+          <span class="krb-mask"><span class="krb-split" data-i18n="heroTitle1">Барбершоп в Аликанте</span></span>
           <span class="krb-mask"><span class="krb-split"><em>Kareem</em></span></span>
         </h1>
         <p class="krb-hero__sub" data-i18n="heroSub">Мастерство, команда и стиль — в самом сердце Аликанте.</p>
@@ -202,7 +202,7 @@
 
       <!-- «Тихий ритуал…» буквы падают сверху поверх видео во время пина (js: heroPin) -->
       <div class="krb-hero__story">
-        <h2 class="krb-hero__storyTitle" data-i18n="manifestoTitle">Тихий <strong>ритуал</strong> для<br><em>мужчины, который ценит качество</em></h2>
+        <div class="krb-hero__storyTitle" data-i18n="manifestoTitle">Тихий <strong>ритуал</strong> для<br><em>мужчины, который ценит качество</em></div>
       </div>
     </section>
 
@@ -673,7 +673,7 @@
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js?v=27"></script>
 <script src="js/config.js?v=27"></script>
-<script src="js/main.js?v=27"></script>
+<script src="js/main.js?v=28"></script>
 <script src="js/team.js?v=27"></script>
 <script src="js/works.js?v=27"></script>
 <script src="js/founder.js?v=27"></script>

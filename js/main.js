@@ -50,7 +50,7 @@
       menuHome:"Главная", menuClose:"Закрыть",
       themeToggleAria:"Переключить день/ночь", menuAria:"Меню", langSwitcherAria:"Выбрать язык", musicToggleAria:"Включить/выключить музыку",
       scaleAriaProgress:"Прогресс страницы", scaleHero:"Начало", scaleGoTo:"Перейти к разделу",
-      heroTitle1:"Пространство",
+      heroTitle1:"Барбершоп в Аликанте",
       heroSub:"Тихий ритуал для мужчины, который ценит качество. Мастерство, команда, стиль — в самом сердце Аликанте.",
       btnBookVisit:"Забронировать визит", scrollCue:"Листайте",
       manifestoTitle:"Тихий <strong>ритуал</strong> для<br><em>мужчины, который ценит качество</em>",
@@ -87,7 +87,7 @@
       menuHome:"Principal", menuClose:"Cerrar",
       themeToggleAria:"Cambiar día/noche", menuAria:"Menú", langSwitcherAria:"Elegir idioma", musicToggleAria:"Activar/desactivar música",
       scaleAriaProgress:"Progreso de la página", scaleHero:"Inicio", scaleGoTo:"Ir a la sección",
-      heroTitle1:"Espacio",
+      heroTitle1:"Barbería en Alicante",
       heroSub:"Un ritual sereno para el hombre que valora la calidad. Maestría, equipo y estilo — en el corazón de Alicante.",
       btnBookVisit:"Reservar visita", scrollCue:"Desliza",
       manifestoTitle:"Un ritual sereno para el hombre,<br><strong>que valora la calidad.</strong>",
@@ -124,7 +124,7 @@
       menuHome:"Home", menuClose:"Close",
       themeToggleAria:"Toggle day/night", menuAria:"Menu", langSwitcherAria:"Choose language", musicToggleAria:"Turn music on/off",
       scaleAriaProgress:"Page progress", scaleHero:"Start", scaleGoTo:"Go to section",
-      heroTitle1:"A space",
+      heroTitle1:"Barbershop in Alicante",
       heroSub:"A quiet ritual for the man who values quality. Craft, team, style — in the very heart of Alicante.",
       btnBookVisit:"Book a visit", scrollCue:"Scroll",
       manifestoTitle:"A quiet <strong>ritual</strong> for<br><em>the man who values quality</em>",
@@ -161,7 +161,7 @@
       menuHome:"الصفحة الرئيسية", menuClose:"إغلاق",
       themeToggleAria:"تبديل الوضع الليلي/النهاري", menuAria:"القائمة", langSwitcherAria:"اختيار اللغة", musicToggleAria:"تشغيل/إيقاف الموسيقى",
       scaleAriaProgress:"تقدّم الصفحة", scaleHero:"البداية", scaleGoTo:"الانتقال إلى قسم",
-      heroTitle1:"فضاء",
+      heroTitle1:"صالون حلاقة في أليكانتي",
       heroSub:"طقس هادئ لرجل يقدّر الجودة. حرفية وفريق وأسلوب — في قلب أليكانتي.",
       btnBookVisit:"احجز زيارتك", scrollCue:"مرّر للأسفل",
       manifestoTitle:"طقس هادئ لرجل،<br><strong>يقدّر الجودة.</strong>",
@@ -198,7 +198,7 @@
       menuHome:"Головна", menuClose:"Закрити",
       themeToggleAria:"Перемкнути день/ніч", menuAria:"Меню", langSwitcherAria:"Обрати мову", musicToggleAria:"Увімкнути/вимкнути музику",
       scaleAriaProgress:"Прогрес сторінки", scaleHero:"Початок", scaleGoTo:"Перейти до розділу",
-      heroTitle1:"Простір",
+      heroTitle1:"Барбершоп в Аліканте",
       heroSub:"Тихий ритуал для чоловіка, який цінує якість. Майстерність, команда, стиль — у самому серці Аліканте.",
       btnBookVisit:"Забронювати візит", scrollCue:"Гортайте",
       manifestoTitle:"Тихий ритуал для чоловіка,<br><strong>який цінує якість.</strong>",
@@ -1320,7 +1320,7 @@
       opts.forEach(function(o){
         var active = o.getAttribute('data-lang') === lang;
         o.classList.toggle('is-active', active);
-        o.setAttribute('aria-selected', active ? 'true' : 'false');
+        if(active) o.setAttribute('aria-current', 'page'); else o.removeAttribute('aria-current');
       });
     }
 
@@ -1328,7 +1328,9 @@
        Переключение остаётся мгновенным, адрес в строке меняется на страницу языка. */
     var LANG_PATH = { es:'/', ru:'/ru', en:'/en', ua:'/ua', ar:'/ar' };
     opts.forEach(function(o){
-      o.addEventListener('click', function(){
+      o.addEventListener('click', function(e){
+        if(e.ctrlKey || e.metaKey || e.shiftKey) return; // новая вкладка — обычная ссылка
+        e.preventDefault();
         var l = o.getAttribute('data-lang');
         setLang(l);
         if(LANG_PATH[l] && /^https?:/.test(location.protocol + '//') && history.replaceState){

@@ -2029,3 +2029,10 @@ html.krb-ck-open .krb-root .krb-sound{ opacity:0; pointer-events:none; transform
 .krb-founder.is-static .krb-founder__scene{ height:auto; }
 .krb-founder.is-static .krb-founder__stage{ position:relative; }
 .krb-founder.is-static .krb-founder__intro{ display:none; }
+
+/* v30 — подпись не касается хвоста цифры «5»; ссылки подвала удобно нажимать пальцем */
+.krb-voices__meta{ margin-top: clamp(24px, 3.2vw, 48px); }
+@media (hover: none), (pointer: coarse){
+  .krb-footer__nav a, .krb-footer__social a:not([hidden]), .krb-footer__legal a, .krb-footer__ck, .krb-credit{ display:inline-flex; align-items:center; min-height:44px; }
+  .krb-footer__nav, .krb-footer__legal{ row-gap:0; }
+}
