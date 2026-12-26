@@ -246,24 +246,7 @@
     layout(); auto();
   })();
 
-  /* ---------- 9. РЕЙТИНГ: цифра считается до 5.0, звёзды зажигаются по очереди ---------- */
-  (function rating(){
-    var num = document.getElementById('krbRating'), stars = document.getElementById('krbRatingStars');
-    if(!num || !stars || reduce || !('IntersectionObserver' in window)) { if(stars) stars.classList.add('is-lit'); return; }
-    num.textContent = '0.0';
-    var io = new IntersectionObserver(function(es){
-      if(!es[0].isIntersecting) return;
-      io.disconnect();
-      var t0 = performance.now(), D = 1400;
-      (function tick(t){
-        var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
-        num.textContent = (5 * e).toFixed(1);
-        if(k < 1) requestAnimationFrame(tick);
-      })(t0);
-      stars.classList.add('is-lit');
-    }, { threshold:.6 });
-    io.observe(num);
-  })();
+  /* 9. Рейтинг: готовое значение и звёзды стоят в HTML/CSS, JS их не трогает */
 
   /* ---------- 10. КАРТА: не перехватывает скролл, пока по ней не нажали ---------- */
   (function map(){
